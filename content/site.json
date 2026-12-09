@@ -1,0 +1,466 @@
+{
+  "theme": {
+    "preset": "Sage field notebook",
+    "bg": "#fbfaf6",
+    "paper": "#f4f1e8",
+    "ink": "#2a2e27",
+    "soft": "#5c6258",
+    "line": "#e2ded2",
+    "accent": "#52695a",
+    "accentTint": "#dce3d8",
+    "spark": "#b5603a",
+    "headingFont": "Source Serif 4",
+    "bodyFont": "Atkinson Hyperlegible"
+  },
+  "profile": {
+    "name": "Rachel Lowy",
+    "greeting": "Hi, I'm Rachel.",
+    "subtitle": "PhD, Human-Centered Computing, Georgia Tech · Speech-language pathologist",
+    "tagline": "I design technology that changes the systems around people, rather than changing people.",
+    "headshot": "",
+    "headshotAlt": "Portrait of Rachel Lowy",
+    "email": "rlowy3@gatech.edu",
+    "scholar": "https://scholar.google.com/citations?user=wfEyZh8AAAAJ&hl=en",
+    "linkedin": "https://www.linkedin.com/in/rachel-lowy",
+    "cv": "Lowy_CV.pdf"
+  },
+  "intro": {
+    "text": "For nearly a decade I worked as a speech-language pathologist with children and adults with disabilities, in clinics, homes, and schools. Again and again, I saw families set aside assistive devices because they didn't fit how people actually learned and communicated. That's why I do research: I use inclusive, participatory methods in mixed-ability and mixed-neurotype settings, so the people who will live with a technology help decide what it becomes.",
+    "plain": "I used to be a speech therapist. I saw many families stop using devices that did not fit their lives. Now I make technology together with disabled and neurodivergent people, so it fits their lives.",
+    "more": "I recently defended my PhD at Georgia Tech, advised by [Jennifer G. Kim](https://faculty.cc.gatech.edu/~jkim693/)."
+  },
+  "market": {
+    "show": true,
+    "title": "I'm on the 2026–27 academic job market",
+    "lead": "I'm applying for tenure-track Assistant Professor positions in:",
+    "items": [
+      "Human-centered computing and HCI",
+      "AI in education and learning technologies",
+      "Human-centered AI and data science"
+    ]
+  },
+  "news": [
+    {
+      "date": "Nov 2026",
+      "text": "Defended my dissertation, *Creating Space for Choice*."
+    },
+    {
+      "date": "Oct 2026",
+      "text": "Presented “Using AI in IPSE” at the SOTA Conference in Sacramento."
+    },
+    {
+      "date": "Spring 2026",
+      "text": "Co-taught *AI Skills for Life* with the Georgia Tech Excel program."
+    },
+    {
+      "date": "2025",
+      "text": "Received the Foley Scholar and Chih Foundation awards."
+    }
+  ],
+  "highlight": {
+    "show": true,
+    "number": "0% → 45%",
+    "text": "In a five-year partnership with a college program for students with intellectual and developmental disabilities (IDD), I co-designed an LLM-based system with students. After a semester-long deployment, students who identified as decision-makers grew from 0% to 45%, inclusive assignment participation nearly doubled, and assignment cognitive demand rose significantly.",
+    "plain": "College students with intellectual disabilities helped me design an AI tool. Before using it, none of them saw themselves as people who make decisions about their learning. After one semester, almost half did."
+  },
+  "research": [
+    {
+      "badge": "Dissertation",
+      "title": "Creating Space for Choice: LLM-assisted assignment personalization in inclusive higher education",
+      "authors": "",
+      "venue": "2024–2026 · Georgia Tech Excel program",
+      "image": "",
+      "imageAlt": "",
+      "video": "",
+      "placeholder": "MyChoice",
+      "text": "Students with IDD are rarely involved in decisions about their own education and are often under-challenged. With students and staff, I co-designed and deployed MyChoice. Outcomes didn't depend on personalization; student choice and student-led reflection made the difference.",
+      "plain": "An AI tool that lets students choose how to change their assignments. What helped most was letting students choose and think about their own goals.",
+      "links": [
+        {
+          "label": "Project story",
+          "url": "project.html?id=mychoice"
+        }
+      ]
+    },
+    {
+      "badge": "",
+      "title": "Toward Inclusive Mindsets: Representing neurodivergent work experiences in VR",
+      "authors": "Lowy, R., Gao, L., Hall, K., Kim, J.",
+      "venue": "CHI 2023",
+      "image": "",
+      "imageAlt": "",
+      "video": "",
+      "placeholder": "Workplace VR",
+      "text": "Working with neurodivergent and neurotypical co-workers, I found a need for training scenarios that normalize accommodations and share real stories of neurodivergent strengths, rather than generic portrayals of weakness.",
+      "plain": "Virtual reality that helps co-workers learn about autistic colleagues' strengths, not just their struggles.",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1145/3544548.3581399"
+        },
+        {
+          "label": "Portfolio",
+          "url": "portfolio.html#vr"
+        }
+      ]
+    },
+    {
+      "badge": "",
+      "title": "Research-Education Partnerships: A co-design classroom for college students with IDD",
+      "authors": "Lowy, R., Magiawala, K., Mittal, S., Hall, K., Roberts, J., Kim, J.",
+      "venue": "CSCW 2024",
+      "image": "",
+      "imageAlt": "",
+      "video": "",
+      "placeholder": "Co-design classroom",
+      "text": "A design course where students with IDD partner with researchers on real problems. It produced a robot support dog, an AI job coach, and the MyChoice platform, and showed how to align teaching and research goals in the same classroom.",
+      "plain": "A class where students and researchers invented technology together.",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1145/3687050"
+        },
+        {
+          "label": "Portfolio",
+          "url": "portfolio.html#classroom"
+        }
+      ]
+    },
+    {
+      "badge": "",
+      "title": "Building Causal Agency in Autistic Students through Iterative Reflection in Collaborative Transition Planning",
+      "authors": "Lowy, R., Lee, C., Abowd, G., Kim, J.",
+      "venue": "CSCW 2023",
+      "image": "",
+      "imageAlt": "",
+      "video": "",
+      "placeholder": "Transition planning",
+      "text": "Interviews with autistic young adults, parents, and professionals produced design guidelines for tools that support self-directed transitions from high school to adulthood.",
+      "plain": "How technology can help autistic teens plan their own future after high school.",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://doi.org/10.1145/3610037"
+        }
+      ]
+    }
+  ],
+  "next": [
+    {
+      "title": "Shared decisions in K–12",
+      "text": "AI supports for shared decision-making among students with disabilities, their families, and their teachers.",
+      "plain": "Helping students, families, and teachers make school decisions together."
+    },
+    {
+      "title": "Personalization that keeps students together",
+      "text": "Tools that let students learn in their own ways while staying connected to their classmates.",
+      "plain": "Letting every student learn their own way, without being left out of class."
+    },
+    {
+      "title": "Mutual understanding at work",
+      "text": "LLM tools that help neurodivergent and neurotypical co-workers surface and resolve mismatched expectations, including strengths-based job coaching.",
+      "plain": "Helping co-workers with different brains understand each other."
+    }
+  ],
+  "publications": {
+    "intro": "This list updates automatically from my Google Scholar profile every week.",
+    "homeCount": 5,
+    "notes": [
+      {
+        "match": "What I'm Bad at",
+        "badge": "",
+        "plain": "",
+        "hide": false,
+        "featured": true
+      },
+      {
+        "match": "Toward Inclusive Mindsets",
+        "badge": "",
+        "plain": "",
+        "hide": false,
+        "featured": true
+      },
+      {
+        "match": "Research-Education Partnerships",
+        "badge": "",
+        "plain": "",
+        "hide": false,
+        "featured": true
+      }
+    ],
+    "manual": [
+      {
+        "title": "“What I'm Bad at Shouldn't Be the Main Point”: Co-Designing an LLM-Based System for Educational Decision-Making in Inclusive Higher Education",
+        "authors": "Lowy, R., Huang, J., George, H., Arora, P., Kim, J.",
+        "venue": "Under review",
+        "year": "2026",
+        "url": ""
+      },
+      {
+        "title": "“The Robot Was Listening to Me”: Exploring Neurodivergent Users as Teachers in LLM-Powered Human–Robot Collaboration",
+        "authors": "Jin, S., Lowy, R., Kim, J., Ha, S.",
+        "venue": "Under revision",
+        "year": "2026",
+        "url": ""
+      }
+    ]
+  },
+  "teaching": {
+    "heading": "From the clinic to the classroom",
+    "text": "Before I was a researcher, I was a clinician and a teacher. I've run social skills groups for autistic preschoolers, taught English to toddlers in Madrid, and taught design to college students with IDD and LLMs to 150 online master's students. I bring all of it into how I teach and how I design.",
+    "plain": "Before research, I was a speech therapist and a teacher. I still teach. All of this work shapes how I design technology.",
+    "courses": [
+      {
+        "when": "2024–2026",
+        "text": "**Lead Instructor, Seminar: Large Language Models**, Online MS in Computer Science. Built a human-centered LLM seminar and led it for 7 semesters, growing from under 20 to over 150 students."
+      },
+      {
+        "when": "Spring 2026",
+        "text": "**Co-Instructor, AI Skills for Life**, Excel program. A practical, responsible AI curriculum for students with IDD."
+      },
+      {
+        "when": "2023, 2025",
+        "text": "**Instructor of Record, Collaborative Design**, Excel program. Human-centered design through co-design; led to three papers."
+      },
+      {
+        "when": "Spring 2024",
+        "text": "**TA, Introduction to UI Design.** Ran a weekly design studio."
+      }
+    ],
+    "ready": "**Ready to teach:** introductory HCI; qualitative and participatory research methods; human-centered design with LLMs; and a mixed-ability design studio where people with and without disabilities design together.",
+    "mentoring": "Mentored 16 undergraduate and master's researchers, including a President's Undergraduate Research Award recipient.",
+    "clinical": [
+      {
+        "when": "2013–2016",
+        "text": "**Speech-Language Pathologist, UW Autism Center.** Early intervention for autistic children; launched a preschool social skills group; interventionist on a multi-site study."
+      },
+      {
+        "when": "2016–18, 2021",
+        "text": "**Lead SLP, Seattle Therapy Services.** AAC users, cochlear implant users, autistic children and young adults; supervised clinical staff."
+      },
+      {
+        "when": "2017–2020",
+        "text": "**English Language Assistant, Madrid.** Bilingual early learning for children 18 months to 7 years, part of an intervention study."
+      }
+    ],
+    "earlier": "**Earlier research:** as an interventionist, I co-authored studies on early behavioral intervention and brain activity in young autistic children ([JAACAP 2012](https://doi.org/10.1016/j.jaac.2012.08.018), [Dev. Psychobiology 2015](https://doi.org/10.1002/dev.21336)).",
+    "credentials": "CCC-SLP · Licensed in Washington and Georgia · English and Spanish"
+  },
+  "portfolio": {
+    "intro": "Most of my work happens in classrooms, workplaces, and community programs, not in a lab. These are stories from that work: who I designed with, what we made, and what changed.",
+    "plain": "This page shows projects I made together with other people. It shows who helped, what we made, and what changed.",
+    "projects": [
+      {
+        "id": "mychoice",
+        "title": "MyChoice: making room for students to decide",
+        "years": "2024–2026 · Dissertation",
+        "media": [
+          {
+            "src": "",
+            "alt": "",
+            "caption": "Students using MyChoice"
+          },
+          {
+            "src": "",
+            "alt": "",
+            "caption": "Co-design sketches"
+          },
+          {
+            "src": "",
+            "alt": "",
+            "caption": "The student portal"
+          }
+        ],
+        "text": "In inclusive college programs, decisions about how a student's coursework gets modified are usually made *for* them. I wanted to see what would happen if students led. Over a year, students in Georgia Tech's Excel program helped design an LLM-based tool; then 24 of them used it for a full semester. Students who saw themselves as decision-makers went from 0% to 45%, and their assignments got more challenging, not less.",
+        "plain": "Students with intellectual disabilities helped design an AI tool. It lets them choose how to change their assignments. After one semester, many more students saw themselves as decision-makers.",
+        "role": "Lead researcher and designer",
+        "partners": "Excel students and staff; development led by Alejandra Bernabel",
+        "methods": "Interviews, semester-long co-design, semester-long deployment",
+        "story": {
+          "summary": "My dissertation: an LLM-based tool that puts college students with intellectual and developmental disabilities in charge of how their coursework is modified. Designed with them over a year, then used for a full semester.",
+          "summaryPlain": "MyChoice is an AI tool. It helps college students with intellectual disabilities choose how to change their assignments. Students helped design it.",
+          "hero": {
+            "src": "",
+            "alt": "",
+            "caption": "Students using MyChoice, or the student portal"
+          },
+          "sections": [
+            {
+              "heading": "Why this mattered to me",
+              "text": "People with IDD are rarely part of decisions about their own education, and they're often under-challenged. As a clinician, I watched good tools go unused because they were built around what people couldn't do. In Georgia Tech's Excel program, assignment modifications were usually decided *for* students. I wanted to know whether technology could change that system, so students could lead.",
+              "plain": "Students with intellectual disabilities often do not get to choose how they learn. I wanted to change that.",
+              "media": {
+                "src": "",
+                "alt": "",
+                "caption": ""
+              }
+            },
+            {
+              "heading": "Listening",
+              "text": "Interviews and a design scenario with students and teaching staff. Students wanted coursework that fit their strengths and goals, and they wanted control over what the AI suggested.",
+              "plain": "We asked students and teachers what they needed. Students wanted to be in control.",
+              "media": {
+                "src": "",
+                "alt": "",
+                "caption": "Interviews"
+              }
+            },
+            {
+              "heading": "Designing together for a semester",
+              "text": "In the classroom, students designed with us. They asked to be seen as whole people, not lists of needs, and for guardrails so the AI wouldn't make suggestions based on deficits.",
+              "plain": "Students helped design the tool in class. They wanted the AI to see their strengths, not only what is hard for them.",
+              "media": {
+                "src": "",
+                "alt": "",
+                "caption": "Co-design artifacts"
+              }
+            },
+            {
+              "heading": "Using it for real",
+              "text": "24 students used MyChoice for a full semester. We compared a version personalized with students' profiles against one without, so we could see what actually made a difference.",
+              "plain": "24 students used the tool for a whole semester.",
+              "media": {
+                "src": "",
+                "alt": "",
+                "caption": "The portal"
+              }
+            },
+            {
+              "heading": "What changed",
+              "text": "Students who identified as decision-makers grew from 0% to 45%, inclusive assignment participation nearly doubled, and assignment cognitive demand rose significantly. The surprise: personalization didn't drive these outcomes. What mattered was giving students the choice and space to reflect on their own goals. AI should make room for people's decisions, not make the decisions for them.",
+              "plain": "Students felt more in control. Their assignments got more challenging. The most important part was letting students choose.",
+              "media": {
+                "src": "",
+                "alt": "",
+                "caption": ""
+              }
+            },
+            {
+              "heading": "The team",
+              "text": "Advised by Jennifer G. Kim, in partnership with Georgia Tech Excel students and staff. Development led by Alejandra Bernabel, with Upasana Bhattacharjee, Parth Arora, and team.",
+              "plain": "",
+              "media": {
+                "src": "",
+                "alt": "",
+                "caption": ""
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": "classroom",
+        "title": "A classroom where students are the designers",
+        "years": "2023–2025 · CSCW 2024",
+        "media": [
+          {
+            "src": "",
+            "alt": "",
+            "caption": "Design session"
+          },
+          {
+            "src": "",
+            "alt": "",
+            "caption": "Sticky notes and sketches"
+          },
+          {
+            "src": "",
+            "alt": "",
+            "caption": "Final presentations"
+          }
+        ],
+        "text": "I taught Collaborative Design to college students with IDD and turned the class into a research partnership. Students worked on real problems with research teams. Together we made a robot support dog, an AI job coach, and the first version of MyChoice. The class taught me how to keep teaching goals and research goals from pulling against each other.",
+        "plain": "I taught a design class. My students worked with researchers to invent new technology, like a robot dog.",
+        "role": "Instructor of record and lead researcher",
+        "partners": "Excel program students",
+        "methods": "Research–teaching partnership; co-design in coursework",
+        "story": null
+      },
+      {
+        "id": "robot-dog",
+        "title": "A robot dog, designed and taught by its users",
+        "years": "2023–2026 · ASSETS 2024",
+        "media": [
+          {
+            "src": "",
+            "alt": "",
+            "caption": "Robot dog prototype"
+          },
+          {
+            "src": "",
+            "alt": "",
+            "caption": "Students teaching the robot"
+          },
+          {
+            "src": "",
+            "alt": "",
+            "caption": "Early sketches"
+          }
+        ],
+        "text": "Neurodivergent students co-designed a robot support dog, then became its teachers, showing an LLM-powered robot how to help them. That flips a usual assumption: the users are the experts.",
+        "plain": "Students designed a robot dog. Then they taught it how to help them.",
+        "role": "Co-author; ran the co-design classroom",
+        "partners": "Excel students; Kong, Jin, Ha, Kim, and team",
+        "methods": "Classroom co-design; LLM-powered human–robot collaboration",
+        "story": null
+      },
+      {
+        "id": "ai-skills",
+        "title": "AI Skills for Life",
+        "years": "Spring 2026 · Course and research",
+        "media": [
+          {
+            "src": "",
+            "alt": "",
+            "caption": "Class in action"
+          },
+          {
+            "src": "",
+            "alt": "",
+            "caption": "Student creative projects"
+          },
+          {
+            "src": "",
+            "alt": "",
+            "caption": "Reflection notes"
+          }
+        ],
+        "text": "Eleven students with IDD and I spent a semester using six AI tools: Gemini, Claude, ChatGPT, Copilot, Goblin.tools, and NotebookLM. Making decisions turned out to be the core skill for using AI well, and creative projects built real expertise. Students' work also showed where commercial AI tools still aren't accessible.",
+        "plain": "I taught students how to use AI tools. We learned that making choices is the most important AI skill. We also found ways AI tools can be easier to use.",
+        "role": "Co-instructor and researcher, with Nathan Heald",
+        "partners": "Georgia Tech Excel program",
+        "methods": "Course design; weekly reflections; creative projects",
+        "story": null
+      },
+      {
+        "id": "vr",
+        "title": "Showing strengths, not deficits, in workplace VR",
+        "years": "2021–2023 · CHI 2023",
+        "media": [
+          {
+            "src": "",
+            "alt": "",
+            "caption": "Scenario storyboards"
+          },
+          {
+            "src": "",
+            "alt": "",
+            "caption": "Generative toolkit"
+          },
+          {
+            "src": "",
+            "alt": "",
+            "caption": "VR prototype"
+          }
+        ],
+        "text": "Most \"empathy\" training shows neurodivergent people struggling. I worked with neurodivergent and neurotypical co-workers using generative toolkits and participatory scenario design. They asked for scenarios that make accommodations normal and tell real stories about neurodivergent strengths. That work now shapes my research on strengths-based LLM job coaching.",
+        "plain": "Many trainings only show what autistic people find hard. We made virtual reality that shows their strengths too.",
+        "role": "Lead researcher",
+        "partners": "Neurodivergent and neurotypical workers",
+        "methods": "Generative toolkits; participatory scenario design",
+        "story": null
+      }
+    ]
+  },
+  "footer": "© 2026 Rachel Lowy · This site has a plain-language mode, so it works for more people."
+}
