@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Site editor · Rachel Lowy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1e8;--panel:#fbfaf6;--ink:#2a2e27;--soft:#5c6258;--line:#e2ded2;--accent:#52695a;--tint:#dce3d8;--spark:#b5603a;--danger:#a23b2a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;font:15px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:var(--bg);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;min-height:36px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+button.primary:hover{background:#43584a}
+button.ghost{background:none;border-color:transparent}
+button.small{min-height:30px;padding:3px 9px;font-size:13.5px}
+button.danger{color:var(--danger)}
+:focus-visible{outline:3px solid var(--spark);outline-offset:2px}
+/* top bar */
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.bar h1{font-size:17px;margin:0 8px 0 0}
+.bar .status{color:var(--soft);font-size:14px;flex:1}
+.bar .status b{color:var(--spark)}
+/* layout */
+.main{display:grid;grid-template-columns:520px minmax(0,1fr);min-height:0}
+.side{display:grid;grid-template-columns:150px minmax(0,1fr);border-right:1px solid var(--line);background:var(--panel);min-height:0}
+.tabs{border-right:1px solid var(--line);padding:10px 6px;overflow:auto;display:flex;flex-direction:column;gap:2px}
+.tabs button{border:0;background:none;text-align:left;border-radius:6px;padding:8px 10px;min-height:36px}
+.tabs button[aria-current=true]{background:var(--tint);font-weight:700}
+.tabs hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+.panel{overflow:auto;padding:16px 18px 80px}
+.panel h2{font-size:19px;margin:0 0 4px}
+.panel .hint{color:var(--soft);font-size:13.5px;margin:0 0 14px}
+.field{margin:0 0 14px}
+.field>label,.field>.lbl{display:block;font-weight:700;font-size:13.5px;margin-bottom:4px}
+.field input[type=text],.field input[type=url],.field input[type=number],.field textarea,.field select,.inp{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;min-height:36px}
+.field textarea{min-height:90px;resize:vertical;line-height:1.5}
+.field textarea.plain{background:#f1f5ef}
+.field .help{font-size:12.5px;color:var(--soft);margin-top:3px}
+.check{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.check input{width:18px;height:18px;accent-color:var(--accent)}
+/* lists */
+.list{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+details.item{border:1px solid var(--line);border-radius:10px;background:#fff}
+details.item>summary{list-style:none;cursor:pointer;padding:9px 12px;display:flex;gap:8px;align-items:center}
+details.item>summary::-webkit-details-marker{display:none}
+details.item>summary .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+details.item>summary::before{content:"▸";color:var(--soft);font-size:12px}
+details.item[open]>summary::before{content:"▾"}
+details.item .body{padding:4px 12px 12px;border-top:1px solid var(--line)}
+.sub{border-left:3px solid var(--tint);padding-left:12px;margin:6px 0 14px}
+.strings .row{display:flex;gap:6px;margin-bottom:6px}
+/* media field */
+.media{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:start}
+.media .pv{width:84px;height:64px;border-radius:6px;background:var(--tint);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--accent);overflow:hidden;text-align:center}
+.media .pv img,.media .pv video{width:100%;height:100%;object-fit:cover}
+.media .btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+/* preview */
+.preview{display:grid;grid-template-rows:auto 1fr;min-height:0}
+.pbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.pbar select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:#fff;min-height:34px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-height:32px}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.frame{overflow:auto;display:flex;justify-content:center;background:#e9e5da;padding:0}
+.frame iframe{border:0;width:100%;height:100%;background:#fff;display:block}
+.frame.phone{padding:16px}
+.frame.phone iframe{width:390px;height:100%;min-height:700px;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
+/* theme */
+.swatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.preset{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:left;padding:8px}
+.preset .chips{display:flex;gap:3px}.preset .chips i{flex:1;height:16px;border-radius:3px;border:1px solid rgba(0,0,0,.08)}
+.colors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.color{display:flex;align-items:center;gap:8px}
+.color input[type=color]{width:40px;height:36px;border:1px solid var(--line);border-radius:8px;padding:2px;background:#fff;flex:none}
+.color .inp{font-family:ui-monospace,monospace;font-size:13px}
+.contrast{font-size:13.5px;margin:8px 0 16px;padding:10px 12px;border-radius:8px;background:#fff;border:1px solid var(--line)}
+.ok{color:#2e6b3e;font-weight:700}.bad{color:var(--danger);font-weight:700}
+/* library */
+.lib{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.lib button{padding:4px;display:flex;flex-direction:column;gap:4px;font-size:11.5px;overflow:hidden;text-align:left}
+.lib .pv{width:100%;aspect-ratio:4/3;border-radius:5px;background:var(--tint);overflow:hidden;display:flex;align-items:center;justify-content:center;color:var(--accent)}
+.lib .pv img,.lib .pv video{width:100%;height:100%;object-fit:cover}
+.lib span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* dialog + banners */
+dialog{border:1px solid var(--line);border-radius:14px;padding:20px;max-width:520px;width:calc(100% - 32px);color:var(--ink);background:var(--panel)}
+dialog::backdrop{background:rgba(30,32,28,.35)}
+dialog h2{margin:0 0 6px;font-size:19px}
+.banner{margin:0 0 14px;padding:10px 12px;border-radius:8px;background:#f6e6dc;font-size:14px}
+.banner .btns{display:flex;gap:8px;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+.pub{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;margin-bottom:8px}
+.pub .tt{font-weight:700;font-size:14px;line-height:1.35}
+.pub .meta{font-size:12.5px;color:var(--soft);margin:2px 0 8px}
+.pub .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:1000px){body{overflow:auto}.main{grid-template-columns:1fr}.side{grid-template-columns:1fr;max-height:none}.tabs{flex-direction:row;flex-wrap:wrap;border-right:0;border-bottom:1px solid var(--line)}.preview{height:80vh}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <h1>Site editor</h1>
+  <span class="status" id="status" role="status">Loading…</span>
+  <button type="button" id="btnConnect">GitHub connection</button>
+  <button type="button" id="btnDownload" title="Save a copy of your content to this computer">Download backup</button>
+  <button type="button" id="btnSave" class="primary">Save to website</button>
+</header>
+<div class="main">
+  <div class="side">
+    <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+    <div class="panel" id="panel"></div>
+  </div>
+  <div class="preview">
+    <div class="pbar">
+      <label for="pageSel" style="font-size:13.5px;color:var(--soft)">Preview</label>
+      <select id="pageSel"></select>
+      <span class="seg" role="group" aria-label="Screen size"><button type="button" data-w="desk" aria-pressed="true">Desktop</button><button type="button" data-w="phone" aria-pressed="false">Phone</button></span>
+      <label class="check" style="font-weight:400;margin-left:auto"><input type="checkbox" id="plainPrev"> Plain language</label>
+    </div>
+    <div class="frame" id="frame"><iframe id="pv" title="Live preview of your website"></iframe></div>
+  </div>
+</div>
+
+<dialog id="gh">
+  <h2>Connect to GitHub</h2>
+  <p class="hint" style="color:var(--soft);font-size:14px">The editor saves straight to the GitHub repository your site is published from. You need a <b>fine-grained personal access token</b> with <b>Contents: Read and write</b> access to that one repository. The README explains how to make one in about two minutes. The token is stored only in this browser on this computer.</p>
+  <div class="field"><label for="ghOwner">GitHub username</label><input class="inp" id="ghOwner" type="text" placeholder="rachel-lowy"></div>
+  <div class="field"><label for="ghRepo">Repository</label><input class="inp" id="ghRepo" type="text" placeholder="rachel-lowy.github.io"></div>
+  <div class="field"><label for="ghBranch">Branch</label><input class="inp" id="ghBranch" type="text" placeholder="main"></div>
+  <div class="field"><label for="ghToken">Access token</label><input class="inp" id="ghToken" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+  <p id="ghMsg" style="font-size:14px;min-height:1.5em"></p>
+  <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+    <button type="button" id="ghForget" class="ghost danger">Forget token</button>
+    <button type="button" id="ghCancel">Close</button>
+    <button type="button" id="ghGo" class="primary">Connect and load</button>
+  </div>
+</dialog>
+<input type="file" id="filePick" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="editor.js"></script>
+</body>
+</html>
