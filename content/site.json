@@ -17,12 +17,12 @@
     "greeting": "Hi, I'm Rachel.",
     "subtitle": "PhD, Human-Centered Computing, Georgia Tech · Speech-language pathologist",
     "tagline": "I design technology that changes the systems around people, rather than changing people.",
-    "headshot": "",
-    "headshotAlt": "Portrait of Rachel Lowy",
+    "headshot": "media/lowy-headshot.jpg",
+    "headshotAlt": "Professional headshot. A smiling woman in a park. She is white with curly brown hair and is wearing a black and white striped shirt. ",
     "email": "rlowy3@gatech.edu",
     "scholar": "https://scholar.google.com/citations?user=wfEyZh8AAAAJ&hl=en",
     "linkedin": "https://www.linkedin.com/in/rachel-lowy",
-    "cv": "Lowy_CV.pdf"
+    "cv": "media/lowy-cv-2026.pdf"
   },
   "intro": {
     "text": "For nearly a decade I worked as a speech-language pathologist with children and adults with disabilities, in clinics, homes, and schools. Again and again, I saw families set aside assistive devices because they didn't fit how people actually learned and communicated. That's why I do research: I use inclusive, participatory methods in mixed-ability and mixed-neurotype settings, so the people who will live with a technology help decide what it becomes.",
