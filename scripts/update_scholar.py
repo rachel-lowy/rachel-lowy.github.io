@@ -8,6 +8,7 @@ so the site keeps showing the last good list.
 import json
 import os
 import sys
+import time
 from datetime import datetime, timezone
 
 SCHOLAR_ID = os.environ.get("SCHOLAR_ID", "wfEyZh8AAAAJ")
@@ -58,24 +59,34 @@ def main():
             "citations": pub.get("num_citations", 0),
             "url": prev.get("url", ""),
         }
-        # Only look up full details (authors, venue, link) for new papers, to keep requests low.
+        # Only look up full details (authors, venue, link) for papers missing them, to keep requests low.
+        # Google sometimes slows down automated requests, so try a few times with a pause.
         if not item["authors"]:
-            try:
-                full = scholarly.fill(pub)
-                fb = full.get("bib", {})
-                item["authors"] = fb.get("author", "").replace(" and ", ", ")
-                item["venue"] = fb.get("venue") or fb.get("journal") or fb.get("conference") or fb.get("citation") or item["venue"]
-                item["url"] = full.get("pub_url", "") or item["url"]
-            except Exception as e:
-                print(f"Could not get details for '{title}' ({e}); using the short version.")
+            for attempt in range(3):
+                try:
+                    full = scholarly.fill(pub)
+                    fb = full.get("bib", {})
+                    item["authors"] = fb.get("author", "").replace(" and ", ", ")
+                    item["venue"] = fb.get("venue") or fb.get("journal") or fb.get("conference") or fb.get("citation") or item["venue"]
+                    item["url"] = full.get("pub_url", "") or item["url"]
+                    if item["authors"]:
+                        break
+                except Exception as e:
+                    print(f"Try {attempt + 1}: could not get details for '{title}' ({e}).")
+                time.sleep(10 * (attempt + 1))
+            if not item["authors"]:
+                print(f"Still missing authors for '{title}'. Will try again next run.")
         items.append(item)
 
     items.sort(key=lambda p: int(p["year"]) if p["year"].isdigit() else 0, reverse=True)
 
-    if [key(p["title"]) for p in items] == [key(p["title"]) for p in previous.get("items", [])] and \
-       [p["citations"] for p in items] == [p.get("citations") for p in previous.get("items", [])]:
+    if items == previous.get("items", []):
         print("No changes since last time.")
         return 0
+
+    missing = [p["title"] for p in items if not p["authors"]]
+    if missing:
+        print(f"{len(missing)} paper(s) still without authors; they'll be retried next run.")
 
     data = {
         "updated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
