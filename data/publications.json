@@ -1,72 +1,8 @@
 {
-  "updated": "",
-  "source": "seed",
+  "updated": "2026-12-09T17:18:02+00:00",
+  "source": "Google Scholar",
   "scholarId": "wfEyZh8AAAAJ",
   "items": [
-    {
-      "title": "Working Together Toward Interdependence: Factors, Barriers, and Technological Support for Successful Social Interactions Among Neurodiverse People",
-      "authors": "H Kong, R Lowy, Y Choi, J Kim",
-      "venue": "CHI Conference on Human Factors in Computing Systems",
-      "year": "2025",
-      "citations": 0,
-      "url": "https://doi.org/10.1145/3706598.3713344"
-    },
-    {
-      "title": "Research-Education Partnerships: A Co-Design Classroom for College Students with IDD",
-      "authors": "R Lowy, K Magiawala, S Mittal, K Hall, J Roberts, J Kim",
-      "venue": "Proceedings of the ACM on Human-Computer Interaction (CSCW)",
-      "year": "2024",
-      "citations": 0,
-      "url": "https://doi.org/10.1145/3687050"
-    },
-    {
-      "title": "Co-designing Robot Dogs with and for Neurodivergent Individuals: Opportunities and Challenges",
-      "authors": "H Kong, D Xie, A Chandra, R Lowy, A Maignan, S Ha, C Park, J Kim",
-      "venue": "ASSETS 2024",
-      "year": "2024",
-      "citations": 0,
-      "url": "https://doi.org/10.1145/3663548.3675603"
-    },
-    {
-      "title": "Designing for Strengths: Opportunities to Support Neurodiversity in the Workplace",
-      "authors": "K Hall, P Arora, R Lowy, J Kim",
-      "venue": "CHI Conference on Human Factors in Computing Systems",
-      "year": "2024",
-      "citations": 0,
-      "url": "https://doi.org/10.1145/3613904.3642424"
-    },
-    {
-      "title": "Understanding Online Job and Housing Search Practices of Neurodiverse Young Adults to Support Their Independence",
-      "authors": "H Kong, S Yadav, R Lowy, D Ruzinov, J Kim",
-      "venue": "CHI Conference on Human Factors in Computing Systems",
-      "year": "2024",
-      "citations": 0,
-      "url": "https://doi.org/10.1145/3613904.3642578"
-    },
-    {
-      "title": "Building Causal Agency in Autistic Students through Iterative Reflection in Collaborative Transition Planning",
-      "authors": "R Lowy, C Lee, G Abowd, J Kim",
-      "venue": "Proceedings of the ACM on Human-Computer Interaction (CSCW)",
-      "year": "2023",
-      "citations": 0,
-      "url": "https://doi.org/10.1145/3610037"
-    },
-    {
-      "title": "Toward Inclusive Mindsets: Design Opportunities to Represent Neurodivergent Work Experiences to Neurotypical Co-Workers in Virtual Reality",
-      "authors": "R Lowy, L Gao, K Hall, J Kim",
-      "venue": "CHI Conference on Human Factors in Computing Systems",
-      "year": "2023",
-      "citations": 0,
-      "url": "https://doi.org/10.1145/3544548.3581399"
-    },
-    {
-      "title": "Breaking Down the Visual Barrier: Designing Data Interactions for the Visually Impaired in Informal Learning Settings",
-      "authors": "J Roberts, R Lowy, H Li, J Bellona, L Smith, A Bower",
-      "venue": "CSCL 2023",
-      "year": "2023",
-      "citations": 0,
-      "url": "https://doi.org/10.22318/cscl2023.104721"
-    },
     {
       "title": "Teaching AI Literacy and Self-Determination for Students with Intellectual and Developmental Disabilities",
       "authors": "N Heald, R Lowy",
@@ -74,6 +10,102 @@
       "year": "2026",
       "citations": 0,
       "url": "https://hdl.handle.net/1853/81982"
+    },
+    {
+      "title": "Working together toward interdependence: Chatbot-based support for balanced social interactions between neurodivergent and neurotypical individuals",
+      "authors": "",
+      "venue": "Proceedings of the 2025 CHI Conference on Human Factors in Computing Systems …, 2025",
+      "year": "2025",
+      "citations": 24,
+      "url": ""
+    },
+    {
+      "title": "Designing for strengths: Opportunities to support neurodiversity in the workplace",
+      "authors": "K Hall, P Arora, R Lowy, J Kim",
+      "venue": "CHI Conference on Human Factors in Computing Systems",
+      "year": "2024",
+      "citations": 57,
+      "url": "https://doi.org/10.1145/3613904.3642424"
+    },
+    {
+      "title": "Understanding online job and housing search practices of neurodiverse young adults to support their independence",
+      "authors": "H Kong, S Yadav, R Lowy, D Ruzinov, J Kim",
+      "venue": "CHI Conference on Human Factors in Computing Systems",
+      "year": "2024",
+      "citations": 14,
+      "url": "https://doi.org/10.1145/3613904.3642578"
+    },
+    {
+      "title": "Research-Education Partnerships: A Co-Design Classroom for College Students with Intellectual and Developmental Disabilities",
+      "authors": "R Lowy, K Magiawala, S Mittal, K Hall, J Roberts, J Kim",
+      "venue": "Proceedings of the ACM on Human-Computer Interaction (CSCW)",
+      "year": "2024",
+      "citations": 11,
+      "url": "https://doi.org/10.1145/3687050"
+    },
+    {
+      "title": "Co-designing Robot Dogs with and for Neurodivergent Individuals: Opportunities and Challenges",
+      "authors": "H Kong, D Xie, A Chandra, R Lowy, A Maignan, S Ha, C Park, J Kim",
+      "venue": "ASSETS 2024",
+      "year": "2024",
+      "citations": 4,
+      "url": "https://doi.org/10.1145/3663548.3675603"
+    },
+    {
+      "title": "Toward Inclusive Mindsets: Design Opportunities to Represent Neurodivergent Work Experiences to Neurotypical Co-Workers in Virtual Reality",
+      "authors": "R Lowy, L Gao, K Hall, J Kim",
+      "venue": "CHI Conference on Human Factors in Computing Systems",
+      "year": "2023",
+      "citations": 45,
+      "url": "https://doi.org/10.1145/3544548.3581399"
+    },
+    {
+      "title": "Building causal agency in autistic students through iterative reflection in collaborative transition planning",
+      "authors": "R Lowy, C Lee, G Abowd, J Kim",
+      "venue": "Proceedings of the ACM on Human-Computer Interaction (CSCW)",
+      "year": "2023",
+      "citations": 17,
+      "url": "https://doi.org/10.1145/3610037"
+    },
+    {
+      "title": "Breaking down the visual barrier: Designing data interactions for the visually impaired in informal learning settings",
+      "authors": "J Roberts, R Lowy, H Li, J Bellona, L Smith, A Bower",
+      "venue": "CSCL 2023",
+      "year": "2023",
+      "citations": 9,
+      "url": "https://doi.org/10.22318/cscl2023.104721"
+    },
+    {
+      "title": "Static and Changing Roles in Transdisciplinary Co-Design",
+      "authors": "",
+      "venue": "Proceedings of the 16th International Conference of the Learning Sciences …, 2022",
+      "year": "2022",
+      "citations": 0,
+      "url": ""
+    },
+    {
+      "title": "Infant social attention: an endophenotype of ASD‐related traits?",
+      "authors": "",
+      "venue": "Journal of Child Psychology and Psychiatry 58 (3), 270-281, 2017",
+      "year": "2017",
+      "citations": 52,
+      "url": ""
+    },
+    {
+      "title": "Developmental changes in infant brain activity during naturalistic social experiences",
+      "authors": "",
+      "venue": "Developmental psychobiology 57 (7), 842-853, 2015",
+      "year": "2015",
+      "citations": 137,
+      "url": ""
+    },
+    {
+      "title": "Early behavioral intervention is associated with normalized brain activity in young children with autism",
+      "authors": "",
+      "venue": "Journal of the American Academy of Child & Adolescent Psychiatry 51 (11 …, 2012",
+      "year": "2012",
+      "citations": 1212,
+      "url": ""
     }
   ]
 }
