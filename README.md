@@ -12,14 +12,14 @@ It has no build step and no framework.
 | File | What it does |
 |---|---|
 | `index.html`, `portfolio.html`, `publications.html`, `project.html` | The pages. They're tiny shells; `site.js` fills them in. |
-| `site.js` | Builds every page from your content, and runs the plain-language switch. |
+| `site.js` | Builds every page from your content, and runs the Academic / Simple / Pictures switch. |
 | `style.css` | Layout and default styles. Colors and fonts come from `content/site.json`. |
 | `content/site.json` | All your words, links, photo choices, colors and fonts. |
 | `data/publications.json` | Your Google Scholar list (written by the weekly update; don't edit by hand). |
 | `media/` | Photos, videos and PDFs you upload in the editor. |
 | `editor.html`, `editor.js` | Your editing tool. |
+| `logo.svg` | Your block logo; also the icon in the browser tab. |
 | `scripts/update_scholar.py`, `.github/workflows/update-publications.yml` | The weekly Google Scholar update. |
-| `Lowy_CV.pdf` | Your CV. |
 | `CNAME` | Tells GitHub Pages to use rachel-lowy.com. |
 
 ## One-time setup
@@ -80,11 +80,15 @@ Treat it like a password: don't email it or paste it anywhere except the editor.
 Good to know:
 
 - **Formatting in text boxes:** `**bold**`, `*italic*`, `[link text](https://example.com)`.
-- **Plain-language boxes** (light green) are shown when visitors switch on plain language. Leave one empty and the regular text shows instead.
+- **Three versions:** visitors can read the site as **Academic** (the default), **Simple** or **Pictures**. At the top of each editor section, switch **Editing** between Academic, Simple and Pictures. Fields marked with a colored version tag change only that version; leave one empty and the site shows the Academic text (Pictures falls back to Simple first). The preview switches with you. Simple mode can show short points with emoji; Pictures mode shows picture tiles and bigger photos.
+- **Link to a version:** add `?mode=simple` or `?mode=pictures` to any address, e.g. rachel-lowy.com/?mode=simple.
+- **Job market box:** turn it on or off, choose where it sits (beside or under your photo), pick an emoji, write the heading and sentence, and add, remove or reorder its links (CV, Teaching, Research, Portfolio, Publications or any web address). Leave the links empty for words only.
+- **Accessibility checks:** this tab lists pictures that need a description and colors that are too light (with a red number if anything needs fixing), plus suggestions such as projects without photos for Pictures mode.
+- **HTML & code:** open any of the site's files, edit them directly, download them, or save them to the website. You can also download the page in the preview as one HTML file.
 - **Photos and videos:** Upload in any photo slot, or in **Files**. Big photos are shrunk automatically. Videos up to 25 MB can be uploaded; for longer videos, put them on YouTube or Vimeo (unlisted is fine) and paste the link into the slot.
 - **Always describe your photos** in the "Describe the photo" box. Screen reader users rely on it.
 - **Colors & fonts:** try the palettes, adjust any color, and switch fonts. The readability check tells you if text gets too faint. Nothing goes live until you Save.
-- **Publications:** feature papers on the homepage, hide any, add a badge like "Best Paper," or a plain-language summary. Papers not on Scholar yet go under "Not on Scholar yet."
+- **Publications:** feature papers on the homepage, hide any, add a badge like "Best Paper," or a simple summary. Papers not on Scholar yet go under "Not on Scholar yet."
 - **Project story pages:** in Portfolio, open a project and click "Create a full project story page."
 - **Unsaved work** is kept in the browser if you close the tab, and the editor offers to restore it. Uploaded files that weren't saved yet do need to be uploaded again.
 - **Download backup** saves a copy of all your content to your computer.

@@ -1,62 +1,139 @@
 {
-  "theme": {
-    "preset": "Sage field notebook",
-    "bg": "#fbfaf6",
-    "paper": "#f4f1e8",
-    "ink": "#2a2e27",
-    "soft": "#5c6258",
-    "line": "#e2ded2",
-    "accent": "#52695a",
-    "accentTint": "#dce3d8",
-    "spark": "#b5603a",
-    "headingFont": "Source Serif 4",
-    "bodyFont": "Atkinson Hyperlegible"
-  },
   "profile": {
     "name": "Rachel Lowy",
-    "greeting": "Hi, I'm Rachel.",
-    "subtitle": "PhD, Human-Centered Computing, Georgia Tech · Speech-language pathologist",
-    "tagline": "I design technology that changes the systems around people, rather than changing people.",
+    "tagline": "I build agency-centered technology with neurodivergent communities to strengthen self-advocacy at school, at work, and beyond.",
+    "taglineSimple": "I make technology **with** neurodivergent people, so they can speak up for themselves at school and at work.",
+    "taglinePic": "I make technology with neurodivergent people.",
     "headshot": "media/lowy-headshot.jpg",
     "headshotAlt": "Professional headshot. A smiling woman in a park. She is white with curly brown hair and is wearing a black and white striped shirt. ",
     "email": "rlowy3@gatech.edu",
     "scholar": "https://scholar.google.com/citations?user=wfEyZh8AAAAJ&hl=en",
     "linkedin": "https://www.linkedin.com/in/rachel-lowy",
-    "cv": "media/lowy-cv-2026.pdf"
-  },
-  "intro": {
-    "text": "For nearly a decade I worked as a speech-language pathologist with children and adults with disabilities, in clinics, homes, and schools. Again and again, I saw families set aside assistive devices because they didn't fit how people actually learned and communicated. That's why I do research: I use inclusive, participatory methods in mixed-ability and mixed-neurotype settings, so the people who will live with a technology help decide what it becomes.",
-    "plain": "I used to be a speech therapist. I saw many families stop using devices that did not fit their lives. Now I make technology together with disabled and neurodivergent people, so it fits their lives.",
-    "more": "I recently defended my PhD at Georgia Tech, advised by [Jennifer G. Kim](https://faculty.cc.gatech.edu/~jkim693/)."
+    "cv": "media/lowy-cv-2026.pdf",
+    "cvButton": true,
+    "cvLabel": "Download CV"
   },
   "market": {
     "show": true,
-    "title": "I'm on the 2026–27 academic job market",
-    "lead": "I'm applying for tenure-track Assistant Professor positions in:",
-    "items": [
-      "Human-centered computing and HCI",
-      "AI in education and learning technologies",
-      "Human-centered AI and data science"
+    "place": "beside",
+    "emoji": "📣",
+    "title": "On the 2026–27 job market!",
+    "titleSimple": "I'm looking for a job!",
+    "text": "I'm seeking **tenure-track faculty** positions and **industry research** roles in HCI, AI in education, and human-centered AI.",
+    "plain": "I want to be a professor, or a researcher at a company.",
+    "pic": "Looking for faculty and industry research jobs.",
+    "links": [
+      {
+        "kind": "teaching",
+        "label": ""
+      },
+      {
+        "kind": "portfolio",
+        "label": ""
+      }
+    ]
+  },
+  "intro": {
+    "text": "For nearly a decade I worked as a **speech-language pathologist** with children and adults with disabilities, in clinics, homes, and schools. Again and again, I saw families set aside assistive devices because they didn't fit how people actually learned and communicated. That's why I do research: I use **inclusive, participatory methods** in mixed-ability and mixed-neurotype settings, so the people who will live with a technology help decide what it becomes.",
+    "plain": "I used to be a speech therapist. I saw many families stop using devices that did not fit their lives. Now I make technology together with disabled and neurodivergent people, so it fits their lives.",
+    "more": "I recently defended my PhD at Georgia Tech, advised by [Jennifer G. Kim](https://faculty.cc.gatech.edu/~jkim693/).",
+    "points": [
+      {
+        "emoji": "🗣️",
+        "text": "I used to be a **speech-language pathologist**. I helped kids and adults with disabilities communicate."
+      },
+      {
+        "emoji": "💡",
+        "text": "I saw that a lot of technology **didn't fit** how people really learn and talk. So people stopped using it."
+      },
+      {
+        "emoji": "🤝",
+        "text": "Now I do research. I **design technology together** with the people who will use it."
+      },
+      {
+        "emoji": "🎓",
+        "text": "I finished my PhD at Georgia Tech in 2026."
+      }
+    ],
+    "tiles": [
+      {
+        "emoji": "🗣️",
+        "label": "Speech therapist",
+        "image": "",
+        "imageAlt": ""
+      },
+      {
+        "emoji": "🤝",
+        "label": "Design together",
+        "image": "",
+        "imageAlt": ""
+      },
+      {
+        "emoji": "🎓",
+        "label": "PhD, Georgia Tech",
+        "image": "",
+        "imageAlt": ""
+      }
     ]
   },
   "news": [
     {
       "date": "Nov 2026",
-      "text": "Defended my dissertation, *Creating Space for Choice*."
+      "text": "Defended my dissertation, *Creating Space for Choice*.",
+      "plain": "I finished my PhD!",
+      "pic": "Finished my PhD",
+      "emoji": "🎓",
+      "image": "",
+      "imageAlt": ""
     },
     {
       "date": "Oct 2026",
-      "text": "Presented “Using AI in IPSE” at the SOTA Conference in Sacramento."
+      "text": "Presented “Using AI in IPSE” at the SOTA Conference in Sacramento.",
+      "plain": "I gave a talk about AI in college programs.",
+      "pic": "Gave a talk in Sacramento",
+      "emoji": "🎤",
+      "image": "",
+      "imageAlt": ""
     },
     {
       "date": "Spring 2026",
-      "text": "Co-taught *AI Skills for Life* with the Georgia Tech Excel program."
+      "text": "Co-taught *AI Skills for Life* with the Georgia Tech Excel program.",
+      "plain": "I co-taught a class called *AI Skills for Life*.",
+      "pic": "Taught *AI Skills for Life*",
+      "emoji": "🧑‍🏫",
+      "image": "",
+      "imageAlt": ""
     },
     {
       "date": "2025",
-      "text": "Received the Foley Scholar and Chih Foundation awards."
+      "text": "Received the Foley Scholar and Chih Foundation awards.",
+      "plain": "I won two awards for my research.",
+      "pic": "Won two awards",
+      "emoji": "🏆",
+      "image": "",
+      "imageAlt": ""
     }
   ],
+  "headings": {
+    "news": "News",
+    "newsSimple": "What's new",
+    "research": "Research",
+    "researchSimple": "My research",
+    "researchLink": "Portfolio with photos and process",
+    "researchLinkSimple": "See photos of my projects",
+    "publications": "Selected publications",
+    "publicationsSimple": "My papers",
+    "next": "Where I'm going next",
+    "nextSimple": "What I want to do next"
+  },
+  "emoji": {
+    "news": "🗞️",
+    "research": "🔬",
+    "next": "🧭",
+    "publications": "📄",
+    "clinic": "🩺",
+    "portfolio": "🧩"
+  },
   "highlight": {
     "show": true,
     "number": "0% → 45%",
@@ -69,9 +146,6 @@
       "title": "Creating Space for Choice: LLM-assisted assignment personalization in inclusive higher education",
       "authors": "",
       "venue": "2024–2026 · Georgia Tech Excel program",
-      "image": "",
-      "imageAlt": "",
-      "video": "",
       "placeholder": "MyChoice",
       "text": "Students with IDD are rarely involved in decisions about their own education and are often under-challenged. With students and staff, I co-designed and deployed MyChoice. Outcomes didn't depend on personalization; student choice and student-led reflection made the difference.",
       "plain": "An AI tool that lets students choose how to change their assignments. What helped most was letting students choose and think about their own goals.",
@@ -80,16 +154,62 @@
           "label": "Project story",
           "url": "project.html?id=mychoice"
         }
-      ]
+      ],
+      "gallery": [
+        {
+          "src": "",
+          "alt": "",
+          "caption": "We designed it together"
+        },
+        {
+          "src": "",
+          "alt": "",
+          "caption": "Students pick how to learn"
+        },
+        {
+          "src": "",
+          "alt": "",
+          "caption": "Then they reflect"
+        }
+      ],
+      "voices": [
+        {
+          "kind": "quote",
+          "text": "I liked having the power",
+          "who": "Student 17",
+          "src": "",
+          "alt": "",
+          "caption": ""
+        },
+        {
+          "kind": "quote",
+          "text": "I have a toolbox of my own",
+          "who": "Advisor 1",
+          "src": "",
+          "alt": "",
+          "caption": ""
+        },
+        {
+          "kind": "quote",
+          "text": "Dang, I didn't know I could explain and talk things out like this",
+          "who": "Student 24",
+          "src": "",
+          "alt": "",
+          "caption": ""
+        }
+      ],
+      "titleSimple": "MyChoice: students choose how they learn",
+      "who": "College students with intellectual disabilities",
+      "what": "We built an AI tool together. It let students **pick how** to do their assignments.",
+      "learned": "Having a choice helped students the most.",
+      "voicesLabel": "Voices from MyChoice",
+      "voicesLabelSimple": "What students said"
     },
     {
       "badge": "",
       "title": "Toward Inclusive Mindsets: Representing neurodivergent work experiences in VR",
       "authors": "Lowy, R., Gao, L., Hall, K., Kim, J.",
       "venue": "CHI 2023",
-      "image": "",
-      "imageAlt": "",
-      "video": "",
       "placeholder": "Workplace VR",
       "text": "Working with neurodivergent and neurotypical co-workers, I found a need for training scenarios that normalize accommodations and share real stories of neurodivergent strengths, rather than generic portrayals of weakness.",
       "plain": "Virtual reality that helps co-workers learn about autistic colleagues' strengths, not just their struggles.",
@@ -102,16 +222,15 @@
           "label": "Portfolio",
           "url": "portfolio.html#vr"
         }
-      ]
+      ],
+      "gallery": [],
+      "voices": []
     },
     {
       "badge": "",
       "title": "Research-Education Partnerships: A co-design classroom for college students with IDD",
       "authors": "Lowy, R., Magiawala, K., Mittal, S., Hall, K., Roberts, J., Kim, J.",
       "venue": "CSCW 2024",
-      "image": "",
-      "imageAlt": "",
-      "video": "",
       "placeholder": "Co-design classroom",
       "text": "A design course where students with IDD partner with researchers on real problems. It produced a robot support dog, an AI job coach, and the MyChoice platform, and showed how to align teaching and research goals in the same classroom.",
       "plain": "A class where students and researchers invented technology together.",
@@ -124,16 +243,15 @@
           "label": "Portfolio",
           "url": "portfolio.html#classroom"
         }
-      ]
+      ],
+      "gallery": [],
+      "voices": []
     },
     {
       "badge": "",
       "title": "Building Causal Agency in Autistic Students through Iterative Reflection in Collaborative Transition Planning",
       "authors": "Lowy, R., Lee, C., Abowd, G., Kim, J.",
       "venue": "CSCW 2023",
-      "image": "",
-      "imageAlt": "",
-      "video": "",
       "placeholder": "Transition planning",
       "text": "Interviews with autistic young adults, parents, and professionals produced design guidelines for tools that support self-directed transitions from high school to adulthood.",
       "plain": "How technology can help autistic teens plan their own future after high school.",
@@ -142,7 +260,9 @@
           "label": "Paper",
           "url": "https://doi.org/10.1145/3610037"
         }
-      ]
+      ],
+      "gallery": [],
+      "voices": []
     }
   ],
   "next": [
@@ -248,7 +368,6 @@
   },
   "portfolio": {
     "intro": "Most of my work happens in classrooms, workplaces, and community programs, not in a lab. These are stories from that work: who I designed with, what we made, and what changed.",
-    "plain": "This page shows projects I made together with other people. It shows who helped, what we made, and what changed.",
     "projects": [
       {
         "id": "mychoice",
@@ -460,7 +579,26 @@
         "methods": "Generative toolkits; participatory scenario design",
         "story": null
       }
-    ]
+    ],
+    "introSimple": "This page shows projects I made together with other people. It shows who helped, what we made, and what changed."
   },
-  "footer": "© 2026 Rachel Lowy · This site has a plain-language mode, so it works for more people."
+  "footer": "© 2026 Rachel Lowy · This site has Academic, Simple and Pictures modes, so it works for more people.",
+  "theme": {
+    "preset": "Dissertation slides",
+    "ink": "#1f2429",
+    "soft": "#5b636b",
+    "line": "#dadee2",
+    "panel": "#f2f3f4",
+    "link": "#17415f",
+    "warm": "#b4530f",
+    "sections": {
+      "research": "#1f6f8b",
+      "portfolio": "#2f6b3a",
+      "publications": "#6a2c70",
+      "clinic": "#4a90c8"
+    },
+    "headingFont": "Open Sans",
+    "bodyFont": "Open Sans",
+    "quoteFont": "EB Garamond"
+  }
 }
