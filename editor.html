@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f1e8;--panel:#fbfaf6;--ink:#2a2e27;--soft:#5c6258;--line:#e2ded2;--accent:#52695a;--tint:#dce3d8;--spark:#b5603a;--danger:#a23b2a}
+:root{--bg:#eef0f2;--panel:#fbfbfc;--ink:#1f2429;--soft:#5b636b;--line:#dadee2;--accent:#17415f;--tint:#e3eaf0;--spark:#b4530f;--danger:#a23b2a;--simple:#2f6b3a;--pictures:#6a2c70}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;font:15px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--ink);background:var(--bg);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
@@ -16,7 +16,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 12px;min-height:36px}
 button:hover{border-color:var(--accent)}
 button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-button.primary:hover{background:#43584a}
+button.primary:hover{background:#0f2f47}
 button.ghost{background:none;border-color:transparent}
 button.small{min-height:30px;padding:3px 9px;font-size:13.5px}
 button.danger{color:var(--danger)}
@@ -28,7 +28,7 @@ button.danger{color:var(--danger)}
 .bar .status b{color:var(--spark)}
 /* layout */
 .main{display:grid;grid-template-columns:520px minmax(0,1fr);min-height:0}
-.side{display:grid;grid-template-columns:150px minmax(0,1fr);border-right:1px solid var(--line);background:var(--panel);min-height:0}
+.side{display:grid;grid-template-columns:170px minmax(0,1fr);border-right:1px solid var(--line);background:var(--panel);min-height:0}
 .tabs{border-right:1px solid var(--line);padding:10px 6px;overflow:auto;display:flex;flex-direction:column;gap:2px}
 .tabs button{border:0;background:none;text-align:left;border-radius:6px;padding:8px 10px;min-height:36px}
 .tabs button[aria-current=true]{background:var(--tint);font-weight:700}
@@ -41,6 +41,33 @@ button.danger{color:var(--danger)}
 .field input[type=text],.field input[type=url],.field input[type=number],.field textarea,.field select,.inp{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 9px;background:#fff;min-height:36px}
 .field textarea{min-height:90px;resize:vertical;line-height:1.5}
 .field textarea.plain{background:#f1f5ef}
+/* versions */
+.verbar{position:sticky;top:-16px;z-index:5;display:flex;align-items:center;gap:6px;margin:-16px -18px 12px;padding:10px 18px;background:var(--panel);border-bottom:1px solid var(--line)}
+.verbar span{font-size:13.5px;font-weight:700;color:var(--soft);margin-right:4px}
+.verbar button{min-height:32px;padding:4px 12px;font-size:14px}
+.verbar button[aria-pressed=true].v-academic{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.verbar button[aria-pressed=true].v-simple{background:var(--simple);border-color:var(--simple);color:#fff;font-weight:700}
+.verbar button[aria-pressed=true].v-pictures{background:var(--pictures);border-color:var(--pictures);color:#fff;font-weight:700}
+.vchip{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:0 7px;vertical-align:1px;color:#fff;background:var(--accent)}
+.vchip.v-simple{background:var(--simple)}.vchip.v-pictures{background:var(--pictures)}
+.field textarea.v-simple,.field input.v-simple{background:#f1f6f2;border-color:#b9d1bf}
+.field textarea.v-pictures,.field input.v-pictures{background:#f6f1f6;border-color:#d6bfd6}
+.field ::placeholder{color:#9aa1a8;font-style:italic}
+.vnote{font-size:13.5px;margin:0 0 14px;padding:8px 10px;border-radius:8px;background:#f1f6f2}
+.vnote.v-pictures{background:#f6f1f6}
+.copyfrom{margin-top:4px}
+.warn{margin-top:6px;font-size:13px;color:var(--danger);font-weight:700}
+.info{margin-top:6px;font-size:13px;color:var(--soft)}
+/* checks + code */
+.count{display:inline-block;min-width:20px;text-align:center;font-size:12px;font-weight:700;border-radius:999px;padding:0 6px;background:var(--danger);color:#fff}
+.count.ok0{background:#2e6b3e}
+.chk-h{font-size:15px;margin:16px 0 8px}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.checks li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:#fff;border:1px solid var(--line);border-left:4px solid var(--soft);border-radius:8px;padding:8px 10px;font-size:14px}
+.checks li button{white-space:nowrap;flex:none}
+.checks li.fix{border-left-color:var(--danger)}
+textarea.code{width:100%;min-height:420px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;white-space:pre;overflow:auto;tab-size:2}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .field .help{font-size:12.5px;color:var(--soft);margin-top:3px}
 .check{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
 .check input{width:18px;height:18px;accent-color:var(--accent)}
@@ -67,7 +94,7 @@ details.item .body{padding:4px 12px 12px;border-top:1px solid var(--line)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;border-radius:0;min-height:32px}
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}
-.frame{overflow:auto;display:flex;justify-content:center;background:#e9e5da;padding:0}
+.frame{overflow:auto;display:flex;justify-content:center;background:#e4e7ea;padding:0}
 .frame iframe{border:0;width:100%;height:100%;background:#fff;display:block}
 .frame.phone{padding:16px}
 .frame.phone iframe{width:390px;height:100%;min-height:700px;border-radius:14px;box-shadow:0 0 0 1px var(--line)}
@@ -121,7 +148,7 @@ dialog h2{margin:0 0 6px;font-size:19px}
       <label for="pageSel" style="font-size:13.5px;color:var(--soft)">Preview</label>
       <select id="pageSel"></select>
       <span class="seg" role="group" aria-label="Screen size"><button type="button" data-w="desk" aria-pressed="true">Desktop</button><button type="button" data-w="phone" aria-pressed="false">Phone</button></span>
-      <label class="check" style="font-weight:400;margin-left:auto"><input type="checkbox" id="plainPrev"> Plain language</label>
+      <label for="modePrev" style="font-size:13.5px;color:var(--soft);margin-left:auto">Version</label><select id="modePrev"><option value="academic">Academic</option><option value="simple">Simple</option><option value="pictures">Pictures</option></select>
     </div>
     <div class="frame" id="frame"><iframe id="pv" title="Live preview of your website"></iframe></div>
   </div>
