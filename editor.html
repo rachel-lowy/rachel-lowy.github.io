@@ -118,6 +118,21 @@ details.item .body{padding:4px 12px 12px;border-top:1px solid var(--line)}
 dialog{border:1px solid var(--line);border-radius:14px;padding:20px;max-width:520px;width:calc(100% - 32px);color:var(--ink);background:var(--panel)}
 dialog::backdrop{background:rgba(30,32,28,.35)}
 dialog h2{margin:0 0 6px;font-size:19px}
+.wprompt{margin:0 0 14px;padding:12px 14px;border-radius:10px;background:#e8f1f4;border:1.5px solid #b9d3dc;font-size:14px}
+.wprompt b{display:block;font-size:14.5px;margin-bottom:2px}
+.wprompt .btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.wrow{border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;margin-bottom:8px}
+.wrow .top{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.wrow .w{font-weight:700;font-size:15.5px}
+.wrow .where{font-size:12.5px;color:var(--soft)}
+.wrow textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 9px;min-height:54px;margin-top:6px;font:inherit}
+.wrow .inp{margin-top:6px}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
+.sw input{width:38px;height:22px;accent-color:var(--accent)}
+.draft{font-size:12px;color:var(--spark);font-weight:700}
+.sugg{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;border:1px dashed #b9c3cb;border-radius:10px;padding:9px 12px;margin-bottom:8px;background:#fff}
+.sugg .d{font-size:13px;color:var(--soft)}
+.sugg .btns{display:flex;gap:6px;flex:none}
 .banner{margin:0 0 14px;padding:10px 12px;border-radius:8px;background:#f6e6dc;font-size:14px}
 .banner .btns{display:flex;gap:8px;margin-top:8px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;max-width:90vw;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -148,7 +163,7 @@ dialog h2{margin:0 0 6px;font-size:19px}
       <label for="pageSel" style="font-size:13.5px;color:var(--soft)">Preview</label>
       <select id="pageSel"></select>
       <span class="seg" role="group" aria-label="Screen size"><button type="button" data-w="desk" aria-pressed="true">Desktop</button><button type="button" data-w="phone" aria-pressed="false">Phone</button></span>
-      <label for="modePrev" style="font-size:13.5px;color:var(--soft);margin-left:auto">Version</label><select id="modePrev"><option value="academic">Academic</option><option value="simple">Simple</option><option value="pictures">Pictures</option></select>
+      <label for="modePrev" style="font-size:13.5px;color:var(--soft);margin-left:auto">Version</label><select id="modePrev"><option value="academic">Detailed</option><option value="simple">Easy Read</option></select>
     </div>
     <div class="frame" id="frame"><iframe id="pv" title="Live preview of your website"></iframe></div>
   </div>
