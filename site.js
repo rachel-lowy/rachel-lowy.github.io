@@ -99,6 +99,9 @@
   const storyOf = pr => pr && pr.story && (pr.story.published || PREVIEW) ? pr.story : null;
   const draftNote = pr => pr.story && !pr.story.published && PREVIEW ? `<p class="draftnote">Draft: only you can see this story. Switch on “Publish this story” in the editor when it's ready.</p>` : '';
   const projUrl = p => `project.html?id=${encodeURIComponent(p.id)}`;
+  const clinNav = () => V(SITE.teaching || {}, 'clinicalNav') || 'Clinical';
+  // A course's details (the drop-down) show on the website only once switched on. The editor preview shows drafts too.
+  const courseOf = c => c && c.page && has(c.id) && (c.page.published || PREVIEW) ? c.page : null;
   const related = pr => { const l = (pr.related || []).map(id => projects().find(x => x.id === id)).filter(Boolean); return l.length ? `<div class="papers rel"><h2>${esc(pr.relatedLabel || (ER() ? 'Projects we made in this class' : 'Projects designed with this method'))}</h2><ul class="relp">${l.map(x => `<li><a href="${projUrl(x)}">${has(x.image) ? `<img src="${esc(src(x.image))}" alt="" loading="lazy">` : ''}<span>${esc(V(x, 'title'))}</span></a></li>`).join('')}</ul></div>` : ''; };
   const press = pr => { const l = (pr.press || []).filter(x => has(x.url)); return l.length ? `<div class="papers"><h2>${ER() ? 'News stories' : 'In the news'}</h2><ul class="cv">${l.map(x => `<li><a href="${esc(safeUrl(x.url))}">${esc(x.title)}</a>${has(x.outlet) ? ` <em>${esc(x.outlet)}</em>` : ''}${has(x.date) ? `, ${esc(x.date)}` : ''}</li>`).join('')}</ul></div>` : ''; };
   // Each project has a setting (school, work, everyday life). Its color marks the project everywhere on the site.
@@ -110,21 +113,27 @@
   function header(current) {
     const p = SITE.profile, L = SITE.labels || {};
     const name = esc(p.name || '');
-    const latest = projects().slice(0, 3);
+    const leadP = projects().filter(x => !x.collab), collabP = projects().filter(x => x.collab);
+    const yr = x => esc(String(x.years || '').split('·').pop().trim());
+    const nm = x => esc(V(x, 'short') || x.title);
+    const collabLab = esc(V(SITE.projectsPage || {}, 'collabLabel') || 'Collaborations');
+    const leadLab = ER() ? 'My projects' : 'Projects';
     const nav = `<nav class="nav" aria-label="Main">
       <a href="index.html"${current === 'home' ? ' aria-current="page"' : ''}>About</a>
       <div class="dd"><button type="button" aria-expanded="false" aria-controls="pmenu"${current === 'projects' ? ' class="on"' : ''}>Projects${icon('down')}</button>
-        <div class="menu" id="pmenu"><div class="mlab">Latest projects</div>
-        ${latest.map((x, i) => `<a href="${projUrl(x)}"><span class="mini">${pic({ src: x.image, alt: '' }, x.emoji, i, '', tint(x))}</span><span>${esc(V(x, 'short') || x.title)}<small>${esc(String(x.years || '').split('·').pop().trim())}</small></span></a>`).join('')}
+        <div class="menu pm2" id="pmenu"><div class="mcols"><div class="mlead"><div class="mlab">${leadLab}</div>
+        ${leadP.map((x, i) => `<a href="${projUrl(x)}"><span class="mini">${pic({ src: x.image, alt: '' }, x.emoji, i, '', tint(x))}</span><span>${nm(x)}<small>${yr(x)}</small></span></a>`).join('')}</div>
+        ${collabP.length ? `<div class="mcol"><div class="mlab">${collabLab}</div>${collabP.map(x => `<a class="txt" href="${projUrl(x)}">${nm(x)}</a>`).join('')}</div>` : ''}</div>
         <a class="all" href="projects.html">${ER() ? 'See all my projects' : 'See all projects'} →</a></div></div>
       <a href="publications.html"${current === 'publications' ? ' aria-current="page"' : ''}>Publications</a>
       <a href="teaching.html"${current === 'teaching' ? ' aria-current="page"' : ''}>Teaching</a>
+      <a href="clinical.html"${current === 'clinical' ? ' aria-current="page"' : ''}>${esc(clinNav())}</a>
       ${cvLink('', esc(p.cvLabel || 'CV'))}
     </nav>`;
     const mnav = `<div class="mnav" id="mnav" hidden><a href="index.html">About</a>
       <div class="mrow"><a href="projects.html">Projects</a><button type="button" class="mtog" aria-expanded="false" aria-controls="msub">${icon('down')}<span class="sr">Show each project</span></button></div>
-      <div class="msub" id="msub" hidden>${projects().map(x => `<a href="${projUrl(x)}">${esc(V(x, 'short') || x.title)}</a>`).join('')}</div>
-      <a href="publications.html">Publications</a><a href="teaching.html">Teaching</a>${cvLink('', esc(p.cvLabel || 'CV'))}</div>`;
+      <div class="msub" id="msub" hidden><div class="mlead">${leadP.map((x, i) => `<a href="${projUrl(x)}"><span class="mini">${pic({ src: x.image, alt: '' }, x.emoji, i, '', tint(x))}</span><span>${nm(x)}<small>${yr(x)}</small></span></a>`).join('')}</div>${collabP.length ? `<div class="mcol"><div class="mlab">${collabLab}</div>${collabP.map(x => `<a class="txt" href="${projUrl(x)}"><span class="arr" aria-hidden="true">↳</span>${nm(x)}</a>`).join('')}</div>` : ''}</div>
+      <a href="publications.html">Publications</a><a href="teaching.html">Teaching</a><a href="clinical.html">${esc(clinNav())}</a>${cvLink('', esc(p.cvLabel || 'CV'))}</div>`;
     const seg = `<div class="seg" role="group" aria-label="Reading level">
       <button type="button" data-mode="academic" aria-pressed="${!ER()}" aria-label="${esc(L.academic || 'Detailed')}">${LINES_DETAILED}<span class="lbl">${esc(L.academic || 'Detailed')}</span></button>
       <button type="button" data-mode="simple" aria-pressed="${ER()}" aria-label="${esc(L.simple || 'Easy Read')}">${LINES_EASY}<span class="lbl">${esc(L.simple || 'Easy Read')}</span></button></div>`;
@@ -198,27 +207,32 @@
   const paperBtn = (pr, cls = 'pill') => has(pr.paper) ? `<a class="${cls}" href="${esc(safeUrl(pr.paper))}">${icon('file')}${ER() ? 'Read the paper' : 'Paper'}</a>` : '';
   function projectsPage() {
     const pg = SITE.projectsPage || {};
-    const list = projects();
+    const all = projects(), lead = all.filter(p => !p.collab), collab = all.filter(p => p.collab);
     const scholar = has(SITE.profile.scholar) ? `<a class="scholar" href="${esc(safeUrl(SITE.profile.scholar))}">${ER() ? 'All my papers on Google Scholar' : 'View publications on Google Scholar'} →</a>` : '';
+    const venueOf = pr => String(pr.years || '').split('·').slice(1).join('·').trim() || pr.years || '';
+    const roleShort = pr => String(V(pr, 'role') || '').split(/[;,]/)[0].trim();
+    const collabTiles = () => collab.length ? `<h2 class="tsec">${esc(V(pg, 'collabLabel') || 'Collaborations')}</h2>${has(V(pg, 'collabNote')) ? (ER() ? P(V(pg, 'collabNote')) : `<p class="cnote">${md(pg.collabNote)}</p>`) : ''}
+      <div class="tiles2">${collab.map((pr, i) => `<div class="tile2" data-open="false"><button type="button" class="t2h" aria-expanded="false" aria-controls="cb-${esc(pr.id)}">${pic({ src: pr.image, alt: '' }, pr.emoji, i, 't2im', tint(pr))}<span class="t2t"><b>${esc(V(pr, 'title'))}</b><span class="t2s">${esc([roleShort(pr), venueOf(pr)].filter(has).join(' · '))}</span></span>${icon('down')}</button>
+        <div class="t2b" id="cb-${esc(pr.id)}" hidden>${ER() ? P(V(pr, 'text')) : `<p>${md(pr.text)}</p>`}${papersOf(pr).length ? `<ul class="t2pp">${papersOf(pr).map(p => `<li>${p.url ? `<a href="${esc(safeUrl(p.url))}">${esc(String(p.title).split(/[:?]/)[0].replace(/^[“"]|[”"]$/g, ''))}</a>` : esc(p.title)} <span class="v">${esc(short2(p))}</span></li>`).join('')}</ul>` : ''}<p class="t2l"><a href="${projUrl(pr)}">${ER() ? 'See the project' : 'Project page'} →</a></p></div></div>`).join('')}</div>` : '';
     if (ER()) {
       return shell('projects', `<div class="wrap page"><div class="ptitle"><h1>${esc(V(SITE.headings || {}, 'projects') || 'My projects')}</h1>${scholar}</div>${P(V(pg, 'intro'))}
-        <div class="rows proj">${list.map((pr, i) => `<div class="row big"><div class="bigpic">${pic({ src: pr.image, alt: pr.imageAlt }, pr.emoji, i, '', tint(pr))}</div><div><h2>${esc(V(pr, 'title'))}</h2>${P(V(pr, 'text'))}
-          <div class="pills">${storyOf(pr) ? `<a class="pill pri" href="${projUrl(pr)}">See the whole story →</a>` : ''}${paperBtn(pr)}</div></div></div>`).join('')}</div></div>`);
+        <div class="rows proj">${lead.map((pr, i) => `<div class="row big"><div class="bigpic">${pic({ src: pr.image, alt: pr.imageAlt }, pr.emoji, i, '', tint(pr))}</div><div><h2>${esc(V(pr, 'title'))}</h2>${P(V(pr, 'text'))}
+          <div class="pills">${storyOf(pr) ? `<a class="pill pri" href="${projUrl(pr)}">See the whole story →</a>` : ''}${paperBtn(pr)}</div></div></div>`).join('')}</div>${collabTiles()}</div>`);
     }
     return shell('projects', `<div class="wrap page"><div class="ptitle"><h1>${esc((SITE.headings || {}).projects || 'Projects')}</h1>${scholar}</div>
-      ${list.map((pr, i) => {
+      ${lead.map((pr, i) => {
         const st = storyOf(pr), steps = st ? (st.steps || []).filter(s => s.stage === 'Process') : [];
         const quote = st ? (st.steps || []).flatMap(s => s.quotes || []).find(q => has(q.text)) : null;
         return `<article class="prow" id="${esc(pr.id)}"><div class="g">${pic({ src: pr.image, alt: pr.imageAlt }, pr.emoji, i, 'th', tint(pr))}<div>
-          <h2>${esc(pr.title)}</h2>${has(pr.authors) ? `<p class="auth">${boldMe(pr.authors)}</p>` : ''}
-          <div class="ven">${has(pr.years) ? `<i>${esc(pr.years)}</i>` : ''}${(pr.tags || []).filter(has).map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+          <h2>${esc(pr.title)}</h2>${has(pr.role) ? `<p class="myrole">My role: ${esc(pr.role)}${has(pr.years) ? ` · ${esc(pr.years)}` : ''}</p>` : (has(pr.years) ? `<p class="myrole">${esc(pr.years)}</p>` : '')}
           ${has(pr.text) ? `<p class="desc">${md(pr.text)}</p>` : ''}${papersOf(pr).length ? `<ul class="ppapers">${papersOf(pr).map(paperLine).join('')}</ul>` : ''}
           <div class="pills">${st ? `<button type="button" class="pill pri peekbtn" aria-expanded="false" aria-controls="pk-${esc(pr.id)}">See the process${icon('down')}</button>` : ''}${papersOf(pr).length ? '' : paperBtn(pr)}</div></div></div>
           ${st ? `<div class="peek" id="pk-${esc(pr.id)}" hidden><p class="plab">From beginning to end</p><div class="flow">${steps.slice(0, 3).map((s, j) => `${j ? '<span class="ar" aria-hidden="true">→</span>' : ''}<div class="st">${pic(s.media, s.emoji, j + 1, '', tint(pr))}<div class="t"><span class="no">Step ${j + 1}</span><b>${esc(s.label || s.heading)}</b></div></div>`).join('')}</div>
             <div class="bot">${quote ? `<p class="q">“${esc(quote.text)}”${has(quote.who) ? `<cite>${esc(quote.who)}</cite>` : ''}</p>` : '<span></span>'}<a class="pill pri" href="${projUrl(pr)}">Open the full project →</a></div></div>` : ''}
         </article>`;
-      }).join('')}</div>`);
+      }).join('')}${collabTiles()}</div>`);
   }
+  const short2 = p => p.category === 'review' ? 'under review' : ((String(p.venue || '').match(/\(([A-Za-z]+ '\d\d)\)/) || [])[1] || (String(p.venue || '').match(/\(([A-Z]+)\)/) || [])[1] || p.year);
 
   // ---------- one project ----------
   function picker(pr) {
@@ -266,32 +280,76 @@
   }
 
   // ---------- teaching ----------
-  function teaching() {
+  // Teaching page: courses on top (two columns), then mentoring with a filter (co-authors, master's, bachelor's, all).
+  const LEVEL = { "Master's": ["Master's", 'M.S.'], "Bachelor's": ["Bachelor's", 'B.S.'], Undergraduate: ["Bachelor's", 'B.S.'], PhD: ['PhD', 'PhD'] };
+  const levelOf = m => (LEVEL[m.level] || [m.level || 'Other', m.level || ''])[0];
+  const initials = n => String(n || '').split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase();
+  function menteeData() {
     const t = SITE.teaching || {};
     const mentees = (t.mentees || []).filter(m => has(m.name));
-    const coPapers = m => has(m.pubName) ? allPubs().filter(p => norm(p.authors).split(' ').join(' ').includes(norm(m.pubName))) : [];
-    const short = p => (String(p.venue || '').match(/\(([A-Z]+ '\d\d)\)/) || [])[1] || String(p.venue || '').split(/[,(]/)[0].trim();
-    const thumb = c => has(c.image) ? `<img class="tthumb" src="${esc(src(c.image))}" alt="${esc(c.imageAlt || '')}" loading="lazy">` : '';
-    const groups = [...new Set(mentees.map(m => m.level || 'Students'))];
-    const coCount = mentees.filter(m => coPapers(m).length).length;
+    const coPapers = m => has(m.pubName) ? allPubs().filter(p => norm(p.authors).includes(norm(m.pubName))) : [];
+    const short = p => p.category === 'review' ? 'under review' : ((String(p.venue || '').match(/\(([A-Za-z]+ '\d\d)\)/) || [])[1] || String(p.venue || '').split(/[,(.]/)[0].trim() || p.year);
+    return { t, mentees, coPapers, short };
+  }
+  function mentorBlock() {
+    const { t, mentees, coPapers, short } = menteeData();
+    if (!mentees.length) return has(V(t, 'mentoring')) ? P(V(t, 'mentoring')) : '';
+    const counts = {}; mentees.forEach(m => { const l = levelOf(m); counts[l] = (counts[l] || 0) + 1; });
+    const levels = Object.keys(counts);
+    const plural = l => l === "Master's" ? "master's" : l === "Bachelor's" ? "bachelor's" : l;
+    const sumLine = `<p class="msum"><b>${mentees.length} students:</b> ${levels.map(l => `${counts[l]} ${esc(plural(l))}`).join(', ')}</p>`;
+    const anyCo = mentees.some(m => coPapers(m).length);
+    const filters = [...(anyCo ? [['co', ER() ? 'Wrote a paper with me' : 'Co-authors']] : []), ...levels.map(l => ['lv:' + l, l]), ['all', 'All']];
+    const row = m => {
+      const ps = coPapers(m), lv = LEVEL[m.level] || [m.level, m.level];
+      const ph = has(m.image) ? `<img class="mav" src="${esc(src(m.image))}" alt="${esc(m.imageAlt || '')}" loading="lazy">` : `<span class="mav ini" aria-hidden="true">${esc(initials(m.name))}</span>`;
+      const chips = ps.map(p => `<span class="cochip">${ER() ? 'Wrote a paper with me' : `Co-author, ${esc(short(p))}`}</span>`).slice(0, ER() ? 1 : 3).join('');
+      const degree = [[lv[1], m.field].filter(has).join(' '), m.note].filter(has).map(x => md(x)).join(' · ');
+      return `<li data-co="${ps.length ? 1 : 0}" data-lv="${esc(levelOf(m))}">${ph}<div><span class="mn">${esc(m.name)}</span>${chips}${degree ? `<span class="msub">${degree}</span>` : ''}${has(m.now) ? `<span class="mnow"><b>Now:</b> ${md(m.now)}</span>` : ''}</div></li>`;
+    };
+    const first = filters[0][0];
+    return `${sumLine}${has(V(t, 'mentoring')) ? P(V(t, 'mentoring')) : ''}
+      <div class="mfil" role="group" aria-label="Show students">${filters.map(([k, l]) => `<button type="button" data-f="${esc(k)}" aria-pressed="${k === first}">${esc(l)}</button>`).join('')}</div>
+      <ul class="mgrid" data-f="${esc(first)}">${mentees.map(row).join('')}</ul>`;
+  }
+  function courseTile(c, i) {
+    const pg = courseOf(c), id = 'cr-' + esc(c.id || i);
+    const sems = pg ? (pg.semesters || []).filter(has) : [];
+    const steps = pg ? (pg.steps || []).filter(s => has(s.heading)) : [];
+    const projs = pg ? (pg.projects || []).filter(has) : [];
+    const mats = [...(has(c.syllabus) ? [{ label: 'Syllabus', url: c.syllabus }] : []), ...(pg ? (pg.materials || []).filter(m => has(m.url)) : [])];
+    const head = `${pic({ src: c.image, alt: '' }, c.emoji, i, 't2im')}<span class="t2t"><b>${esc(c.course || '')}</b><span class="t2s">${esc([c.role, c.when].filter(has).join(' · '))}</span></span>`;
+    if (!pg) return `<div class="tile2 still"><div class="t2h">${head}</div></div>`;
+    return `<div class="tile2"><button type="button" class="t2h" aria-expanded="false" aria-controls="${id}">${head}${icon('down')}</button>
+      <div class="t2b" id="${id}" hidden>${has(c.program) ? `<p class="t2p">${esc(c.program)}</p>` : ''}${ER() && has(V(c, 'text')) ? P(V(c, 'text')) : ''}
+        ${sems.length ? `<p class="k">${ER() ? 'When I taught it' : 'Semesters taught'}</p><div class="semchips">${sems.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
+        ${steps.length ? `<p class="k">${ER() ? 'How the class worked' : 'How it worked'}</p><ol class="t2steps">${steps.map(s => `<li>${esc(V(s, 'heading'))}</li>`).join('')}</ol>` : ''}
+        ${projs.length ? `<p class="k">${ER() ? 'Projects my students made' : 'Student projects'}</p><p class="t2x">${projs.map(md).join(' · ')}</p>` : ''}
+        ${mats.length ? `<p class="k">${ER() ? 'Things to read' : 'Materials'}</p><p class="t2x">${mats.map(m => `<a href="${esc(safeUrl(src(m.url)))}">${esc(m.label || 'Link')}</a>`).join(' · ')}</p>` : ''}</div></div>`;
+  }
+  function teaching() {
+    const t = SITE.teaching || {};
+    const tiles = `<div class="tiles2">${(t.courses || []).map(courseTile).join('')}</div>`;
     if (ER()) {
-      const rows = arr => `<div class="rows">${(arr || []).map(c => `<div class="row"><div class="ebox sm" aria-hidden="true">${has(c.image) ? thumb(c) : esc(c.emoji || '')}</div><div><p class="when">${esc(c.when)}</p>${P(V(c, 'text'))}</div></div>`).join('')}</div>`;
-      return shell('teaching', `<div class="wrap page"><h1>${esc(V(t, 'heading'))}</h1>${P(V(t, 'text'))}
-        <div class="three"><div><h2>${esc(V(t, 'teachingLabel') || 'Teaching')}</h2>${rows(t.courses)}${has(V(t, 'ready')) ? P(V(t, 'ready')) : ''}</div>
-        <div><h2>${esc(V(t, 'mentoringLabel') || 'Mentoring students')}</h2>${P(V(t, 'mentoring'))}${groups.map(g => `<h3 class="mgh">${esc(g === "Master's" ? "Master's students" : g === 'Undergraduate' ? 'College students' : g)}</h3><ul class="mlist">${mentees.filter(m => (m.level || 'Students') === g).map(m => `<li><b>${esc(m.name)}</b>${coPapers(m).length ? ` <span class="co">Wrote a paper with me</span>` : ''}</li>`).join('')}</ul>`).join('')}</div>
-        <div><h2>${esc(V(t, 'clinicalLabel') || 'Speech therapy')}</h2>${rows(t.clinical)}${has(V(t, 'credentials')) ? P(V(t, 'credentials')) : ''}</div></div></div>`);
+      return shell('teaching', `<div class="wrap page"><h1>${esc(V(t, 'heading') || 'My teaching')}</h1>${P(V(t, 'text'))}
+        <h2 class="tsec">${esc(V(t, 'teachingLabel') || 'My classes')}</h2>${tiles}${has(V(t, 'ready')) ? P(V(t, 'ready')) : ''}
+        <h2 class="tsec">${esc(V(t, 'mentoringLabel') || 'Mentoring students')}</h2>${mentorBlock()}</div>`);
     }
-    const item = (c, head) => `<li class="${has(c.image) ? 'withimg' : ''}">${thumb(c)}<span><span class="d">${esc(c.when)}</span>${head}${has(c.program) ? `<span class="prog">${esc(c.program)}</span>` : ''}${has(c.text) ? `<span class="tx">${md(c.text)}</span>` : ''}${has(c.quote) ? `<span class="tq">“${esc(c.quote)}”${has(c.quoteWho) ? `<cite>${esc(c.quoteWho)}</cite>` : ''}</span>` : ''}${has(c.syllabus) ? `<a class="syl" href="${esc(safeUrl(c.syllabus))}">Syllabus</a>` : ''}</span></li>`;
-    const courses = `<ul class="trows">${(t.courses || []).map(c => item({ ...c, text: c.text }, [c.role, c.course].filter(has).length ? `<b>${[c.role, c.course].filter(has).map(esc).join(', ')}</b>` : '')).join('')}</ul>`;
-    const clinical = `<ul class="trows">${(t.clinical || []).map(c => item({ ...c, text: '' }, `<span class="tx">${md(c.text)}</span>`)).join('')}</ul>`;
-    const mentor = `${has(t.mentoring) ? `<p>${md(t.mentoring)}</p>` : ''}${groups.map(g => `<h3 class="mgh">${esc(g === "Master's" ? "Master's students" : g === 'Undergraduate' ? 'Undergraduate students' : g)}</h3><ul class="mlist">${mentees.filter(m => (m.level || 'Students') === g).map(m => {
-        const ps = coPapers(m);
-        return `<li><b>${esc(m.name)}</b>${has(m.years) ? ` <span class="muted">${esc(m.years)}</span>` : ''}${ps.length ? ` <span class="co">Co-author: ${ps.map(p => esc(short(p) || p.year)).join(', ')}</span>` : ''}${has(m.note) ? `<span class="tx">${md(m.note)}</span>` : ''}</li>`;
-      }).join('')}</ul>`).join('')}${mentees.length ? `<p class="small muted">${coCount} of the ${mentees.length} students I mentored are co-authors on my papers. Their names are underlined on the <a href="publications.html">Publications</a> page.</p>` : ''}`;
     return shell('teaching', `<div class="wrap page"><h1>${esc(t.heading || 'Teaching')}</h1>${has(t.text) ? `<p class="lede">${md(t.text)}</p>` : ''}${has(t.statement) ? `<p><a href="${esc(safeUrl(src(t.statement)))}" target="_blank" rel="noopener">Teaching statement (PDF)</a></p>` : ''}
-      <div class="three"><section><h2>${esc(t.teachingLabel || 'Teaching')}</h2>${courses}${has(t.ready) ? `<p class="small">${md(t.ready)}</p>` : ''}</section>
-      <section><h2>${esc(t.mentoringLabel || 'Mentorship')}</h2>${mentor}</section>
-      <section><h2>${esc(t.clinicalLabel || 'Speech-language pathology')}</h2>${clinical}${has(t.earlier) ? `<p class="small">${md(t.earlier)}</p>` : ''}${has(t.credentials) ? `<p class="small muted">${md(t.credentials)}</p>` : ''}</section></div></div>`);
+      <h2 class="tsec">${esc(t.teachingLabel || 'Courses')}</h2>${tiles}${has(t.ready) ? `<p class="small">${md(t.ready)}</p>` : ''}
+      <h2 class="tsec">${esc(t.mentoringLabel || 'Mentoring')}</h2>${mentorBlock()}</div>`);
+  }
+  // ---------- clinical (its own page) ----------
+  function clinical() {
+    const t = SITE.teaching || {};
+    const thumb = c => has(c.image) ? `<img class="clim" src="${esc(src(c.image))}" alt="${esc(c.imageAlt || '')}" loading="lazy">` : '';
+    if (ER()) {
+      const rows = (t.clinical || []).map(c => `<div class="row"><div class="ebox sm" aria-hidden="${has(c.image) ? 'false' : 'true'}">${has(c.image) ? thumb(c) : esc(c.emoji || '')}</div><div><p class="when">${esc(c.when)}</p>${P(V(c, 'text'))}</div></div>`).join('');
+      return shell('clinical', `<div class="wrap page"><h1>${esc(V(t, 'clinicalLabel') || 'Speech therapy')}</h1>${P(V(t, 'clinicalIntro'))}<div class="rows">${rows}</div>${has(V(t, 'credentials')) ? P(V(t, 'credentials')) : ''}</div>`);
+    }
+    return shell('clinical', `<div class="wrap page narrow"><h1>${esc(t.clinicalLabel || 'Clinic & Educational Research')}</h1>${has(t.clinicalIntro) ? `<p class="lede">${md(t.clinicalIntro)}</p>` : ''}
+      <ul class="clist">${(t.clinical || []).map(c => `<li><div><span class="d">${esc(c.when)}</span>${thumb(c)}</div><div class="tx">${md(c.text)}</div></li>`).join('')}</ul>
+      ${has(t.earlier) ? `<p class="small">${md(t.earlier)}</p>` : ''}${has(t.credentials) ? `<p class="small muted">${md(t.credentials)}</p>` : ''}</div>`);
   }
 
   // ---------- publications ----------
@@ -417,10 +475,14 @@
     }));
     document.querySelectorAll('.morenews').forEach(b => b.onclick = () => { const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(o)); b.closest('.npage').querySelectorAll('.more').forEach(x => x.hidden = !o); b.textContent = o ? 'Show less' : 'Show more'; });
     document.querySelectorAll('.npages button').forEach(b => b.onclick = () => { const box = b.closest('.newsbox'); box.querySelectorAll('.npage').forEach(x => x.hidden = x.dataset.p !== b.dataset.p); box.querySelectorAll('.npages button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+    document.querySelectorAll('.mfil button').forEach(b => b.onclick = () => { const g = b.closest('.mfil'); g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))); g.nextElementSibling.dataset.f = b.dataset.f; filterMentees(g.nextElementSibling); });
+    document.querySelectorAll('.mgrid').forEach(filterMentees);
+    document.querySelectorAll('button.t2h').forEach(b => b.onclick = () => { const o = b.getAttribute('aria-expanded') !== 'true'; b.setAttribute('aria-expanded', String(o)); document.getElementById(b.getAttribute('aria-controls')).hidden = !o; b.closest('.tile2').classList.toggle('open', o); });
     document.querySelectorAll('.peekbtn').forEach(b => b.onclick = () => { const p = document.getElementById(b.getAttribute('aria-controls')); const o = p.hidden; p.hidden = !o; b.setAttribute('aria-expanded', String(o)); });
     document.querySelectorAll('.term').forEach(b => b.onclick = () => { const d = document.getElementById(b.getAttribute('aria-controls')); const o = d.hidden; d.hidden = !o; b.setAttribute('aria-expanded', String(o)); });
     wireStory();
   }
+  function filterMentees(ul) { const f = ul.dataset.f || 'all'; ul.querySelectorAll('li').forEach(li => { li.hidden = !(f === 'all' || (f === 'co' ? li.dataset.co === '1' : f === 'lv:' + li.dataset.lv)); }); }
   let io = null;
   function wireStory() {
     if (io) { io.disconnect(); io = null; }
@@ -465,7 +527,7 @@
     PUBLIST = null;
     document.documentElement.lang = 'en';
     document.body.classList.toggle('mode-simple', ER());
-    const fn = { home, projects: projectsPage, project, teaching, publications }[PAGE] || home;
+    const fn = { home, projects: projectsPage, project, teaching, publications, clinical }[PAGE] || home;
     app.innerHTML = fn();
     applyGlossary();
     wire();
