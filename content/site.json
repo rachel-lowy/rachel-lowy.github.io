@@ -972,7 +972,7 @@
       "tags": [],
       "text": "Two studies of robot dogs with neurodivergent people. Students in my Collaborative Design class co-designed everyday uses for robot dogs, and in a follow-up study participants taught an LLM-powered robot dog to find objects around a home.",
       "plain": "Students designed ideas for a robot dog.\nLater, they taught a robot dog how to help them.\nThey liked being the teacher.",
-      "image": "project-images/robot-dog-aibo.jpg",
+      "image": "media/robot-dog-aibo-crop.jpg",
       "imageAlt": "A student kneels on the floor beside a small white robot dog",
       "emoji": "🐕",
       "paper": "https://doi.org/10.1145/3663548.3675603",
@@ -1095,7 +1095,8 @@
           "url": "https://www.cc.gatech.edu/news/excel-students-design-customized-technologies-through-hci-centered-course"
         }
       ],
-      "collab": true
+      "collab": true,
+      "related": []
     },
     {
       "id": "interdependence",
