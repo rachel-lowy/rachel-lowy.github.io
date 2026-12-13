@@ -252,6 +252,36 @@
     });
   }
 
+  // ---------- picture descriptions (drafts you can edit) ----------
+  // Tries GitHub Models with your GitHub token (needs the Models: read permission). If that doesn't work,
+  // writes a draft from where the picture goes. Either way it is marked as a draft until you change it or press Keep.
+  async function imageDataUrl(path) {
+    const img = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = mediaUrl(path); });
+    if (!img) return null;
+    const k = Math.min(1, 768 / Math.max(img.naturalWidth, img.naturalHeight));
+    const cv = document.createElement('canvas'); cv.width = Math.round(img.naturalWidth * k); cv.height = Math.round(img.naturalHeight * k);
+    const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+    try { return cv.toDataURL('image/jpeg', 0.8); } catch (e) { return null; }
+  }
+  const placeOf = o => String(o.heading || o.title || o.label || o.course || o.name || ((String(o.text || '').match(/\*\*([^*]+)\*\*/) || [])[1] || '').replace(/\.$/, '') || o.when || SECTIONS[current].label || '').replace(/\*\*|\*|\[|\]\([^)]*\)/g, '').slice(0, 120);
+  async function describe(path, where) {
+    const c = cfg();
+    if (c.token && store.get('rl-models-off') !== '1') {
+      try {
+        const url = await imageDataUrl(path);
+        if (url) {
+          const r = await fetch('https://models.github.ai/inference/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${c.token}`, 'Content-Type': 'application/json', Accept: 'application/vnd.github+json' },
+            body: JSON.stringify({ model: 'openai/gpt-4o-mini', max_tokens: 80, messages: [{ role: 'user', content: [
+              { type: 'text', text: `Write alt text for this photo on a researcher's website, for people using screen readers. One plain sentence, under 20 words. Say what is in the picture. Don't start with "Image of" or "Photo of". Don't guess names. It goes with: ${where}.` },
+              { type: 'image_url', image_url: { url } }] }] }) });
+          if (r.ok) { const j = await r.json(); const t = (((j.choices || [])[0] || {}).message || {}).content; if (t) return { text: t.trim().replace(/^["“]|["”]$/g, ''), how: 'ai' }; }
+          else if (r.status === 401 || r.status === 403) toast('GitHub said no to writing descriptions. Add the “Models: read” permission to your token (see the README). Using a simple draft for now.', 9000);
+        }
+      } catch (e) { /* blocked or offline: fall back */ }
+    }
+    return { text: `Picture for ${where}.`, how: 'simple' };
+  }
+
   // ---------- form building ----------
   // Field types: text, area, plain (plain-language area), bool, number, strings, list, object, media, story
   const HELP_FMT = 'Use **bold**, *italic*, and [link text](https://…).';
@@ -262,6 +292,12 @@
     return o;
   }
   let uid = 0;
+  function draftBadge(wrap, obj, k) {
+    const lab = wrap.querySelector('label'); if (lab) lab.insertAdjacentHTML('beforeend', ' <span class="dtag">Draft: please check</span>');
+    const b = el(`<button type="button" class="small keep">Keep this description</button>`);
+    b.onclick = () => { delete obj[k + 'Draft']; changed(true); };
+    wrap.appendChild(b);
+  }
   function renderFields(host, obj, fields) {
     for (const f of fields) {
       if (f.show && !f.show(obj)) continue;
@@ -291,7 +327,8 @@
             wrap.appendChild(b);
           }
         }
-        ta.addEventListener('input', () => { obj[key] = ta.value; changed(); });
+        ta.addEventListener('input', () => { obj[key] = ta.value; if (VER === 'academic' && obj[f.k + 'Draft']) { delete obj[f.k + 'Draft']; wrap.querySelector('.dtag')?.remove(); wrap.querySelector('.keep')?.remove(); } changed(); });
+        if (VER === 'academic' && obj[f.k + 'Draft']) draftBadge(wrap, obj, f.k);
       } else if (f.t === 'area' || f.t === 'plain') {
         wrap.innerHTML = `<label for="${id}">${esc(f.l)}</label><textarea id="${id}" class="${f.t === 'plain' ? 'plain' : ''}"></textarea>${help || (f.t === 'plain' ? '<div class="help">Short sentences and everyday words. Shown when visitors switch on plain language.</div>' : `<div class="help">${HELP_FMT}</div>`)}`;
         const ta = wrap.querySelector('textarea'); ta.value = obj[f.k] ?? '';
@@ -366,10 +403,20 @@
         }
       } else if (f.t === 'media') {
         const accept = f.accept || 'image/*,video/*';
-        wrap.innerHTML = `<span class="lbl">${esc(f.l)}</span><div class="media"><div class="pv"></div><div><input class="inp" type="text" id="${id}" placeholder="${f.accept === '.pdf,application/pdf' ? 'Lowy_CV.pdf' : 'Upload, choose, or paste a YouTube/Vimeo link'}" aria-label="${esc(f.l)} file or link"><div class="btns"><button type="button" class="small" data-a="up">Upload</button><button type="button" class="small" data-a="lib">Choose</button><button type="button" class="small" data-a="crop" hidden>Crop</button><button type="button" class="small ghost danger" data-a="clr">Clear</button></div></div></div>${help}`;
+        wrap.innerHTML = `<span class="lbl">${esc(f.l)}</span><div class="media"><div class="pv"></div><div><input class="inp" type="text" id="${id}" placeholder="${f.accept === '.pdf,application/pdf' ? 'Lowy_CV.pdf' : 'Upload, choose, or paste a YouTube/Vimeo link'}" aria-label="${esc(f.l)} file or link"><div class="btns"><button type="button" class="small" data-a="up">Upload</button><button type="button" class="small" data-a="lib">Choose</button><button type="button" class="small" data-a="crop" hidden>Crop</button><button type="button" class="small" data-a="desc" hidden>Write description</button><button type="button" class="small ghost danger" data-a="clr">Clear</button></div></div></div>${help}`;
         const inp = wrap.querySelector('input'), box = wrap.querySelector('.pv');
-        const cropBtn = wrap.querySelector('[data-a=crop]'); const showCrop = v => { cropBtn.hidden = !(hasv(v) && isImage(v) && !/\.(svg|gif)$/i.test(v)); };
-        const set = v => { obj[f.k] = v; inp.value = v; box.innerHTML = pv(v); showCrop(v); changed(); };
+        const cropBtn = wrap.querySelector('[data-a=crop]'), descBtn = wrap.querySelector('[data-a=desc]');
+        const showCrop = v => { cropBtn.hidden = !(hasv(v) && isImage(v) && !/\.(svg|gif)$/i.test(v)); descBtn.hidden = !(f.altKey && hasv(v) && isImage(v)); };
+        const draftDesc = async v => {
+          descBtn.disabled = true; descBtn.textContent = 'Writing…';
+          const d = await describe(v, placeOf(obj));
+          descBtn.disabled = false; descBtn.textContent = 'Write description';
+          obj[f.altKey] = d.text; obj[f.altKey + 'Draft'] = true; changed(true);
+          toast(d.how === 'ai' ? 'Draft description written. Check it, then edit or press Keep.' : 'Wrote a simple draft description. Please rewrite it to say what is in the picture.', 6000);
+        };
+        descBtn.onclick = () => draftDesc(obj[f.k]);
+        const set = v => { const was = obj[f.k]; obj[f.k] = v; inp.value = v; box.innerHTML = pv(v); showCrop(v); changed();
+          if (f.altKey && v && v !== was && isImage(v) && (!hasv(obj[f.altKey]) || obj[f.altKey + 'Draft'])) draftDesc(v); };
         inp.value = obj[f.k] || ''; box.innerHTML = pv(obj[f.k]); showCrop(obj[f.k]);
         cropBtn.onclick = async () => { const p2 = await cropImage(obj[f.k]); if (p2) set(p2); };
         inp.addEventListener('change', () => set(inp.value.trim()));
@@ -381,14 +428,15 @@
       } else {
         wrap.innerHTML = `<label for="${id}">${esc(f.l)}</label><input id="${id}" type="text">${help}`;
         const i = wrap.querySelector('input'); i.value = obj[f.k] ?? '';
-        i.addEventListener('input', () => { obj[f.k] = i.value; changed(); });
+        i.addEventListener('input', () => { obj[f.k] = i.value; if (obj[f.k + 'Draft']) { delete obj[f.k + 'Draft']; wrap.querySelector('.dtag')?.remove(); wrap.querySelector('.keep')?.remove(); } changed(); });
+        if (obj[f.k + 'Draft']) draftBadge(wrap, obj, f.k);
       }
       host.appendChild(wrap);
     }
   }
 
   const SECTION_OPTS = [['research', 'Accent']];
-  const EMOJI_HINT = 'Paste or type any emoji. It shows in Easy Read, and wherever there is no picture yet. Ideas: 🎓 🧩 🧑‍🏫 📄 👋 🗣️ 🤝 💡 🔬 🎤 🏆 🤖 🥽 🧭 🛠️';
+  const EMOJI_HINT = 'Paste or type any emoji. It shows in Easy Read, and wherever there is no picture yet. Type chalkboard for a drawn chalkboard. Ideas: 🎓 🧩 🧑‍🏫 📄 👋 🗣️ 🤝 💡 🔬 🎤 🏆 🤖 🥽 🧭 🛠️';
   const MEDIA = [{ k: 'src', t: 'media', l: 'Photo, video or video link', altKey: 'alt' }, { k: 'alt', v: 1, l: 'Describe the photo (for screen readers)' }];
   const blankStory = () => ({ published: false, kicker: '', summary: '', summaryPlain: '', hero: { src: '', alt: '' }, takeaway: '', takeawaySimple: '', team: '', teamSimple: '',
     steps: [['Beginning', 'Motivation', 'Why'], ['Process', 'Listening', 'We asked'], ['Process', 'Designing together', 'We made it'], ['Process', 'Using it for real', 'We tried it'], ['End', 'Takeaway', 'What we learned']]
@@ -669,12 +717,13 @@
           <div class="field" style="margin:8px 0 0"><label>Section</label><select data-k="category">${PUB_CATS().map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select></div>
           <div class="field" style="margin:8px 0 0"><label>Show under project</label><select data-k="project"><option value="">None</option>${(site.projects || []).map(x => `<option value="${esc(x.id)}">${esc(x.short || x.title)}</option>`).join('')}</select></div>
           <div class="field" style="margin:8px 0 0"><label>Small picture beside the paper</label><div style="display:flex;gap:6px"><input class="inp" type="text" data-k="image" placeholder="Empty uses the project's picture" aria-label="Picture"><button type="button" data-pickimg>Choose…</button></div></div>
+          <div class="field" style="margin:8px 0 0"><label>Position within its year (1 = first, to match your CV)</label><input class="inp" type="number" min="1" data-k="rank" aria-label="Position within its year"></div>
           ${['title', 'authors', 'venue', 'year', 'url'].map(k => `<div class="field" style="margin:8px 0 0"><input class="inp" type="text" data-k="${k}" placeholder="${{ title: 'Title', authors: 'Authors', venue: 'Venue', year: 'Year', url: 'Link' }[k]} (leave empty to use Google Scholar's)" aria-label="${k}"></div>`).join('')}
         </details>
         <div class="field" style="margin:8px 0 0"><textarea class="plain" data-k="plain" placeholder="Easy Read summary (optional)" aria-label="Easy Read summary" style="min-height:56px"></textarea></div></div>`);
       card.querySelector('[data-k=badge]').value = n.badge || '';
       card.querySelector('[data-pickimg]').onclick = () => libraryPicker(path => { const i = card.querySelector('[data-k=image]'); i.value = path; i.dispatchEvent(new Event('input')); }, x => /\.(png|jpe?g|webp|gif|svg)$/i.test(x));
-      ['title', 'authors', 'venue', 'year', 'url', 'project', 'category', 'image'].forEach(k => { const i = card.querySelector(`[data-k=${k}]`); if (i) i.value = n[k] || ''; });
+      ['title', 'authors', 'venue', 'year', 'url', 'project', 'category', 'image', 'rank'].forEach(k => { const i = card.querySelector(`[data-k=${k}]`); if (i) i.value = n[k] || ''; });
       card.querySelector('[data-k=plain]').value = n.plain || '';
       card.querySelectorAll('[data-k]').forEach(i => i.addEventListener(i.type === 'checkbox' || i.tagName === 'SELECT' ? 'change' : 'input', () => {
         const note = noteFor(p.title, true); note[i.dataset.k] = i.type === 'checkbox' ? i.checked : i.value; changed();
@@ -683,7 +732,7 @@
     }
     if (!(pubs.items || []).length) host.appendChild(el(`<p class="hint">No Scholar list yet. It appears after the weekly update runs (or run it now from the Actions tab on GitHub).</p>`));
     const man = el('<div style="margin-top:18px"></div>'); host.appendChild(man);
-    renderFields(man, P, [{ k: 'manual', t: 'list', l: 'Not on Scholar yet (under review, in press…)', item: 'paper', fields: [{ k: 'title', l: 'Title' }, { k: 'authors', l: 'Authors (e.g. R Lowy, J Kim)' }, { k: 'venue', l: 'Venue or status' }, { k: 'year', l: 'Year' }, { k: 'url', l: 'Link (optional)' },
+    renderFields(man, P, [{ k: 'manual', t: 'list', l: 'Not on Scholar yet (under review, in press…)', item: 'paper', fields: [{ k: 'title', l: 'Title' }, { k: 'authors', l: 'Authors (e.g. R Lowy, J Kim)' }, { k: 'venue', l: 'Venue or status' }, { k: 'year', l: 'Year' }, { k: 'rank', l: 'Position within its year (1 = first)' }, { k: 'url', l: 'Link (optional)' },
         { k: 'image', t: 'media', l: 'Small picture (optional; empty uses the project picture)', accept: 'image/*' },
         { k: 'category', t: 'select', l: 'Section', options: PUB_CATS }, { k: 'project', t: 'select', l: 'Show under project', options: [['', 'None'], ...(site.projects || []).map(x => [x.id, x.short || x.title])] }],
       help: 'Once a paper appears on Scholar, delete it here so it isn\'t listed twice. (Matching titles are only shown once anyway.)' }]);
@@ -768,6 +817,8 @@
       }
     });
     ((site.teaching || {}).mentees || []).forEach(m => alt('mentoring', `Photo of ${m.name}`, m.image, m.imageAlt));
+    const drafts = []; (function walk(o, sec) { if (!o || typeof o !== 'object') return; for (const k in o) { if (/Draft$/.test(k) && o[k] === true) drafts.push(o[k.slice(0, -5)]); else walk(o[k], sec); } })(site);
+    drafts.forEach(x => out.push(['tip', 'checks', `Draft picture description to check: “${String(x || '').slice(0, 70)}”. Edit it or press “Keep this description” where the picture is.`]));
     ((site.teaching || {}).courses || []).forEach(c => { if (c.page && !c.page.published && (c.page.steps || []).length) out.push(['tip', 'teaching', `“${c.course}” has details people can't open yet.`]); });
     (pubs.items || []).forEach(x => { const n = ((site.publications || {}).notes || []).find(n => hasv(n.match) && norm(x.title).includes(norm(n.match))) || {}; if (!n.hide && !hasv(x.authors) && !hasv(n.authors)) out.push(['tip', 'publications', `“${String(x.title).slice(0, 60)}” has no authors from Google Scholar. Add them under “Change details.”`]); });
     (site.glossary || []).forEach(g => { if (g.on && g.draft) out.push(['tip', 'words', `The explanation of “${g.word}” is still a draft. Check that it sounds like you.`]); });
