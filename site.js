@@ -59,7 +59,9 @@
   const LOGO = '<svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="0" y="0" width="8" height="4" rx="1.1" fill="#9aa3ab"/><rect x="9" y="0" width="15" height="4" rx="1.1" fill="#2f6b3a"/><rect x="0" y="5" width="12" height="4" rx="1.1" fill="#1f6f8b"/><rect x="13" y="5" width="4" height="9" rx="1.1" fill="#4a90c8"/><rect x="18" y="5" width="6" height="14" rx="1.1" fill="#6a2c70"/><rect x="0" y="10" width="12" height="4" rx="1.1" fill="#2f6b3a"/><rect x="0" y="15" width="4" height="9" rx="1.1" fill="#6a2c70"/><rect x="5" y="15" width="12" height="4" rx="1.1" fill="#1f6f8b"/><rect x="5" y="20" width="8" height="4" rx="1.1" fill="#9aa3ab"/><rect x="14" y="20" width="10" height="4" rx="1.1" fill="#4a90c8"/></svg>';
 
   // Soft tints for pictures that haven't been added yet (the emoji shows instead)
-  const TINTS = ['#e4eff3', '#f1e8f2', '#e6f0e7', '#e6f0f8', '#f8ece2', '#eef0f2'];
+  const CHALKBOARD = '<svg class="emo" viewBox="0 0 64 64" role="img" aria-label="chalkboard"><rect x="4" y="8" width="56" height="38" rx="3" fill="#b07a45"/><rect x="8" y="12" width="48" height="30" rx="1.5" fill="#2f5d46"/><path d="M14 22c4-3 8 3 12 0s8 3 12 0M14 30h18" stroke="#e9efe9" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="40" y="36" width="8" height="3" rx="1" fill="#f4f1e6"/><path d="M18 46l-6 12M46 46l6 12" stroke="#8a5a2e" stroke-width="4" stroke-linecap="round"/></svg>';
+  const emo = e => e === 'chalkboard' ? CHALKBOARD : esc(e || '');
+  const TINTS = ['#e4eff3', '#eef1f4', '#e6f0e7', '#e6f0f8', '#f8ece2', '#eef0f2'];
   const ytId = u => (u.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/) || [])[1];
   const vimeoId = u => (u.match(/vimeo\.com\/(?:video\/)?(\d+)/) || [])[1];
   // A picture box: image, video, video link, or a tinted box with an emoji
@@ -67,7 +69,7 @@
     m = m || {};
     const s = String(m.src || '').trim();
     const alt = V(m, 'alt');
-    if (!s) return `<div class="pic empty ${cls}" style="--t:${tint ? `color-mix(in srgb, ${tint} 14%, white)` : TINTS[i % TINTS.length]}" aria-hidden="true"><span>${esc(emoji || '')}</span></div>`;
+    if (!s) return `<div class="pic empty ${cls}" style="--t:${tint ? `color-mix(in srgb, ${tint} 14%, white)` : TINTS[i % TINTS.length]}" aria-hidden="true"><span>${emo(emoji)}</span></div>`;
     const yt = ytId(s), vm = vimeoId(s);
     if (yt) return `<div class="pic ${cls}"><iframe src="https://www.youtube-nocookie.com/embed/${esc(yt)}" title="${esc(alt || 'Video')}" allowfullscreen loading="lazy"></iframe></div>`;
     if (vm) return `<div class="pic ${cls}"><iframe src="https://player.vimeo.com/video/${esc(vm)}" title="${esc(alt || 'Video')}" allowfullscreen loading="lazy"></iframe></div>`;
@@ -102,7 +104,7 @@
   const clinNav = () => V(SITE.teaching || {}, 'clinicalNav') || 'Clinical';
   // A course's details (the drop-down) show on the website only once switched on. The editor preview shows drafts too.
   const courseOf = c => c && c.page && has(c.id) && (c.page.published || PREVIEW) ? c.page : null;
-  const related = pr => { const l = (pr.related || []).map(id => projects().find(x => x.id === id)).filter(Boolean); return l.length ? `<div class="papers rel"><h2>${esc(pr.relatedLabel || (ER() ? 'Projects we made in this class' : 'Projects designed with this method'))}</h2><ul class="relp">${l.map(x => `<li><a href="${projUrl(x)}">${has(x.image) ? `<img src="${esc(src(x.image))}" alt="" loading="lazy">` : ''}<span>${esc(V(x, 'title'))}</span></a></li>`).join('')}</ul></div>` : ''; };
+  const related = pr => { const l = (pr.related || []).map(id => projects().find(x => x.id === id)).filter(Boolean); return l.length ? `<div class="papers rel"><h2>${esc(pr.relatedLabel || (ER() ? 'Projects we made in this class' : 'Projects designed with this method'))}</h2><ul class="relp">${l.map(x => `<li><a href="${projUrl(x)}">${has(x.image) ? `<img src="${esc(src(x.image))}" alt="" loading="lazy" onerror="this.remove()">` : ''}<span>${esc(V(x, 'title'))}</span></a></li>`).join('')}</ul></div>` : ''; };
   const press = pr => { const l = (pr.press || []).filter(x => has(x.url)); return l.length ? `<div class="papers"><h2>${ER() ? 'News stories' : 'In the news'}</h2><ul class="cv">${l.map(x => `<li><a href="${esc(safeUrl(x.url))}">${esc(x.title)}</a>${has(x.outlet) ? ` <em>${esc(x.outlet)}</em>` : ''}${has(x.date) ? `, ${esc(x.date)}` : ''}</li>`).join('')}</ul></div>` : ''; };
   // Each project has a setting (school, work, everyday life). Its color marks the project everywhere on the site.
   const themeOf = pr => (SITE.themes || []).find(t => t.key === (pr && pr.theme)) || null;
@@ -161,7 +163,7 @@
   function newsBlock(news, item, open, close) {
     const pages = newsPages(news);
     if (!pages.length) return '';
-    const first = 4;
+    const first = 5;
     return `<div class="newsbox">${pages.map((pg, p) => `<div class="npage" data-p="${p}"${p ? ' hidden' : ''}>${open}${pg.items.map((n, i) => item(n, !p && i >= first)).join('')}${close}${!p && pg.items.length > first ? `<button type="button" class="morenews" aria-expanded="false">Show more</button>` : ''}</div>`).join('')}
       ${pages.length > 1 ? `<div class="npages" role="group" aria-label="News by year">${pages.map((pg, p) => `<button type="button" data-p="${p}" aria-pressed="${!p}">${esc(pg.label)}</button>`).join('')}</div>` : ''}</div>`;
   }
@@ -179,13 +181,13 @@
     const p = SITE.profile, mk = SITE.market || {}, intro = SITE.intro || {};
     const tiles = (SITE.tiles || []).filter(t => has(t.label) && has(tileHref(t)));
     const news = SITE.news || [];
-    const photo = has(p.headshot) ? `<img class="hs" src="${esc(src(p.headshot))}" alt="${esc(V(p, 'headshotAlt'))}">` : '';
+    const photo = has(p.headshot) ? `<img class="hs" src="${esc(src(p.headshot))}" alt="${esc(V(p, 'headshotAlt'))}" onerror="this.remove()">` : '';
     if (ER()) {
       return shell('home', `<div class="wrap page">
         <div class="hello">${photo}<div><h1>${esc(V(p, 'greeting') || p.name)}</h1>${P(V(p, 'tagline'))}<ul class="links">${contactLinks()}</ul></div></div>
         ${mk.show ? `<div class="jobbox"><span class="e" aria-hidden="true">${esc(mk.emoji || '')}</span><div>${has(V(mk, 'title')) ? `<p><b>${md(V(mk, 'title'))}</b></p>` : ''}${P(V(mk, 'text'))}</div></div>` : ''}
         ${(intro.points || []).some(x => has(x.text)) ? `<h2>${esc(V(intro, 'heading') || 'What I do')}</h2><div class="rows">${intro.points.filter(x => has(x.text)).map(x => `<div class="row"><div class="ebox" aria-hidden="true">${esc(x.emoji || '')}</div><div>${P(x.text)}</div></div>`).join('')}</div>` : ''}
-        ${tiles.length ? `<h2>${esc(V(SITE.headings || {}, 'tiles') || 'See more')}</h2><div class="go">${tiles.map(t => `<a href="${esc(safeUrl(tileHref(t)))}"${tileAttrs(t)}><span class="e" aria-hidden="true">${esc(t.emoji || '')}</span><span>${esc(V(t, 'label'))}${has(V(t, 'text')) ? `<small>${esc(V(t, 'text'))}</small>` : ''}</span></a>`).join('')}</div>` : ''}
+        ${tiles.length ? `<h2>${esc(V(SITE.headings || {}, 'tiles') || 'See more')}</h2><div class="go">${tiles.map(t => `<a href="${esc(safeUrl(tileHref(t)))}"${tileAttrs(t)}><span class="e" aria-hidden="true">${emo(t.emoji)}</span><span>${esc(V(t, 'label'))}${has(V(t, 'text')) ? `<small>${esc(V(t, 'text'))}</small>` : ''}</span></a>`).join('')}</div>` : ''}
         ${news.length ? `<h2>${esc(V(SITE.headings || {}, 'news') || 'News')}</h2>${newsBlock(news, (n, more) => `<div class="row${more ? ' more' : ''}"${more ? ' hidden' : ''}><div class="ebox sm" aria-hidden="true">${esc(n.emoji || '')}</div><div><p class="when">${esc(longDate(V(n, 'date')))}</p>${P(V(n, 'text'))}</div></div>`, '<div class="rows news">', '</div>')}` : ''}
       </div>`);
     }
@@ -194,7 +196,7 @@
       <div class="top"><div class="left">${photo}${job}</div>
         <div><h1>${esc(p.greeting || p.name)}</h1>${has(p.title) ? `<p class="sub">${md(p.title)}</p>` : ''}<ul class="links">${contactLinks()}</ul>
         <div class="bio">${has(p.tagline) ? `<p class="callout ${esc(p.taglineStyle || 'italic')}">${md(p.tagline)}</p>` : ''}${has(intro.text) ? `<p>${md(intro.text)}</p>` : ''}${has(intro.more) ? `<p>${md(intro.more)}</p>` : ''}</div></div></div>
-      ${tiles.length ? `<div class="tiles">${tiles.map((t, i) => `<a class="tile" href="${esc(safeUrl(tileHref(t)))}"${tileAttrs(t)}>${pic({ src: t.image, alt: t.imageAlt }, t.emoji, i)}<span class="t"><b>${esc(t.label)} →</b>${has(t.text) ? esc(t.text) : ''}</span></a>`).join('')}</div>` : ''}
+      ${tiles.length ? `<div class="tiles tc">${tiles.map((t, i) => `<a class="tile" href="${esc(safeUrl(tileHref(t)))}"${tileAttrs(t)}><span class="tp">${pic({ src: t.image, alt: '' }, t.emoji, 5)}</span><span class="t"><b>${esc(t.label)} →</b>${has(t.text) ? `<small>${esc(t.text)}</small>` : ''}</span></a>`).join('')}</div>` : ''}
       ${news.length ? `<div class="hr"></div><h2>${esc((SITE.headings || {}).news || 'News')}</h2>${newsBlock(news, (n, more) => `<li${more ? ' class="more" hidden' : ''}><span class="d">${esc(n.date)}</span><span>${md(n.text)}</span></li>`, '<ul class="news">', '</ul>')}` : ''}
     </div>`);
   }
@@ -302,7 +304,8 @@
     const filters = [...(anyCo ? [['co', ER() ? 'Wrote a paper with me' : 'Co-authors']] : []), ...levels.map(l => ['lv:' + l, l]), ['all', 'All']];
     const row = m => {
       const ps = coPapers(m), lv = LEVEL[m.level] || [m.level, m.level];
-      const ph = has(m.image) ? `<img class="mav" src="${esc(src(m.image))}" alt="${esc(m.imageAlt || '')}" loading="lazy">` : `<span class="mav ini" aria-hidden="true">${esc(initials(m.name))}</span>`;
+      const ini = `<span class="mav ini" aria-hidden="true">${esc(initials(m.name))}</span>`;
+      const ph = has(m.image) ? `<img class="mav" src="${esc(src(m.image))}" alt="${esc(m.imageAlt || '')}" loading="lazy" onerror="this.outerHTML='${ini.replace(/"/g, '&quot;')}'">` : ini;
       const chips = ps.map(p => `<span class="cochip">${ER() ? 'Wrote a paper with me' : `Co-author, ${esc(short(p))}`}</span>`).slice(0, ER() ? 1 : 3).join('');
       const degree = [[lv[1], m.field].filter(has).join(' '), m.note].filter(has).map(x => md(x)).join(' · ');
       return `<li data-co="${ps.length ? 1 : 0}" data-lv="${esc(levelOf(m))}">${ph}<div><span class="mn">${esc(m.name)}</span>${chips}${degree ? `<span class="msub">${degree}</span>` : ''}${has(m.now) ? `<span class="mnow"><b>Now:</b> ${md(m.now)}</span>` : ''}</div></li>`;
@@ -342,7 +345,7 @@
   // ---------- clinical (its own page) ----------
   function clinical() {
     const t = SITE.teaching || {};
-    const thumb = c => has(c.image) ? `<img class="clim" src="${esc(src(c.image))}" alt="${esc(c.imageAlt || '')}" loading="lazy">` : '';
+    const thumb = c => has(c.image) ? `<img class="clim" src="${esc(src(c.image))}" alt="${esc(c.imageAlt || '')}" loading="lazy" onerror="${ER() ? `this.replaceWith(document.createTextNode('${esc(c.emoji || '')}'))` : 'this.remove()'}">` : '';
     if (ER()) {
       const rows = (t.clinical || []).map(c => `<div class="row"><div class="ebox sm" aria-hidden="${has(c.image) ? 'false' : 'true'}">${has(c.image) ? thumb(c) : esc(c.emoji || '')}</div><div><p class="when">${esc(c.when)}</p>${P(V(c, 'text'))}</div></div>`).join('');
       return shell('clinical', `<div class="wrap page"><h1>${esc(V(t, 'clinicalLabel') || 'Speech therapy')}</h1>${P(V(t, 'clinicalIntro'))}<div class="rows">${rows}</div>${has(V(t, 'credentials')) ? P(V(t, 'credentials')) : ''}</div>`);
@@ -377,13 +380,13 @@
       const n = notes.find(n => has(n.match) && norm(it.title).includes(norm(n.match))) || {};
       if (n.hide) continue;
       const p = { ...it };
-      for (const f of ['title', 'authors', 'venue', 'year', 'url', 'category', 'image', 'imageAlt']) if (has(n[f])) p[f] = n[f];
+      for (const f of ['title', 'authors', 'venue', 'year', 'url', 'category', 'image', 'imageAlt', 'rank']) if (has(n[f])) p[f] = n[f];
       p.venue = cleanVenue(p.venue);
       p.category = p.category || guessCat(p);
       p.badge = n.badge || ''; p.plain = n.plain || ''; p.project = n.project || it.project || '';
       out.push(p);
     }
-    PUBLIST = out.sort((a, b) => (parseInt(b.year) || 9999) - (parseInt(a.year) || 9999));
+    PUBLIST = out.sort((a, b) => ((parseInt(b.year) || 9999) - (parseInt(a.year) || 9999)) || ((parseInt(a.rank) || 999) - (parseInt(b.rank) || 999)));
     return PUBLIST;
   }
   const papersOf = pr => allPubs().filter(p => p.project === pr.id);
