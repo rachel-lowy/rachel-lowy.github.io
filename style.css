@@ -375,3 +375,100 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--soft);fo
 .er .npages button{font-size:18px;padding:6px 18px}
 .newsbox [hidden]{display:none!important}
 .er .three .row{grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start}.er .three .ebox{width:56px;height:56px;font-size:28px}
+
+/* ---------- teaching v5: courses in two columns, mentoring list with filter, course pages ---------- */
+h2.tsec{font-size:21px;margin:34px 0 10px;padding-bottom:8px;border-bottom:2px solid var(--teal)}
+.cgrid{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.cgrid li{padding:12px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
+.cgrid li.withimg{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:start}
+.cgrid .d{display:block;color:var(--soft);font-weight:600;font-size:14px}
+.cgrid b{display:block;font-weight:600}
+.cgrid .prog{display:block;color:var(--soft);font-size:14.5px}
+.cgrid .tx{display:block;font-size:15.5px;margin-top:2px}
+.cmore{display:inline-block;margin-top:4px;font-weight:600;font-size:14.5px;border:0}
+.msum{margin:0 0 6px;color:var(--soft)}.msum b{color:var(--ink);font-weight:700}
+.mfil{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0 6px}
+.mfil button{all:unset;cursor:pointer;font-size:15px;color:var(--soft);padding:2px 0}
+.mfil button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.mfil button:focus-visible{outline:3px solid var(--warm);border-radius:3px}
+.mgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 36px}
+.mgrid li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--line);line-height:1.4}
+.mgrid li[hidden]{display:none}
+.mav{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.mav.ini{display:flex;align-items:center;justify-content:center;background:#f1e8f2;color:#4a1f50;font-size:14px;font-weight:700}
+.mn{font-size:16px;font-weight:400;color:var(--ink)}
+.cochip{display:inline-block;font-size:12.5px;font-weight:600;color:#4a1f50;background:#f1e8f2;border-radius:99px;padding:0 9px;margin-left:8px;white-space:nowrap;vertical-align:1px}
+.msub{display:block;font-size:14px;color:var(--soft)}
+.mnow{display:block;font-size:14px;color:var(--ink)}.mnow b{font-weight:600}
+.er .mn{font-size:20px}.er .msub,.er .mnow{font-size:17px}.er .cochip{font-size:15px}.er .mfil button{font-size:19px}
+.er .mgrid{grid-template-columns:1fr}.er .mgrid li{grid-template-columns:56px 1fr}.er .mav{width:56px;height:56px}
+.er h2.tsec{margin-top:40px}
+.tbar .in.nopick{grid-template-columns:1fr}
+.k{font-size:13px;font-weight:700;color:var(--soft);margin:12px 0 4px}
+.semchips{display:flex;flex-wrap:wrap;gap:6px}
+.semchips span{font-size:13.5px;border:1px solid #cfd5da;border-radius:99px;padding:1px 11px}
+.ch1{font-size:36px!important}
+.cproj{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.cproj li{background:var(--panel);border-radius:10px;padding:12px 14px;font-size:15.5px;line-height:1.45}
+.cq{font:italic 23px/1.35 var(--quote);margin:0 0 14px;max-width:760px}.cq cite{display:block;font:600 14px var(--body);font-style:normal;color:var(--soft);margin-top:4px}
+@media (max-width:760px){.cgrid,.mgrid{grid-template-columns:1fr}.mbar .in.nopick{grid-template-columns:1fr}.ch1{font-size:28px!important}}
+
+/* ---------- v6: tiles that open (collaborations, courses), role line, clinical list ---------- */
+.myrole{font-size:14.5px;color:var(--soft);margin:0 0 6px}
+.cnote{color:var(--soft);font-size:15.5px;margin:0 0 12px}
+.tiles2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 14px;align-items:start}
+.tile2{border:1px solid var(--line);border-radius:12px;background:#fff}
+.tile2.open{grid-column:1/-1;border-color:var(--teal)}
+.t2h{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:84px minmax(0,1fr) 18px;gap:14px;align-items:center;width:100%;padding:10px}
+.tile2.still .t2h{cursor:default;grid-template-columns:84px minmax(0,1fr)}
+.t2h:focus-visible{outline:3px solid var(--warm);border-radius:12px}
+.t2h>.ic{width:16px;height:16px;color:var(--soft);transition:transform .15s}
+.t2h[aria-expanded=true]>.ic{transform:rotate(180deg)}
+.t2im{width:84px;height:64px;border-radius:8px}
+.t2im.empty span{font-size:30px}
+.t2t b{display:block;font-weight:600;font-size:16px;line-height:1.35;color:var(--ink)}
+.t2s{display:block;font-size:14px;color:var(--soft);line-height:1.4}
+.t2b{padding:0 16px 14px 16px;font-size:15.5px}
+.t2b p{margin:0 0 6px}
+.t2p{color:var(--soft);font-size:14.5px}
+.t2l a{font-weight:600}
+.t2steps{margin:0;padding-left:1.3em;font-size:15px}.t2steps li{padding:1px 0}.t2steps b{font-weight:600}
+.t2x{font-size:15px}
+.clist{list-style:none;margin:6px 0 16px;padding:0}
+.clist li{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:14px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.55}
+.clist li:first-child{border-top:0}
+.clist .d{display:block;color:var(--soft);font-weight:600;font-size:14.5px}
+.clim{display:block;width:72px;height:54px;object-fit:cover;border-radius:6px;margin-top:8px}
+.er .t2t b{font-size:20px}.er .t2s{font-size:17px}.er .t2b{font-size:19px}.er .tiles2{grid-template-columns:1fr}
+@media (max-width:760px){.tiles2{grid-template-columns:1fr}.t2h{grid-template-columns:64px minmax(0,1fr) 18px}.t2im{width:64px;height:50px}.clist li{grid-template-columns:1fr;gap:4px}}
+.t2pp{list-style:none;margin:0 0 6px;padding:0;font-size:15px}.t2pp li{padding:1px 0}.t2pp .v{color:var(--soft);font-size:14px}
+
+/* ---------- v7: projects menu (B desktop, T2 wide tablet, T1 upright tablet, P1 phone) ---------- */
+.menu.pm2{width:540px}
+.menu .mcols{display:grid;grid-template-columns:1.45fr 1fr;gap:10px}
+.menu .mcol{border-left:1px solid var(--line);padding-left:10px}
+.menu a.txt{display:block;padding:8px 10px;font-size:14.5px}
+.er .menu.pm2{width:600px}.er .menu a{font-size:17px}.er .menu a.txt{font-size:17px}
+.mnav .msub .mlead a{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:6px 4px 6px 18px;color:var(--ink)}
+.mnav .msub .mini{width:44px;height:33px;border-radius:6px;overflow:hidden;display:block}
+.mnav .msub .mini .pic span{font-size:17px}
+.mnav .msub small{display:none}
+.mnav .msub .mlab{font-size:13px;font-weight:700;color:var(--soft);padding:12px 4px 2px 18px}
+.mnav .msub .mcol a{display:flex;gap:8px;align-items:baseline}
+.mnav .msub .arr{color:#6a2c70;font-weight:700}
+/* T2: wider tablets keep the top menu */
+@media (min-width:861px) and (max-width:1060px){
+  .nav{display:flex;gap:16px;font-size:14.5px}.burger{display:none}
+  .brand>span{display:none}
+  .menu.pm2{width:470px;right:-60px}.menu .mini{width:44px;height:34px}.menu a{grid-template-columns:44px 1fr;padding:6px 8px;font-size:14px}
+}
+/* T1: upright tablets, two columns inside the Menu panel */
+@media (min-width:761px) and (max-width:860px){
+  .mnav .msub{display:grid;grid-template-columns:1.3fr 1fr;gap:10px;padding-bottom:6px}
+  .mnav .msub[hidden]{display:none}
+  .mnav .msub .mcol{border-left:1px solid var(--line);padding-left:4px}
+  .mnav .msub .mlab{padding-top:4px}
+  .mnav .msub .mini{width:56px;height:40px}.mnav .msub .mlead a{grid-template-columns:56px 1fr}
+  .mnav .msub small{display:block;color:var(--soft);font-size:12.5px;font-weight:400}
+  .mnav .msub .arr{display:none}
+}
