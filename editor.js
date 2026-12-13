@@ -282,6 +282,44 @@
     return { text: `Picture for ${where}.`, how: 'simple' };
   }
 
+  // ---------- Easy Read drafts ----------
+  // When a Detailed text changes, GitHub Models (with your token) writes a new Easy Read version, marked as a draft to check.
+  // If that can't run, an existing Easy Read version is marked as a draft so you know to look at it.
+  async function easyDraft(obj, f) {
+    const src = obj[f.k], ek = keyFor(f.k, 'simple');
+    if (!hasv(src)) return;
+    const c = cfg(), old = obj[ek];
+    let text = null;
+    if (c.token && store.get('rl-models-off') !== '1') {
+      const ask = f.t === 'area'
+        ? `Rewrite this text for the Easy Read version of a researcher's website. Readers include people with intellectual disabilities. Use short, everyday sentences, one sentence per line, at most 4 lines. Write in first person if the original does. No dashes, no jargon, no new facts. You may put one or two key words in **bold**. Return only the rewritten text.${hasv(old) ? `\n\nThe old Easy Read version, for its style:\n${old}` : ''}\n\nText:\n${src}`
+        : `Rewrite this short heading or label for the Easy Read version of a researcher's website, in plain everyday words, at most 7 words. No dashes, no new facts. Return only the rewritten heading.${hasv(old) ? `\n\nThe old Easy Read version, for its style: ${old}` : ''}\n\nHeading: ${src}`;
+      try {
+        const r = await fetch('https://models.github.ai/inference/chat/completions', { method: 'POST', headers: { Authorization: `Bearer ${c.token}`, 'Content-Type': 'application/json', Accept: 'application/vnd.github+json' },
+          body: JSON.stringify({ model: 'openai/gpt-4o-mini', max_tokens: 200, messages: [{ role: 'user', content: ask }] }) });
+        if (r.ok) { const j = await r.json(); text = ((((j.choices || [])[0] || {}).message || {}).content || '').trim().replace(/^["“]|["”]$/g, '').replace(/\s*[—–]\s*/g, ', '); }
+      } catch (e) { /* offline or blocked */ }
+    }
+    if (obj[f.k] !== src) return; // changed again while writing; the newer change makes its own draft
+    if (hasv(text)) { obj[ek] = text; obj[ek + 'Draft'] = true; changed(); toast('Easy Read version drafted. Check it in the Easy Read view (marked “Draft”).', 6000); }
+    else if (hasv(old)) { obj[ek + 'Draft'] = true; changed(); toast('Could not write the Easy Read version automatically, so it is marked as a draft for you to update.', 8000); }
+  }
+
+  // ---------- edits made by clicking in the preview ----------
+  function setPath(path, value) {
+    let o = site;
+    for (let i = 0; i < path.length - 1; i++) { const k = path[i]; if (o[k] == null || typeof o[k] !== 'object') o[k] = typeof path[i + 1] === 'number' ? [] : {}; o = o[k]; }
+    const last = path[path.length - 1];
+    if (hasv(value)) o[last] = value; else delete o[last];
+    if (path[0] === 'ui' && site.ui[path[1]] && !Object.keys(site.ui[path[1]]).length) delete site.ui[path[1]];
+    changed(true);
+  }
+  window.addEventListener('message', e => {
+    if (e.source !== $('pv').contentWindow || !e.data || e.data.type !== 'rl-edit' || !Array.isArray(e.data.path)) return;
+    setPath(e.data.path, String(e.data.value || ''));
+    toast(hasv(e.data.value) ? 'Renamed. Press Save to put it on your website.' : 'Back to the default wording. Press Save to keep it.');
+  });
+
   // ---------- form building ----------
   // Field types: text, area, plain (plain-language area), bool, number, strings, list, object, media, story
   const HELP_FMT = 'Use **bold**, *italic*, and [link text](https://…).';
@@ -294,7 +332,7 @@
   let uid = 0;
   function draftBadge(wrap, obj, k) {
     const lab = wrap.querySelector('label'); if (lab) lab.insertAdjacentHTML('beforeend', ' <span class="dtag">Draft: please check</span>');
-    const b = el(`<button type="button" class="small keep">Keep this description</button>`);
+    const b = el(`<button type="button" class="small keep">Looks good, keep it</button>`);
     b.onclick = () => { delete obj[k + 'Draft']; changed(true); };
     wrap.appendChild(b);
   }
@@ -327,8 +365,9 @@
             wrap.appendChild(b);
           }
         }
-        ta.addEventListener('input', () => { obj[key] = ta.value; if (VER === 'academic' && obj[f.k + 'Draft']) { delete obj[f.k + 'Draft']; wrap.querySelector('.dtag')?.remove(); wrap.querySelector('.keep')?.remove(); } changed(); });
-        if (VER === 'academic' && obj[f.k + 'Draft']) draftBadge(wrap, obj, f.k);
+        ta.addEventListener('input', () => { obj[key] = ta.value; if (obj[key + 'Draft']) { delete obj[key + 'Draft']; wrap.querySelector('.dtag')?.remove(); wrap.querySelector('.keep')?.remove(); } changed(); });
+        if (VER === 'academic' && !f.noEasy) ta.addEventListener('change', () => easyDraft(obj, f));
+        if (obj[key + 'Draft']) draftBadge(wrap, obj, key);
       } else if (f.t === 'area' || f.t === 'plain') {
         wrap.innerHTML = `<label for="${id}">${esc(f.l)}</label><textarea id="${id}" class="${f.t === 'plain' ? 'plain' : ''}"></textarea>${help || (f.t === 'plain' ? '<div class="help">Short sentences and everyday words. Shown when visitors switch on plain language.</div>' : `<div class="help">${HELP_FMT}</div>`)}`;
         const ta = wrap.querySelector('textarea'); ta.value = obj[f.k] ?? '';
@@ -751,7 +790,7 @@
   function renderUI(host) {
     site.ui ||= {};
     if (!$('uiCss')) document.head.appendChild(Object.assign(document.createElement('style'), { id: 'uiCss', textContent: '.uigrp{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:#fff}.uigrp>summary{cursor:pointer;padding:10px 12px;font-weight:700;font-size:14.5px}.uirows{padding:0 12px 10px}.uirow{display:grid;grid-template-columns:1fr 1fr auto;gap:4px 6px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.uiw{font-size:13px;color:var(--soft);grid-column:1/-1}.uirow .inp{min-width:0;width:100%}.uirow input.v-simple{background:#f1f6f2;border-color:#b9d1bf}.uishow{font-weight:400;font-size:13px;white-space:nowrap}' }));
-    host.innerHTML = `<h2>Labels &amp; sections</h2><p class="hint">Every fixed word on the site is here. Type to rename it; leave a box empty to keep the default (shown faintly). Untick <b>Show</b> to take that part off the site. Headings you write yourself, like page titles, are in the other tabs.</p>
+    host.innerHTML = `<h2>Labels &amp; sections</h2><p class="hint">Every fixed word on the site is here. Type to rename it; leave a box empty to keep the default (shown faintly). Untick <b>Show</b> to take that part off the site. You can also click any heading or label in the preview and type over it.</p>
       <div id="uiExtra"></div>`;
     renderFields(host.querySelector('#uiExtra'), site, [{ k: 'navExtra', t: 'list', l: 'Extra links in the top menu', item: 'link', summary: x => x.label, fields: [{ k: 'label', l: 'Name' }, { k: 'labelSimple', l: 'Easy Read name (optional)' }, { k: 'url', l: 'Web address or file' }], help: 'They show after Clinical, before CV.' }]);
     for (const [g, rows] of UI_GROUPS) {
@@ -900,7 +939,7 @@
     });
     ((site.teaching || {}).mentees || []).forEach(m => alt('mentoring', `Photo of ${m.name}`, m.image, m.imageAlt));
     const drafts = []; (function walk(o, sec) { if (!o || typeof o !== 'object') return; for (const k in o) { if (/Draft$/.test(k) && o[k] === true) drafts.push(o[k.slice(0, -5)]); else walk(o[k], sec); } })(site);
-    drafts.forEach(x => out.push(['tip', 'checks', `Draft picture description to check: “${String(x || '').slice(0, 70)}”. Edit it or press “Keep this description” where the picture is.`]));
+    drafts.forEach(x => out.push(['tip', 'checks', `Draft to check: “${String(x || '').slice(0, 70)}”. Edit it or press “Looks good, keep it” where it is (Easy Read drafts show in the Easy Read view).`]));
     ((site.teaching || {}).courses || []).forEach(c => { if (c.page && !c.page.published && (c.page.steps || []).length) out.push(['tip', 'teaching', `“${c.course}” has details people can't open yet.`]); });
     (pubs.items || []).forEach(x => { const n = ((site.publications || {}).notes || []).find(n => hasv(n.match) && norm(x.title).includes(norm(n.match))) || {}; if (!n.hide && !hasv(x.authors) && !hasv(n.authors)) out.push(['tip', 'publications', `“${String(x.title).slice(0, 60)}” has no authors from Google Scholar. Add them under “Change details.”`]); });
     (site.glossary || []).forEach(g => { if (g.on && g.draft) out.push(['tip', 'words', `The explanation of “${g.word}” is still a draft. Check that it sounds like you.`]); });
