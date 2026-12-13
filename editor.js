@@ -463,7 +463,8 @@
     { k: 'steps', t: 'list', l: 'How it worked (one line per step)', item: 'step', summary: s => `${s.label || ''}: ${s.heading || ''}`, fields: [
       { k: 'label', v: 1, l: 'Short name (2–3 words)' }, { k: 'heading', v: 1, l: 'One line about this step' }, { k: 'text', t: 'area', v: 1, l: 'Longer notes (kept for later, not shown yet)' },
     ] },
-    { k: 'projects', t: 'strings', l: 'Student projects (one per line)', only: ['academic'] },
+    { k: 'projectsLabel', v: 1, l: 'Heading above the examples', help: 'Leave empty for “Learning outcomes” (Easy Read: “What students learned”).' },
+    { k: 'projects', t: 'strings', l: 'Examples (one per line)', only: ['academic'] },
     { k: 'materials', t: 'list', l: 'Materials (syllabus, assignments)', item: 'link', only: ['academic'], summary: m => m.label, fields: [{ k: 'label', l: 'Name' }, { k: 'url', t: 'media', l: 'File or link', accept: '.pdf,application/pdf' }] }
   ];
   const TILE_KINDS = [['projects', 'Projects page'], ['teaching', 'Teaching page'], ['cv', 'Your CV (PDF)'], ['publications', 'Publications page'], ['custom', 'Something else (type a link)']];
