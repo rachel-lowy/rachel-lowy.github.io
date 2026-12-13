@@ -57,11 +57,11 @@
       "kind": "projects",
       "label": "Projects",
       "labelSimple": "My projects",
-      "text": "What I've built, and with whom",
+      "text": "What I've built",
       "plain": "Things I made with people",
-      "emoji": "✏️",
-      "image": "project-images/co-design2.jpg",
-      "imageAlt": "Students at a table cutting and arranging pictures for their designs"
+      "emoji": "🧩",
+      "image": "",
+      "imageAlt": ""
     },
     {
       "kind": "teaching",
@@ -69,9 +69,9 @@
       "labelSimple": "My teaching",
       "text": "Courses and mentoring",
       "plain": "Classes I teach and students I help",
-      "emoji": "chalkboard",
-      "image": "project-images/rachel-teaching.jpg",
-      "imageAlt": "Rachel teaching at the front of a classroom"
+      "emoji": "🧑‍🏫",
+      "image": "",
+      "imageAlt": ""
     },
     {
       "kind": "cv",
@@ -80,8 +80,8 @@
       "text": "Opens the PDF in a new tab",
       "plain": "A list of all my work",
       "emoji": "📄",
-      "image": "project-images/cv-page.jpg",
-      "imageAlt": "The first page of Rachel's CV"
+      "image": "",
+      "imageAlt": ""
     }
   ],
   "news": [
@@ -143,7 +143,7 @@
     },
     {
       "date": "Dec 2024",
-      "text": "Received a [Chih Foundation Graduate Student Research Publication Award](https://hg.gatech.edu/node/678909) ($3,000).",
+      "text": "Received a [Chih Foundation Graduate Student Research Publication Award](https://hg.gatech.edu/node/678909) ($5,000).",
       "plain": "I won an award for my research papers.",
       "emoji": "🏆",
       "image": "",
@@ -1560,9 +1560,9 @@
       {
         "when": "2021, 2016–2018",
         "text": "**Lead SLP, Seattle Therapy Services.** Assessment and intervention for clients ages 3–19, and supervision of the speech-language pathology team.",
-        "plain": "I led a team of speech therapists.\nI worked with kids and young adults who use iPads to talk.",
+        "plain": "I led a team of speech therapists.\nI worked with kids and young adults who use devices to talk.",
         "emoji": "💬",
-        "image": "project-images/clinic-clay-people.jpg",
+        "image": "media/clinic-clay-people-crop.jpg",
         "imageAlt": "Colorful clay people made by young children"
       },
       {
@@ -1591,14 +1591,14 @@
       }
     ],
     "earlier": "",
-    "credentials": "CCC-SLP · Licensed in Washington and Georgia · English and conversational Spanish",
+    "credentials": "CCC-SLP · Licensed in Washington and Georgia · English and Spanish",
     "headingSimple": "My teaching",
     "teachingLabelSimple": "My classes",
     "clinicalLabelSimple": "Speech therapy and teaching",
     "readySimple": "**I am ready to teach:** HCI (how people use technology), research methods, designing with AI, and a design class where people with and without disabilities work together.",
     "mentoringSimple": "I help students learn to do research.",
     "earlierSimple": "",
-    "credentialsSimple": "Licensed speech therapist · I speak English · I can have conversations in Spanish",
+    "credentialsSimple": "Licensed speech therapist · I speak English and Spanish",
     "teachingLabel": "Courses",
     "mentoringLabel": "Mentoring",
     "mentoringLabelSimple": "Mentoring students",
@@ -1783,8 +1783,9 @@
     ],
     "statement": "",
     "clinicalNav": "Clinical",
-    "clinicalIntro": "Before my PhD I worked with children, teens, and their families in clinics, classrooms, and research studies, where crayons, playdough, and glitter were some of my most important tools.",
-    "clinicalIntroSimple": "Before I did research, I was a speech therapist.\nI worked with kids, teens, and their families.\nCrayons, playdough, and glitter were some of my most important tools!"
+    "clinicalNavSimple": "Speech therapy",
+    "clinicalIntro": "Before my PhD I worked with autistic children and their families in clinics, classrooms, and research studies, where crayons, playdough, and glitter were some of my most important tools.",
+    "clinicalIntroSimple": "Before I did research, I was a speech therapist.\nI worked with young kids and their families.\nCrayons 🖍️, playdough 🎨 and glitter ✨ were some of my most important tools."
   },
   "glossary": [],
   "glossaryIgnore": [],
@@ -1808,8 +1809,7 @@
         "project": "vr",
         "category": "conference",
         "venue": "CHI Conference on Human Factors in Computing Systems (CHI '23)",
-        "image": "project-images/vr-storyboard.jpg",
-        "rank": 8
+        "image": "project-images/vr-storyboard.jpg"
       },
       {
         "match": "Research-Education Partnerships",
@@ -1819,8 +1819,7 @@
         "project": "classroom",
         "category": "conference",
         "venue": "Computer-Supported Cooperative Work & Social Computing (CSCW '24)",
-        "image": "project-images/robot-dog-workshop.jpg",
-        "rank": 3
+        "image": "project-images/robot-dog-workshop.jpg"
       },
       {
         "match": "Teaching AI Literacy",
@@ -1840,8 +1839,7 @@
         "project": "robot-dog",
         "category": "conference",
         "venue": "ACM SIGACCESS Conference on Computers and Accessibility (ASSETS '24)",
-        "image": "project-images/robot-dog-aibo.jpg",
-        "rank": 4
+        "image": "project-images/robot-dog-aibo.jpg"
       },
       {
         "match": "The Robot Was Listening",
@@ -1850,8 +1848,7 @@
         "hide": false,
         "project": "robot-dog",
         "image": "project-images/robot-teach-room.jpg",
-        "category": "journal",
-        "rank": 1
+        "category": "journal"
       },
       {
         "match": "Building causal agency",
@@ -1861,8 +1858,7 @@
         "project": "transition",
         "category": "conference",
         "venue": "Computer-Supported Cooperative Work & Social Computing (CSCW '23)",
-        "image": "project-images/transition-model.jpg",
-        "rank": 7
+        "image": "project-images/transition-model.jpg"
       },
       {
         "match": "Working together toward interdependence",
@@ -1873,8 +1869,7 @@
         "category": "conference",
         "venue": "CHI Conference on Human Factors in Computing Systems (CHI '25)",
         "url": "https://doi.org/10.1145/3706598.3713344",
-        "image": "project-images/chatbot-chat.jpg",
-        "rank": 2
+        "image": "project-images/chatbot-chat.jpg"
       },
       {
         "match": "Designing for strengths",
@@ -1884,8 +1879,7 @@
         "project": "strengths",
         "category": "conference",
         "venue": "CHI Conference on Human Factors in Computing Systems (CHI '24)",
-        "image": "project-images/strengths-tree.jpg",
-        "rank": 5
+        "image": "project-images/strengths-tree.jpg"
       },
       {
         "match": "Understanding online job and housing",
@@ -1896,8 +1890,7 @@
         "category": "conference",
         "venue": "CHI Conference on Human Factors in Computing Systems (CHI '24)",
         "image": "project-images/web-search-map.jpg",
-        "imageAlt": "An apartment search map covered in listing pins",
-        "rank": 6
+        "imageAlt": "An apartment search map covered in listing pins"
       },
       {
         "match": "Breaking down the visual barrier",
@@ -1906,8 +1899,7 @@
         "hide": false,
         "project": "",
         "category": "conference",
-        "venue": "International Conference on Computer-Supported Collaborative Learning (CSCL '23)",
-        "rank": 9
+        "venue": "International Conference on Computer-Supported Collaborative Learning (CSCL '23)"
       },
       {
         "match": "Developmental changes in infant brain activity",
@@ -1917,8 +1909,7 @@
         "project": "",
         "category": "journal",
         "venue": "Developmental Psychobiology, 57(7), 842–853",
-        "url": "https://doi.org/10.1002/dev.21336",
-        "rank": 10
+        "url": "https://doi.org/10.1002/dev.21336"
       },
       {
         "match": "Early behavioral intervention is associated",
@@ -1929,8 +1920,7 @@
         "category": "journal",
         "authors": "G Dawson, EJH Jones, K Merkle, K Venema, R Lowy, S Faja, J Greenson, J Winter, M Smith, S Rogers, SJ Webb",
         "venue": "Journal of the American Academy of Child & Adolescent Psychiatry, 51(11), 1150–1159",
-        "url": "https://doi.org/10.1016/j.jaac.2012.08.018",
-        "rank": 11
+        "url": "https://doi.org/10.1016/j.jaac.2012.08.018"
       },
       {
         "match": "Infant social attention",
@@ -1962,8 +1952,7 @@
         "venue": "ACM Transactions on Human-Robot Interaction (THRI). Accepted.",
         "year": "2026",
         "url": "https://arxiv.org/abs/2612.09151",
-        "category": "journal",
-        "rank": 1
+        "category": "journal"
       }
     ],
     "introSimple": "These are papers I wrote with other people.\nMy name is in bold.",
