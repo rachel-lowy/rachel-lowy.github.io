@@ -216,7 +216,7 @@
             "stage": "Beginning",
             "label": "Motivation",
             "labelSimple": "Why",
-            "heading": "Why this mattered to me",
+            "heading": "Scaffolding Decision-Making",
             "headingSimple": "Why I made MyChoice",
             "text": "People with IDD are rarely part of decisions about their own education, and they're often under-challenged. As a clinician, I watched good tools go unused because they were built around what people couldn't do. In Georgia Tech's EXCEL program, assignment modifications were usually decided *for* students. I wanted to know whether technology could change that system, so students could lead.",
             "plain": "College students with intellectual disabilities take classes.\nOften, **other people** decide how their work changes.\nI wanted students to **decide for themselves**.",
@@ -225,28 +225,31 @@
               "src": "",
               "alt": ""
             },
-            "quotes": []
+            "quotes": [],
+            "headingSimpleDraft": true
           },
           {
             "stage": "Process",
-            "label": "Listening",
+            "label": "Formative Work",
             "labelSimple": "We asked",
-            "heading": "Listening",
+            "heading": "Student and Staff Experiences",
             "headingSimple": "We asked students what they need",
             "text": "Interviews and a design scenario with students and teaching staff. Students wanted coursework that fit their strengths and goals, and they wanted control over what the AI suggested.",
             "plain": "We talked with students and teachers.\nStudents wanted to be **in charge**.\nThey wanted to choose what the computer suggests.",
-            "emoji": "🎧",
+            "emoji": "💬",
             "media": {
-              "src": "project-images/mychoice-goals.jpg",
+              "src": "",
               "alt": "MyChoice check-in where a student rates how an assignment went"
             },
-            "quotes": []
+            "quotes": [],
+            "labelSimpleDraft": true,
+            "headingSimpleDraft": true
           },
           {
             "stage": "Process",
-            "label": "Designing together",
+            "label": "Co-Design",
             "labelSimple": "We made it",
-            "heading": "Designing together for a semester",
+            "heading": "Semester-Long Student Co-Design",
             "headingSimple": "We made the tool together",
             "text": "In the classroom, students designed with us. They asked to be seen as whole people, not lists of needs, and for guardrails so the AI wouldn't make suggestions based on deficits.",
             "plain": "Students came to a class for 1 semester.\nThey helped **design** MyChoice.\nThey wanted it to see what they are **good at**.",
@@ -255,19 +258,21 @@
               "src": "project-images/mychoice-worksheet.jpg",
               "alt": "A co-design worksheet where a student drew what keeps them going and where they look for help"
             },
-            "quotes": []
+            "quotes": [],
+            "labelSimpleDraft": true,
+            "headingSimpleDraft": true
           },
           {
             "stage": "Process",
-            "label": "Using it for real",
+            "label": "Deployment",
             "labelSimple": "We tried it",
-            "heading": "Using it for real",
+            "heading": "Deploying in the real world",
             "headingSimple": "We tried it in real classes",
             "text": "24 students used MyChoice for a full semester. We compared a version personalized with students' profiles against one without, so we could see what actually made a difference.",
             "plain": "24 students used MyChoice.\nThey used it for 1 semester.\nThey chose how to change their homework.",
             "emoji": "🚀",
             "media": {
-              "src": "project-images/mychoice-options.jpg",
+              "src": "project-images/mychoice-screen.jpg",
               "alt": "MyChoice screen for rating assignment options"
             },
             "quotes": [
@@ -279,7 +284,9 @@
                 "text": "I have a toolbox of my own",
                 "who": "Advisor 1"
               }
-            ]
+            ],
+            "labelSimpleDraft": true,
+            "headingSimpleDraft": true
           },
           {
             "stage": "End",
