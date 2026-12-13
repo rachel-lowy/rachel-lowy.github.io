@@ -1792,8 +1792,22 @@
       "word": "PhD",
       "forms": "",
       "def": "A PhD is the highest degree you can get at a university.",
+      "on": true,
+      "draft": true
+    },
+    {
+      "word": "technology",
+      "forms": "",
+      "def": "Technology means things like apps, phones and computers.",
       "on": false,
       "draft": true
+    },
+    {
+      "word": "neurodivergent",
+      "forms": "",
+      "def": "Neurodivergent means a person’s brain works in a different way from most people. For example, a person who is autistic or a person with intellectual disability",
+      "on": true,
+      "draft": false
     }
   ],
   "glossaryIgnore": [],
