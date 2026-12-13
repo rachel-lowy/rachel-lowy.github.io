@@ -1787,7 +1787,15 @@
     "clinicalIntro": "Before my PhD I worked with autistic children and their families in clinics, classrooms, and research studies, where crayons, playdough, and glitter were some of my most important tools.",
     "clinicalIntroSimple": "Before I did research, I was a speech therapist.\nI worked with young kids and their families.\nCrayons 🖍️, playdough 🎨 and glitter ✨ were some of my most important tools."
   },
-  "glossary": [],
+  "glossary": [
+    {
+      "word": "PhD",
+      "forms": "",
+      "def": "A PhD is the highest degree you can get at a university.",
+      "on": false,
+      "draft": true
+    }
+  ],
   "glossaryIgnore": [],
   "publications": {
     "intro": "This list updates every week from my Google Scholar profile, with corrections from my CV. My name is in bold, and students I mentored are underlined.",
