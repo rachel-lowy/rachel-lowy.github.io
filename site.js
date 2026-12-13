@@ -308,7 +308,7 @@
       const ph = has(m.image) ? `<img class="mav" src="${esc(src(m.image))}" alt="${esc(m.imageAlt || '')}" loading="lazy" onerror="this.outerHTML='${ini.replace(/"/g, '&quot;')}'">` : ini;
       const chips = ps.map(p => `<span class="cochip">${ER() ? 'Wrote a paper with me' : `Co-author, ${esc(short(p))}`}</span>`).slice(0, ER() ? 1 : 3).join('');
       const degree = [[lv[1], m.field].filter(has).join(' '), m.note].filter(has).map(x => md(x)).join(' · ');
-      return `<li data-co="${ps.length ? 1 : 0}" data-lv="${esc(levelOf(m))}">${ph}<div><span class="mn">${esc(m.name)}</span>${chips}${degree ? `<span class="msub">${degree}</span>` : ''}${has(m.now) ? `<span class="mnow"><b>Now:</b> ${md(m.now)}</span>` : ''}</div></li>`;
+      return `<li data-co="${ps.length ? 1 : 0}" data-lv="${esc(levelOf(m))}">${ph}<div><span class="mn">${esc(m.name)}</span>${chips}${degree ? `<span class="msub">${degree}</span>` : ''}${has(m.now) ? `<span class="mnow">${/^current/i.test(m.now) ? '' : '<b>Now:</b> '}${md(m.now)}</span>` : ''}</div></li>`;
     };
     const first = filters[0][0];
     return `${sumLine}${has(V(t, 'mentoring')) ? P(V(t, 'mentoring')) : ''}
@@ -327,7 +327,7 @@
       <div class="t2b" id="${id}" hidden>${has(c.program) ? `<p class="t2p">${esc(c.program)}</p>` : ''}${ER() && has(V(c, 'text')) ? P(V(c, 'text')) : ''}
         ${sems.length ? `<p class="k">${ER() ? 'When I taught it' : 'Semesters taught'}</p><div class="semchips">${sems.map(x => `<span>${esc(x)}</span>`).join('')}</div>` : ''}
         ${steps.length ? `<p class="k">${ER() ? 'How the class worked' : 'How it worked'}</p><ol class="t2steps">${steps.map(s => `<li>${esc(V(s, 'heading'))}</li>`).join('')}</ol>` : ''}
-        ${projs.length ? `<p class="k">${ER() ? 'Projects my students made' : 'Student projects'}</p><p class="t2x">${projs.map(md).join(' · ')}</p>` : ''}
+        ${projs.length ? `<p class="k">${esc(ER() ? (has(pg.projectsLabelSimple) ? pg.projectsLabelSimple : 'What students learned') : (has(pg.projectsLabel) ? pg.projectsLabel : 'Learning outcomes'))}</p><p class="t2x">${projs.map(md).join(' · ')}</p>` : ''}
         ${mats.length ? `<p class="k">${ER() ? 'Things to read' : 'Materials'}</p><p class="t2x">${mats.map(m => `<a href="${esc(safeUrl(src(m.url)))}">${esc(m.label || 'Link')}</a>`).join(' · ')}</p>` : ''}</div></div>`;
   }
   function teaching() {
