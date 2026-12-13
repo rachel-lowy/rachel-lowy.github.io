@@ -12,7 +12,7 @@
     "email": "rlowy3@gatech.edu",
     "scholar": "https://scholar.google.com/citations?user=wfEyZh8AAAAJ&hl=en",
     "linkedin": "https://www.linkedin.com/in/rachel-lowy",
-    "cv": "media/lowy-cv-2026.pdf",
+    "cv": "Lowy_CV 2026.pdf",
     "cvLabel": "CV",
     "greeting": "Hi, I'm Rachel Lowy",
     "greetingSimple": "Hi, I'm Rachel.",
@@ -119,7 +119,7 @@
     },
     {
       "date": "Spring 2026",
-      "text": "Co-taught *AI Skills for Life* with the Georgia Tech Excel program.",
+      "text": "Co-taught *AI Skills for Life* with the Georgia Tech EXCEL program.",
       "plain": "I co-taught a class called *AI Skills for Life*.",
       "emoji": "🧑‍🏫",
       "image": "",
@@ -143,7 +143,7 @@
     },
     {
       "date": "Dec 2024",
-      "text": "Received a [Chih Foundation Graduate Student Research Publication Award](https://hg.gatech.edu/node/678909) ($5,000).",
+      "text": "Received a [Chih Foundation Graduate Student Research Publication Award](https://hg.gatech.edu/node/678909) ($3,000).",
       "plain": "I won an award for my research papers.",
       "emoji": "🏆",
       "image": "",
@@ -200,7 +200,7 @@
       "emoji": "🧑‍🎓",
       "paper": "",
       "role": "Lead researcher and designer",
-      "partners": "Excel students and staff; development led by Alejandra Bernabel",
+      "partners": "EXCEL students and staff; development led by Alejandra Bernabel",
       "methods": "Interviews, semester-long co-design, semester-long deployment",
       "story": {
         "kicker": "Dissertation · 2024–2026",
@@ -218,7 +218,7 @@
             "labelSimple": "Why",
             "heading": "Why this mattered to me",
             "headingSimple": "Why I made MyChoice",
-            "text": "People with IDD are rarely part of decisions about their own education, and they're often under-challenged. As a clinician, I watched good tools go unused because they were built around what people couldn't do. In Georgia Tech's Excel program, assignment modifications were usually decided *for* students. I wanted to know whether technology could change that system, so students could lead.",
+            "text": "People with IDD are rarely part of decisions about their own education, and they're often under-challenged. As a clinician, I watched good tools go unused because they were built around what people couldn't do. In Georgia Tech's EXCEL program, assignment modifications were usually decided *for* students. I wanted to know whether technology could change that system, so students could lead.",
             "plain": "College students with intellectual disabilities take classes.\nOften, **other people** decide how their work changes.\nI wanted students to **decide for themselves**.",
             "emoji": "🏫",
             "media": {
@@ -287,8 +287,8 @@
             "labelSimple": "What we learned",
             "heading": "What changed",
             "headingSimple": "What we learned",
-            "text": "Students who saw themselves as decision-makers grew from 0% to 45%, participation in mainstream assignments nearly doubled, and assignments became more cognitively demanding. Personalization didn't drive these outcomes, which surprised us. Giving students the choice and space to reflect on their goals did. When the study ended, the program asked to keep using MyChoice, so I paid for another semester of the AI service from my fellowship.",
-            "plain": "More students felt **in charge** of their learning.\nTheir work got harder, in a good way.\n**Choosing** helped the most.\nThe program wanted to keep using MyChoice after the study.",
+            "text": "Students who saw themselves as decision-makers grew from 0% to 45%, participation in mainstream assignments nearly doubled, and assignments became more cognitively demanding. Personalization didn't drive these outcomes, which surprised us. Giving students the choice and space to reflect on their goals did.",
+            "plain": "More students felt **in charge** of their learning.\nTheir work got harder, in a good way.\n**Choosing** helped the most.",
             "emoji": "💡",
             "media": {
               "src": "project-images/mychoice-concept-map.jpg",
@@ -304,7 +304,7 @@
         ],
         "takeaway": "Profile-based personalization made no difference to outcomes. What mattered was that students made the choices and had room to reflect on them.",
         "takeawaySimple": "Choosing for themselves helped students the most.",
-        "team": "Advised by Jennifer G. Kim, in partnership with Georgia Tech Excel students and staff. Development led by Alejandra Bernabel, with Upasana Bhattacharjee, Parth Arora, and team.",
+        "team": "Advised by Jennifer G. Kim, in partnership with Georgia Tech EXCEL students and staff. Development led by Alejandra Bernabel, with Upasana Bhattacharjee, Parth Arora, and team.",
         "teamSimple": "I worked with my advisor, Jennifer Kim.\nI also worked with students, teachers and developers.",
         "published": true
       },
@@ -460,7 +460,7 @@
       "emoji": "🛠️",
       "paper": "https://doi.org/10.1145/3687050",
       "role": "Instructor of record and lead researcher",
-      "partners": "Excel program students",
+      "partners": "EXCEL program students",
       "methods": "Research–teaching partnership; co-design in coursework",
       "story": {
         "published": false,
@@ -977,7 +977,7 @@
       "emoji": "🐕",
       "paper": "https://doi.org/10.1145/3663548.3675603",
       "role": "Co-author; co-designed in my Collaborative Design class",
-      "partners": "Excel students; Kong, Jin, Ha, Kim, and team",
+      "partners": "EXCEL students; Kong, Jin, Ha, Kim, and team",
       "methods": "Classroom co-design; LLM-powered human–robot collaboration",
       "story": {
         "published": false,
@@ -1470,7 +1470,7 @@
               "labelSimple": "First time",
               "heading": "Researchers and teachers worked together",
               "headingSimple": "Students worked on two projects",
-              "text": "This approached focuses on balancing design research outcomes with teaching outcomes related to HCI, combining to work toward computational empowerment. Teachers and researchers worked together to balance priorities.",
+              "text": "This approach focuses on balancing design research outcomes with teaching outcomes related to HCI, combining to work toward computational empowerment. Teachers and researchers worked together to balance priorities.",
               "plain": "Students worked on two research projects.\nSome wanted more time with the technology.",
               "emoji": "🐕",
               "media": {
@@ -1569,7 +1569,7 @@
       }
     ],
     "earlier": "",
-    "credentials": "CCC-SLP · Licensed in Washington and Georgia · English and Spanish",
+    "credentials": "CCC-SLP · Licensed in Washington and Georgia · English (Native) and Spanish (Conversational)",
     "headingSimple": "My teaching",
     "teachingLabelSimple": "My classes",
     "clinicalLabelSimple": "Speech therapy and teaching",
@@ -1589,7 +1589,7 @@
         "years": "",
         "note": "Led development of MyChoice",
         "field": "",
-        "now": "",
+        "now": "Current student",
         "image": "project-images/student-alejandra-bernabel.jpg",
         "imageAlt": "Alejandra Bernabel"
       },
@@ -1600,7 +1600,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Current student",
         "image": "project-images/student-ankith-chandra.jpg",
         "imageAlt": "Ankith Chandra"
       },
@@ -1611,7 +1611,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Bravo17 Digital",
         "image": "project-images/student-ethan-sylvia.jpg",
         "imageAlt": "Ethan Sylvia"
       },
@@ -1622,7 +1622,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "PhD student, University of Chicago",
         "image": "",
         "imageAlt": ""
       },
@@ -1633,7 +1633,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Software Engineer, LMI",
         "image": "",
         "imageAlt": ""
       },
@@ -1644,7 +1644,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Product Lead, Microsoft",
         "image": "",
         "imageAlt": ""
       },
@@ -1655,7 +1655,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "UX Researcher and Designer, Emory University",
         "image": "project-images/student-upasana-bhattacharjee.jpg",
         "imageAlt": "Upasana Bhattacharjee"
       },
@@ -1666,7 +1666,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Current student",
         "image": "project-images/student-jessica-huang.jpg",
         "imageAlt": "Jessica Huang"
       },
@@ -1677,7 +1677,7 @@
         "years": "",
         "note": "President's Undergraduate Research Award",
         "field": "",
-        "now": "",
+        "now": "Software Engineer, Thrivent",
         "image": "project-images/student-helen-george.jpg",
         "imageAlt": "Helen George"
       },
@@ -1688,7 +1688,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Product Manager 2, Microsoft",
         "image": "project-images/student-khushi-magiawala.jpg",
         "imageAlt": "Khushi Magiawala"
       },
@@ -1699,7 +1699,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Current student",
         "image": "project-images/student-veena-gonugondla.jpg",
         "imageAlt": "Veena Gonugondla"
       },
@@ -1710,7 +1710,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Current student",
         "image": "project-images/student-aakrishtaa-kumar.jpg",
         "imageAlt": "Aakrishtaa Kumar"
       },
@@ -1719,9 +1719,9 @@
         "pubName": "P Arora",
         "level": "Bachelor's",
         "years": "",
-        "note": "",
+        "note": "Led initial MyChoice prototype development",
         "field": "",
-        "now": "",
+        "now": "Software Interaction Lead, Raven Resonance",
         "image": "project-images/student-parth-arora.jpg",
         "imageAlt": "Parth Arora"
       },
@@ -1732,7 +1732,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Design QA, Inflection AI",
         "image": "",
         "imageAlt": ""
       },
@@ -1743,7 +1743,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Software Engineer in Test, M3",
         "image": "project-images/student-amelia-thomas.jpg",
         "imageAlt": "Amelia Thomas"
       },
@@ -1754,7 +1754,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "AI/ML Systems Engineer, Lockheed Martin",
         "image": "project-images/student-pragnya-velivela.jpg",
         "imageAlt": "Pragnya Velivela"
       }
@@ -1783,7 +1783,7 @@
     {
       "word": "neurodivergent",
       "forms": "",
-      "def": "Neurodivergent means a person’s brain works in a different way from most people. For example, a person who is autistic or a person with intellectual disability",
+      "def": "Neurodivergent means a person’s brain works in a different way from most people. For example, a person who is autistic or a person with intellectual disability.",
       "on": true,
       "draft": false
     }
