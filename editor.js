@@ -459,12 +459,15 @@
   // A course page: off until switched on. Steps work like project stories.
   const COURSE_PAGE = [
     { k: 'published', t: 'bool', l: 'Let people open this course for details', only: ['academic'], help: 'While this is off, the course tile doesn\'t open on your website. You can still see the details here in the preview.' },
+    { k: 'semestersLabel', v: 1, l: 'Heading above the semesters', help: 'Leave empty for “Semesters taught” (Easy Read: “When I taught it”).' },
     { k: 'semesters', t: 'strings', l: 'Semesters taught', only: ['academic'] },
-    { k: 'steps', t: 'list', l: 'How it worked (one line per step)', item: 'step', summary: s => `${s.label || ''}: ${s.heading || ''}`, fields: [
-      { k: 'label', v: 1, l: 'Short name (2–3 words)' }, { k: 'heading', v: 1, l: 'One line about this step' }, { k: 'text', t: 'area', v: 1, l: 'Longer notes (kept for later, not shown yet)' },
+    { k: 'stepsLabel', v: 1, l: 'Heading above the bullet points', help: 'Leave empty for “Highlights” (Easy Read: “About the class”).' },
+    { k: 'steps', t: 'list', l: 'Bullet points (one line each)', item: 'bullet point', summary: s => s.heading || s.label || '', fields: [
+      { k: 'label', v: 1, l: 'Short name (2–3 words, not shown yet)' }, { k: 'heading', v: 1, l: 'The bullet point' }, { k: 'text', t: 'area', v: 1, l: 'Longer notes (kept for later, not shown yet)' },
     ] },
-    { k: 'projectsLabel', v: 1, l: 'Heading above the examples', help: 'Leave empty for “Learning outcomes” (Easy Read: “What students learned”).' },
+    { k: 'projectsLabel', v: 1, l: 'Heading above the examples', help: 'Leave empty for “Student project examples” (Easy Read: “Projects my students made”).' },
     { k: 'projects', t: 'strings', l: 'Examples (one per line)', only: ['academic'] },
+    { k: 'materialsLabel', v: 1, l: 'Heading above the materials', help: 'Leave empty for “Materials” (Easy Read: “Things to read”).' },
     { k: 'materials', t: 'list', l: 'Materials (syllabus, assignments)', item: 'link', only: ['academic'], summary: m => m.label, fields: [{ k: 'label', l: 'Name' }, { k: 'url', t: 'media', l: 'File or link', accept: '.pdf,application/pdf' }] }
   ];
   const TILE_KINDS = [['projects', 'Projects page'], ['teaching', 'Teaching page'], ['cv', 'Your CV (PDF)'], ['publications', 'Publications page'], ['custom', 'Something else (type a link)']];
@@ -550,6 +553,7 @@
     publications: { label: 'Publications', page: 'publications.html', custom: renderPubs },
     footer: { label: 'Footer', page: 'index.html', hint: 'The small line at the bottom of every page.', obj: () => site, fields: [{ k: 'footer', t: 'area', v: 1, l: 'Footer text' }] },
     checks: { label: 'Accessibility checks', page: 'index.html', custom: renderChecks },
+    ui: { label: 'Labels & sections', page: 'index.html', custom: renderUI },
     theme: { label: 'Colors & fonts', page: 'index.html', custom: renderTheme },
     media: { label: 'Files', page: 'index.html', custom: renderMedia },
     code: { label: 'HTML & code', page: 'index.html', custom: renderCode }
@@ -689,6 +693,83 @@
       no.onclick = () => box.remove();
       const host = $('panel'); host.insertBefore(box, host.querySelector('h2')?.parentElement || host.firstChild);
     }, 2500);
+  }
+
+  // ---------- Labels & sections ----------
+  // Every fixed word on the site, and every part that can be taken away. Saved in site.ui[key] = { text, textSimple, hide }.
+  // [key, where it shows, Detailed default, Easy Read default, can be hidden]
+  const UI_GROUPS = [
+    ['Menu at the top', [
+      ['nav.about', 'Menu: About', 'About', 'About', 1], ['nav.projects', 'Menu: Projects', 'Projects', 'Projects', 1],
+      ['nav.publications', 'Menu: Publications', 'Publications', 'Publications', 1], ['nav.teaching', 'Menu: Teaching', 'Teaching', 'Teaching', 1],
+      ['nav.clinical', 'Menu: Clinical (rename it in the Clinical tab)', '', '', 1], ['nav.cv', 'Menu: CV (rename it in About you)', '', '', 1],
+      ['menu.lead', 'Projects menu: heading over your projects', 'Projects', 'My projects', 0], ['menu.all', 'Link to all projects', 'See all projects', 'See all my projects', 0],
+      ['menu.button', 'Phone menu button', 'Menu', 'Menu', 0], ['menu.close', 'Phone menu button when open', 'Close', 'Close', 0], ['skip', 'Hidden link for keyboard users', 'Skip to content', 'Skip to content', 0]]],
+    ['Homepage', [
+      ['contact.email', 'Email link', '', '', 1], ['contact.copy', 'Copy button (Easy Read)', 'Copy', 'Copy', 0], ['contact.copied', 'After copying', 'Copied', 'Copied', 0],
+      ['contact.scholar', 'Google Scholar link', 'Google Scholar', 'Google Scholar', 1], ['contact.linkedin', 'LinkedIn link', 'LinkedIn', 'LinkedIn', 1],
+      ['home.points', 'Points with emoji (Easy Read)', '', '', 1], ['home.tiles', 'Homepage buttons', '', '', 1], ['home.news', 'News', '', '', 1],
+      ['news.more', 'News: Show more', 'Show more', 'Show more', 0], ['news.less', 'News: Show less', 'Show less', 'Show less', 0]]],
+    ['Projects page', [
+      ['projects.scholar', 'Link to Google Scholar', 'View publications on Google Scholar', 'All my papers on Google Scholar', 1],
+      ['projects.myRole', 'Line under each title', 'My role:', 'My role:', 1], ['projects.seeProcess', 'Button that opens the steps', 'See the process', 'See the process', 0],
+      ['projects.peekTitle', 'Heading over the steps', 'From beginning to end', 'From beginning to end', 0], ['projects.openFull', 'Button to the project page', 'Open the full project', 'Open the full project', 0],
+      ['projects.seeStory', 'Button to the project page (Easy Read)', 'See the whole story', 'See the whole story', 0],
+      ['projects.collab', 'Collaborations section', '', '', 1], ['projects.collabLink', 'Link on each collaboration', 'Project page', 'See the project', 0]]],
+    ['Each project page', [
+      ['project.picker', 'Small word over the project switcher', 'Project', 'My project', 0], ['project.authors', 'Author line', '', '', 1],
+      ['project.paperButton', 'Paper button', 'Paper', 'Read the paper', 1],
+      ['fact.role', 'Box: My role', 'My role', 'What I did', 1], ['fact.partners', 'Box: Partners', 'Partners', 'Who I worked with', 1],
+      ['fact.methods', 'Box: Methods', 'Methods', 'How we did it', 1], ['fact.years', 'Box: When', 'When', 'When', 1],
+      ['project.papers', 'Papers from this project', 'Papers from this project', 'Papers from this project', 1],
+      ['project.related', 'Related projects (each project can also set its own)', 'Projects designed with this method', 'Projects we made in this class', 1],
+      ['project.press', 'In the news', 'In the news', 'News stories', 1],
+      ['project.step', 'Word before step numbers', 'Step', 'Step', 0], ['project.of', 'Easy Read: Step 1 “of” 5', 'of', 'of', 0],
+      ['project.said', 'After a person’s name in a quote (Easy Read)', 'said:', 'said:', 0],
+      ['project.takeaway', 'Takeaway line', '', '', 1], ['project.team', 'Team', 'Team', 'Who I worked with', 1]]],
+    ['Teaching page', [
+      ['teaching.statement', 'Teaching statement link', 'Teaching statement (PDF)', 'Teaching statement (PDF)', 0],
+      ['teaching.courses', 'Courses section', '', '', 1], ['teaching.mentoring', 'Mentoring section', '', '', 1],
+      ['course.semesters', 'Opened course: semesters (each course can set its own)', 'Semesters taught', 'When I taught it', 1],
+      ['course.highlights', 'Opened course: bullet points', 'Highlights', 'About the class', 1],
+      ['course.examples', 'Opened course: examples', 'Student project examples', 'Projects my students made', 1],
+      ['course.materials', 'Opened course: materials', 'Materials', 'Things to read', 1],
+      ['mentor.count', 'Count line (“16 students: …”)', 'students', 'students', 1], ['mentor.filters', 'Filter buttons', '', '', 1],
+      ['mentor.coauthors', 'Filter: co-authors', 'Co-authors', 'Wrote a paper with me', 1], ['mentor.all', 'Filter: all', 'All', 'All', 0],
+      ['mentor.chip', 'Tag on co-authors', 'Co-author', 'Wrote a paper with me', 1], ['mentor.now', 'Before where they are now', 'Now:', 'Now:', 1]]],
+    ['Clinical page', [['clinical.credentials', 'Credentials line', '', '', 1]]],
+    ['Publications page', [
+      ['pubs.title', 'Page heading', 'Publications', 'My papers', 0], ['pubs.scholar', 'Link to Google Scholar', 'Google Scholar', 'Google Scholar', 1],
+      ['pubs.updated', 'Date it was last updated', 'Last updated', 'Last updated', 1], ['pubs.pictures', 'Small pictures beside papers', '', '', 1],
+      ['pubs.projectTags', 'Project tags on papers', '', '', 1], ['pubs.erProject', 'Before the project tag (Easy Read)', 'Project:', 'Project:', 0],
+      ['pubs.cited', 'Citations: “Cited”', 'Cited', 'Cited', 0], ['pubs.times', 'Citations: “times”', 'times', 'times', 0],
+      ['pubs.erTitle', 'Easy Read card: title', 'Title:', 'Title:', 0], ['pubs.erWho', 'Easy Read card: authors', 'Who wrote it:', 'Who wrote it:', 0],
+      ['pubs.erYear', 'Easy Read card: year', 'Year:', 'Year:', 0], ['pubs.erWhere', 'Easy Read card: venue', 'Where:', 'Where:', 0],
+      ['pubs.erAbout', 'Easy Read card: summary', 'What it is about:', 'What it is about:', 0]]],
+    ['Every page', [['footer', 'Footer (edit its words in the Footer tab)', '', '', 1]]]
+  ];
+  function renderUI(host) {
+    site.ui ||= {};
+    if (!$('uiCss')) document.head.appendChild(Object.assign(document.createElement('style'), { id: 'uiCss', textContent: '.uigrp{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;background:#fff}.uigrp>summary{cursor:pointer;padding:10px 12px;font-weight:700;font-size:14.5px}.uirows{padding:0 12px 10px}.uirow{display:grid;grid-template-columns:1fr 1fr auto;gap:4px 6px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.uiw{font-size:13px;color:var(--soft);grid-column:1/-1}.uirow .inp{min-width:0;width:100%}.uirow input.v-simple{background:#f1f6f2;border-color:#b9d1bf}.uishow{font-weight:400;font-size:13px;white-space:nowrap}' }));
+    host.innerHTML = `<h2>Labels &amp; sections</h2><p class="hint">Every fixed word on the site is here. Type to rename it; leave a box empty to keep the default (shown faintly). Untick <b>Show</b> to take that part off the site. Headings you write yourself, like page titles, are in the other tabs.</p>
+      <div id="uiExtra"></div>`;
+    renderFields(host.querySelector('#uiExtra'), site, [{ k: 'navExtra', t: 'list', l: 'Extra links in the top menu', item: 'link', summary: x => x.label, fields: [{ k: 'label', l: 'Name' }, { k: 'labelSimple', l: 'Easy Read name (optional)' }, { k: 'url', l: 'Web address or file' }], help: 'They show after Clinical, before CV.' }]);
+    for (const [g, rows] of UI_GROUPS) {
+      const box = el(`<details class="uigrp"><summary>${esc(g)}</summary><div class="uirows"></div></details>`);
+      const list = box.querySelector('.uirows');
+      for (const [k, what, d, ds, hideable] of rows) {
+        const u = site.ui[k] || {};
+        const row = el(`<div class="uirow"><div class="uiw">${esc(what)}</div>
+          ${d || ds ? `<input class="inp" type="text" data-f="text" placeholder="${esc(d)}" aria-label="${esc(what)}, Detailed"><input class="inp v-simple" type="text" data-f="textSimple" placeholder="${esc(ds)}" aria-label="${esc(what)}, Easy Read">` : '<span></span><span></span>'}
+          ${hideable ? `<label class="check uishow"><input type="checkbox"${u.hide ? '' : ' checked'}> Show</label>` : '<span></span>'}</div>`);
+        const save = () => { const o = site.ui[k] || {}; for (const key of ['text', 'textSimple']) if (!hasv(o[key])) delete o[key]; if (!o.hide) delete o.hide; if (Object.keys(o).length) site.ui[k] = o; else delete site.ui[k]; changed(); };
+        row.querySelectorAll('[data-f]').forEach(i => { i.value = u[i.dataset.f] || ''; i.addEventListener('input', () => { (site.ui[k] ||= {})[i.dataset.f] = i.value; save(); }); });
+        const cb = row.querySelector('.uishow input'); if (cb) cb.addEventListener('change', () => { (site.ui[k] ||= {}).hide = !cb.checked; save(); });
+        list.appendChild(row);
+      }
+      host.appendChild(box);
+    }
+    host.appendChild(el(`<p class="hint" style="margin-top:12px">Column 1 is the Detailed version, column 2 (tinted) is Easy Read. An empty Easy Read box uses its own default.</p>`));
   }
 
   // ---------- publications panel ----------
@@ -911,14 +992,14 @@
   }
 
   // ---------- panels and tabs ----------
-  const NO_VERSIONS = ['theme', 'media', 'code', 'checks', 'publications', 'words', 'labels'];
+  const NO_VERSIONS = ['theme', 'media', 'code', 'checks', 'publications', 'words', 'labels', 'ui'];
   function go(sec) {
     current = sec; asked = {}; renderTabs(); renderPanel();
     const pg = SECTIONS[current].page;
-    if (pg && $('pageSel').value !== pg && !['theme', 'checks', 'code', 'media', 'words'].includes(current)) { $('pageSel').value = pg; loadFrame(); }
+    if (pg && $('pageSel').value !== pg && !['theme', 'checks', 'code', 'media', 'words', 'ui'].includes(current)) { $('pageSel').value = pg; loadFrame(); }
   }
   function renderTabs() {
-    const order = ['profile', 'market', 'intro', 'tiles', 'news', 'projects', 'publications', 'teaching', 'mentoring', 'clinical', 'footer', '|', 'words', 'checks', 'labels', 'theme', 'media', 'code'];
+    const order = ['profile', 'market', 'intro', 'tiles', 'news', 'projects', 'publications', 'teaching', 'mentoring', 'clinical', 'footer', '|', 'ui', 'words', 'checks', 'labels', 'theme', 'media', 'code'];
     $('tabs').innerHTML = order.map(k => k === '|' ? '<hr>' : `<button type="button" data-s="${k}" aria-current="${k === current}">${esc(SECTIONS[k].label)}</button>`).join('');
     $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.s));
     updateChecks();
