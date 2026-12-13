@@ -44,7 +44,10 @@
   // Stored as site.ui[key] = { text, textSimple, hide }. Empty uses the default below.
   const uiOf = k => ((SITE && SITE.ui) || {})[k] || {};
   const T = (k, d, ds = d) => { const u = uiOf(k); return ER() ? (has(u.textSimple) ? u.textSimple : (ds !== d ? ds : (has(u.text) ? u.text : d))) : (has(u.text) ? u.text : d); };
-  const TE = (k, d, ds) => esc(T(k, d, ds));
+  // In the editor's preview, headings and labels can be renamed by clicking them. Each carries where in site.json it is saved.
+  const ED = (path, html) => PREVIEW ? `<span class="edl" data-edit="${esc(JSON.stringify(path))}">${html}</span>` : html;
+  const VK = k => ER() ? simpleKey(k) : k;
+  const TE = (k, d, ds) => ED(['ui', k, ER() ? 'textSimple' : 'text'], esc(T(k, d, ds)));
   const ON = k => !uiOf(k).hide;
   const MONTHS = { Jan: 'January', Feb: 'February', Mar: 'March', Apr: 'April', Jun: 'June', Jul: 'July', Aug: 'August', Sep: 'September', Sept: 'September', Oct: 'October', Nov: 'November', Dec: 'December' };
   const longDate = d => String(d || '').replace(/\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\b\.?/g, m => MONTHS[m.replace('.', '')] || m);
@@ -197,7 +200,7 @@
         ${mk.show ? `<div class="jobbox"><span class="e" aria-hidden="true">${esc(mk.emoji || '')}</span><div>${has(V(mk, 'title')) ? `<p><b>${md(V(mk, 'title'))}</b></p>` : ''}${P(V(mk, 'text'))}</div></div>` : ''}
         ${ON('home.points') && (intro.points || []).some(x => has(x.text)) ? `<h2>${esc(V(intro, 'heading') || 'What I do')}</h2><div class="rows">${intro.points.filter(x => has(x.text)).map(x => `<div class="row"><div class="ebox" aria-hidden="true">${esc(x.emoji || '')}</div><div>${P(x.text)}</div></div>`).join('')}</div>` : ''}
         ${tiles.length ? `<h2>${esc(V(SITE.headings || {}, 'tiles') || 'See more')}</h2><div class="go">${tiles.map(t => `<a href="${esc(safeUrl(tileHref(t)))}"${tileAttrs(t)}><span class="e" aria-hidden="true">${emo(t.emoji)}</span><span>${esc(V(t, 'label'))}${has(V(t, 'text')) ? `<small>${esc(V(t, 'text'))}</small>` : ''}</span></a>`).join('')}</div>` : ''}
-        ${news.length ? `<h2>${esc(V(SITE.headings || {}, 'news') || 'News')}</h2>${newsBlock(news, (n, more) => `<div class="row${more ? ' more' : ''}"${more ? ' hidden' : ''}><div class="ebox sm" aria-hidden="true">${esc(n.emoji || '')}</div><div><p class="when">${esc(longDate(V(n, 'date')))}</p>${P(V(n, 'text'))}</div></div>`, '<div class="rows news">', '</div>')}` : ''}
+        ${news.length ? `<h2>${ED(['headings', VK('news')], esc(V(SITE.headings || {}, 'news') || 'News'))}</h2>${newsBlock(news, (n, more) => `<div class="row${more ? ' more' : ''}"${more ? ' hidden' : ''}><div class="ebox sm" aria-hidden="true">${esc(n.emoji || '')}</div><div><p class="when">${esc(longDate(V(n, 'date')))}</p>${P(V(n, 'text'))}</div></div>`, '<div class="rows news">', '</div>')}` : ''}
       </div>`);
     }
     const job = mk.show ? `<div class="job">${has(mk.title) ? `<b>${has(mk.emoji) ? `<span aria-hidden="true">${esc(mk.emoji)}</span> ` : ''}${md(mk.title)}</b>` : ''}${has(mk.text) ? `<span>${md(mk.text)}</span>` : ''}</div>` : '';
@@ -206,7 +209,7 @@
         <div><h1>${esc(p.greeting || p.name)}</h1>${has(p.title) ? `<p class="sub">${md(p.title)}</p>` : ''}<ul class="links">${contactLinks()}</ul>
         <div class="bio">${has(p.tagline) ? `<p class="callout ${esc(p.taglineStyle || 'italic')}">${md(p.tagline)}</p>` : ''}${has(intro.text) ? `<p>${md(intro.text)}</p>` : ''}${has(intro.more) ? `<p>${md(intro.more)}</p>` : ''}</div></div></div>
       ${tiles.length ? `<div class="tiles tc">${tiles.map((t, i) => `<a class="tile" href="${esc(safeUrl(tileHref(t)))}"${tileAttrs(t)}><span class="tp">${pic({ src: t.image, alt: '' }, t.emoji, 5)}</span><span class="t"><b>${esc(t.label)} →</b>${has(t.text) ? `<small>${esc(t.text)}</small>` : ''}</span></a>`).join('')}</div>` : ''}
-      ${news.length ? `<div class="hr"></div><h2>${esc((SITE.headings || {}).news || 'News')}</h2>${newsBlock(news, (n, more) => `<li${more ? ' class="more" hidden' : ''}><span class="d">${esc(n.date)}</span><span>${md(n.text)}</span></li>`, '<ul class="news">', '</ul>')}` : ''}
+      ${news.length ? `<div class="hr"></div><h2>${ED(['headings', 'news'], esc((SITE.headings || {}).news || 'News'))}</h2>${newsBlock(news, (n, more) => `<li${more ? ' class="more" hidden' : ''}><span class="d">${esc(n.date)}</span><span>${md(n.text)}</span></li>`, '<ul class="news">', '</ul>')}` : ''}
     </div>`);
   }
 
@@ -222,15 +225,15 @@
     const scholar = has(SITE.profile.scholar) && ON('projects.scholar') ? `<a class="scholar" href="${esc(safeUrl(SITE.profile.scholar))}">${TE('projects.scholar', 'View publications on Google Scholar', 'All my papers on Google Scholar')} →</a>` : '';
     const venueOf = pr => String(pr.years || '').split('·').slice(1).join('·').trim() || pr.years || '';
     const roleShort = pr => String(V(pr, 'role') || '').split(/[;,]/)[0].trim();
-    const collabTiles = () => collab.length ? `<h2 class="tsec">${esc(V(pg, 'collabLabel') || 'Collaborations')}</h2>${has(V(pg, 'collabNote')) ? (ER() ? P(V(pg, 'collabNote')) : `<p class="cnote">${md(pg.collabNote)}</p>`) : ''}
+    const collabTiles = () => collab.length ? `<h2 class="tsec">${ED(['projectsPage', VK('collabLabel')], esc(V(pg, 'collabLabel') || 'Collaborations'))}</h2>${has(V(pg, 'collabNote')) ? (ER() ? P(V(pg, 'collabNote')) : `<p class="cnote">${md(pg.collabNote)}</p>`) : ''}
       <div class="tiles2">${collab.map((pr, i) => `<div class="tile2" data-open="false"><button type="button" class="t2h" aria-expanded="false" aria-controls="cb-${esc(pr.id)}">${pic({ src: pr.image, alt: '' }, pr.emoji, i, 't2im', tint(pr))}<span class="t2t"><b>${esc(V(pr, 'title'))}</b><span class="t2s">${esc([roleShort(pr), venueOf(pr)].filter(has).join(' · '))}</span></span>${icon('down')}</button>
         <div class="t2b" id="cb-${esc(pr.id)}" hidden>${ER() ? P(V(pr, 'text')) : `<p>${md(pr.text)}</p>`}${papersOf(pr).length ? `<ul class="t2pp">${papersOf(pr).map(p => `<li>${p.url ? `<a href="${esc(safeUrl(p.url))}">${esc(String(p.title).split(/[:?]/)[0].replace(/^[“"]|[”"]$/g, ''))}</a>` : esc(p.title)} <span class="v">${esc(short2(p))}</span></li>`).join('')}</ul>` : ''}<p class="t2l"><a href="${projUrl(pr)}">${TE('projects.collabLink', 'Project page', 'See the project')} →</a></p></div></div>`).join('')}</div>` : '';
     if (ER()) {
-      return shell('projects', `<div class="wrap page"><div class="ptitle"><h1>${esc(V(SITE.headings || {}, 'projects') || 'My projects')}</h1>${scholar}</div>${P(V(pg, 'intro'))}
+      return shell('projects', `<div class="wrap page"><div class="ptitle"><h1>${ED(['headings', VK('projects')], esc(V(SITE.headings || {}, 'projects') || 'My projects'))}</h1>${scholar}</div>${P(V(pg, 'intro'))}
         <div class="rows proj">${lead.map((pr, i) => `<div class="row big"><div class="bigpic">${pic({ src: pr.image, alt: pr.imageAlt }, pr.emoji, i, '', tint(pr))}</div><div><h2>${esc(V(pr, 'title'))}</h2>${P(V(pr, 'text'))}
           <div class="pills">${storyOf(pr) ? `<a class="pill pri" href="${projUrl(pr)}">${TE('projects.seeStory', 'See the whole story')} →</a>` : ''}${paperBtn(pr)}</div></div></div>`).join('')}</div>${collabTiles()}</div>`);
     }
-    return shell('projects', `<div class="wrap page"><div class="ptitle"><h1>${esc((SITE.headings || {}).projects || 'Projects')}</h1>${scholar}</div>
+    return shell('projects', `<div class="wrap page"><div class="ptitle"><h1>${ED(['headings', 'projects'], esc((SITE.headings || {}).projects || 'Projects'))}</h1>${scholar}</div>
       ${lead.map((pr, i) => {
         const st = storyOf(pr), steps = st ? (st.steps || []).filter(s => s.stage === 'Process') : [];
         const quote = st ? (st.steps || []).flatMap(s => s.quotes || []).find(q => has(q.text)) : null;
@@ -332,7 +335,7 @@
     const mats = [...(has(c.syllabus) ? [{ label: 'Syllabus', url: c.syllabus }] : []), ...(pg ? (pg.materials || []).filter(m => has(m.url)) : [])];
     // Each heading inside an opened course can be renamed in the editor; empty uses the default.
     const GK = { semestersLabel: 'course.semesters', stepsLabel: 'course.highlights', projectsLabel: 'course.examples', materialsLabel: 'course.materials' };
-    const lab = (k, d, dSimple) => esc(has(V(pg, k)) ? V(pg, k) : T(GK[k], d, dSimple));
+    const lab = (k, d, dSimple) => ED(['teaching', 'courses', i, 'page', VK(k)], esc(has(V(pg, k)) ? V(pg, k) : T(GK[k], d, dSimple)));
     const head = `${pic({ src: c.image, alt: '' }, c.emoji, i, 't2im')}<span class="t2t"><b>${esc(c.course || '')}</b><span class="t2s">${esc([c.role, c.when].filter(has).join(' · '))}</span></span>`;
     if (!pg) return `<div class="tile2 still"><div class="t2h">${head}</div></div>`;
     return `<div class="tile2"><button type="button" class="t2h" aria-expanded="false" aria-controls="${id}">${head}${icon('down')}</button>
@@ -347,13 +350,13 @@
     const tiles = `<div class="tiles2">${(t.courses || []).map(courseTile).join('')}</div>`;
     const coursesOn = ON('teaching.courses'), mentorOn = ON('teaching.mentoring');
     if (ER()) {
-      return shell('teaching', `<div class="wrap page"><h1>${esc(V(t, 'heading') || 'My teaching')}</h1>${P(V(t, 'text'))}
-        ${coursesOn ? `<h2 class="tsec">${esc(V(t, 'teachingLabel') || 'My classes')}</h2>${tiles}${has(V(t, 'ready')) ? P(V(t, 'ready')) : ''}` : ''}
-        ${mentorOn ? `<h2 class="tsec">${esc(V(t, 'mentoringLabel') || 'Mentoring students')}</h2>${mentorBlock()}` : ''}</div>`);
+      return shell('teaching', `<div class="wrap page"><h1>${ED(['teaching', VK('heading')], esc(V(t, 'heading') || 'My teaching'))}</h1>${P(V(t, 'text'))}
+        ${coursesOn ? `<h2 class="tsec">${ED(['teaching', VK('teachingLabel')], esc(V(t, 'teachingLabel') || 'My classes'))}</h2>${tiles}${has(V(t, 'ready')) ? P(V(t, 'ready')) : ''}` : ''}
+        ${mentorOn ? `<h2 class="tsec">${ED(['teaching', VK('mentoringLabel')], esc(V(t, 'mentoringLabel') || 'Mentoring students'))}</h2>${mentorBlock()}` : ''}</div>`);
     }
-    return shell('teaching', `<div class="wrap page"><h1>${esc(t.heading || 'Teaching')}</h1>${has(t.text) ? `<p class="lede">${md(t.text)}</p>` : ''}${has(t.statement) ? `<p><a href="${esc(safeUrl(src(t.statement)))}" target="_blank" rel="noopener">${TE('teaching.statement', 'Teaching statement (PDF)')}</a></p>` : ''}
-      ${coursesOn ? `<h2 class="tsec">${esc(t.teachingLabel || 'Courses')}</h2>${tiles}${has(t.ready) ? `<p class="small">${md(t.ready)}</p>` : ''}` : ''}
-      ${mentorOn ? `<h2 class="tsec">${esc(t.mentoringLabel || 'Mentoring')}</h2>${mentorBlock()}` : ''}</div>`);
+    return shell('teaching', `<div class="wrap page"><h1>${ED(['teaching', 'heading'], esc(t.heading || 'Teaching'))}</h1>${has(t.text) ? `<p class="lede">${md(t.text)}</p>` : ''}${has(t.statement) ? `<p><a href="${esc(safeUrl(src(t.statement)))}" target="_blank" rel="noopener">${TE('teaching.statement', 'Teaching statement (PDF)')}</a></p>` : ''}
+      ${coursesOn ? `<h2 class="tsec">${ED(['teaching', 'teachingLabel'], esc(t.teachingLabel || 'Courses'))}</h2>${tiles}${has(t.ready) ? `<p class="small">${md(t.ready)}</p>` : ''}` : ''}
+      ${mentorOn ? `<h2 class="tsec">${ED(['teaching', 'mentoringLabel'], esc(t.mentoringLabel || 'Mentoring'))}</h2>${mentorBlock()}` : ''}</div>`);
   }
   // ---------- clinical (its own page) ----------
   function clinical() {
@@ -361,9 +364,9 @@
     const thumb = c => has(c.image) ? `<img class="clim" src="${esc(src(c.image))}" alt="${esc(c.imageAlt || '')}" loading="lazy" onerror="${ER() ? `this.replaceWith(document.createTextNode('${esc(c.emoji || '')}'))` : 'this.remove()'}">` : '';
     if (ER()) {
       const rows = (t.clinical || []).map(c => `<div class="row"><div class="ebox sm" aria-hidden="${has(c.image) ? 'false' : 'true'}">${has(c.image) ? thumb(c) : esc(c.emoji || '')}</div><div><p class="when">${esc(c.when)}</p>${P(V(c, 'text'))}</div></div>`).join('');
-      return shell('clinical', `<div class="wrap page"><h1>${esc(V(t, 'clinicalLabel') || 'Speech therapy')}</h1>${P(V(t, 'clinicalIntro'))}<div class="rows">${rows}</div>${has(V(t, 'credentials')) && ON('clinical.credentials') ? P(V(t, 'credentials')) : ''}</div>`);
+      return shell('clinical', `<div class="wrap page"><h1>${ED(['teaching', VK('clinicalLabel')], esc(V(t, 'clinicalLabel') || 'Speech therapy'))}</h1>${P(V(t, 'clinicalIntro'))}<div class="rows">${rows}</div>${has(V(t, 'credentials')) && ON('clinical.credentials') ? P(V(t, 'credentials')) : ''}</div>`);
     }
-    return shell('clinical', `<div class="wrap page narrow"><h1>${esc(t.clinicalLabel || 'Clinic & Educational Research')}</h1>${has(t.clinicalIntro) ? `<p class="lede">${md(t.clinicalIntro)}</p>` : ''}
+    return shell('clinical', `<div class="wrap page narrow"><h1>${ED(['teaching', 'clinicalLabel'], esc(t.clinicalLabel || 'Clinic & Educational Research'))}</h1>${has(t.clinicalIntro) ? `<p class="lede">${md(t.clinicalIntro)}</p>` : ''}
       <ul class="clist">${(t.clinical || []).map(c => `<li><div><span class="d">${esc(c.when)}</span>${thumb(c)}</div><div class="tx">${md(c.text)}</div></li>`).join('')}</ul>
       ${has(t.earlier) ? `<p class="small">${md(t.earlier)}</p>` : ''}${has(t.credentials) && ON('clinical.credentials') ? `<p class="small muted">${md(t.credentials)}</p>` : ''}</div>`);
   }
@@ -497,6 +500,31 @@
     document.querySelectorAll('.peekbtn').forEach(b => b.onclick = () => { const p = document.getElementById(b.getAttribute('aria-controls')); const o = p.hidden; p.hidden = !o; b.setAttribute('aria-expanded', String(o)); });
     document.querySelectorAll('.term').forEach(b => b.onclick = () => { const d = document.getElementById(b.getAttribute('aria-controls')); const o = d.hidden; d.hidden = !o; b.setAttribute('aria-expanded', String(o)); });
     wireStory();
+    if (PREVIEW) wireEdits();
+  }
+  // Preview only: click a heading or label to type over it. Enter or clicking away saves it in the editor; Esc cancels.
+  function wireEdits() {
+    if (!document.getElementById('edlCss')) document.head.appendChild(Object.assign(document.createElement('style'), { id: 'edlCss', textContent: '.edl{border-radius:3px;cursor:text;outline:1px dashed transparent;outline-offset:2px}.edl:hover{outline-color:#b4530f}.edl[contenteditable=true]{outline:2px solid #b4530f;background:#fff8f0;color:#1f2429}' }));
+    document.querySelectorAll('.edl').forEach(s => {
+      s.title = 'Click to rename';
+      s.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        if (s.isContentEditable) return;
+        s.dataset.orig = s.textContent; s.contentEditable = 'true'; s.focus();
+        const r = document.createRange(); r.selectNodeContents(s); const g = getSelection(); g.removeAllRanges(); g.addRange(r);
+      });
+      s.addEventListener('keydown', e => {
+        e.stopPropagation();
+        if (e.key === 'Enter') { e.preventDefault(); s.blur(); }
+        if (e.key === 'Escape') { s.textContent = s.dataset.orig; s.blur(); }
+      });
+      s.addEventListener('blur', () => {
+        if (!s.isContentEditable) return;
+        s.contentEditable = 'false';
+        const v = s.textContent.replace(/\s+/g, ' ').trim();
+        if (v !== s.dataset.orig.trim()) window.parent.postMessage({ type: 'rl-edit', path: JSON.parse(s.dataset.edit), value: v }, location.origin);
+      });
+    });
   }
   function filterMentees(ul) { const f = ul.dataset.f || 'all'; ul.querySelectorAll('li').forEach(li => { li.hidden = !(f === 'all' || (f === 'co' ? li.dataset.co === '1' : f === 'lv:' + li.dataset.lv)); }); }
   let io = null;
