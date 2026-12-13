@@ -1321,21 +1321,6 @@
                   "who": "A student in the seminar"
                 }
               ]
-            },
-            {
-              "stage": "End",
-              "label": "Next time",
-              "labelSimple": "Next time",
-              "heading": "What I would change next time",
-              "headingSimple": "What I will change",
-              "text": "Students asked for more hands-on practice with LLMs. Next time I would add instruction and assignments on LLM prototyping, which would also let students test each other's work asynchronously.",
-              "plain": "Students wanted more practice with AI.\nNext time I will add that.",
-              "emoji": "💡",
-              "media": {
-                "src": "",
-                "alt": ""
-              },
-              "quotes": []
             }
           ],
           "projects": [
