@@ -208,7 +208,7 @@
         "summary": "My dissertation is an LLM-based tool that puts college students with intellectual and developmental disabilities in charge of how their coursework is modified. Students designed it with me over a year, then used it for a full semester.",
         "summaryPlain": "MyChoice is a computer tool.\nIt helps college students **choose** how to change their homework.\nI made it with students.",
         "hero": {
-          "src": "project-images/mychoice-assignment.png",
+          "src": "media/mychoice-assignment-crop.jpg",
           "alt": "MyChoice screen with a Skills for Success goal and Learning Pathways a student can pick, such as Team Role Assignment, before generating an assignment"
         },
         "steps": [
@@ -317,7 +317,8 @@
           "url": "https://excel.gatech.edu/excel-course-evolves-with-generative-ai-applications"
         }
       ],
-      "collab": false
+      "collab": false,
+      "related": []
     },
     {
       "id": "ai-skills",
