@@ -73,8 +73,9 @@
     site = JSON.parse(unb64(s.content));
     const p = await gh('data/publications.json').catch(() => null);
     if (p) { pubs = JSON.parse(unb64(p.content)); shas['data/publications.json'] = p.sha; }
-    const m = await gh('media').catch(() => null);
-    library = Array.isArray(m) ? m.filter(f => f.type === 'file' && !f.name.startsWith('.')).map(f => { shas[f.path] = f.sha; return f.path; }) : [];
+    const m = await gh('media').catch(() => null), pi = await gh('project-images').catch(() => null);
+    const keep = f => f.type === 'file' && !f.name.startsWith('.') && /\.(jpe?g|png|gif|webp|svg|mp4|webm|pdf)$/i.test(f.name);
+    library = [...(Array.isArray(m) ? m : []), ...(Array.isArray(pi) ? pi : [])].filter(keep).map(f => { shas[f.path] = f.sha; return f.path; });
   }
   async function loadFromSite() {
     site = await fetch('content/site.json', { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('no content'); return r.json(); });
@@ -162,6 +163,93 @@
     });
     d.addEventListener('close', () => d.remove());
     d.showModal();
+  }
+
+  // ---------- crop a picture (saves a cropped copy; the original stays) ----------
+  async function cropImage(src) {
+    const url = mediaUrl(src);
+    const img = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = url; });
+    if (!img) { toast('That picture could not be opened for cropping. Upload it first, then crop.', 7000); return null; }
+    const W = img.naturalWidth, H = img.naturalHeight;
+    const d = document.createElement('dialog'); d.className = 'cropdlg';
+    const shapes = [['free', 'Free', 0], ['1', 'Square', 1], ['4:3', '4:3', 4 / 3], ['3:4', '3:4', 3 / 4], ['16:9', '16:9', 16 / 9]];
+    d.innerHTML = `<h2>Crop picture</h2><p class="hint" style="margin-top:0">Drag the box to move it. Drag a corner to resize. Arrow keys move it; Shift + arrow keys resize it.</p>
+      <div class="cshapes" role="group" aria-label="Shape">${shapes.map(([k, l], i) => `<button type="button" class="small${i ? ' ghost' : ''}" data-s="${k}" aria-pressed="${i ? 'false' : 'true'}">${l}</button>`).join('')}</div>
+      <div class="cstage"><img alt="" draggable="false"><b class="cdim"></b><b class="cdim"></b><b class="cdim"></b><b class="cdim"></b><div class="cbox" tabindex="0" role="slider" aria-label="Crop area"><i data-h="nw"></i><i data-h="ne"></i><i data-h="sw"></i><i data-h="se"></i></div></div>
+      <p class="hint csize"></p>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px"><button type="button" class="ghost" data-x="cancel">Cancel</button><button type="button" data-x="ok">Save cropped copy</button></div>`;
+    document.body.appendChild(d);
+    const stage = d.querySelector('.cstage'), im = stage.querySelector('img'), box = stage.querySelector('.cbox'), size = d.querySelector('.csize');
+    im.src = url;
+    const maxW = Math.min(640, window.innerWidth - 80), maxH = Math.min(440, window.innerHeight - 260);
+    const k = Math.min(maxW / W, maxH / H, 1), sw = Math.round(W * k), sh = Math.round(H * k);
+    stage.style.width = sw + 'px'; stage.style.height = sh + 'px';
+    let r = { x: sw * .1, y: sh * .1, w: sw * .8, h: sh * .8 }, ratio = 0;
+    const clamp = () => {
+      r.w = Math.max(24, Math.min(r.w, sw)); r.h = Math.max(24, Math.min(r.h, sh));
+      if (ratio) { if (r.w / r.h > ratio) r.w = r.h * ratio; else r.h = r.w / ratio; if (r.w > sw) { r.w = sw; r.h = sw / ratio; } if (r.h > sh) { r.h = sh; r.w = sh * ratio; } }
+      r.x = Math.max(0, Math.min(r.x, sw - r.w)); r.y = Math.max(0, Math.min(r.y, sh - r.h));
+    };
+    const dims = [...stage.querySelectorAll('.cdim')];
+    const draw = () => { clamp(); Object.assign(box.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
+      [[0, 0, sw, r.y], [0, r.y + r.h, sw, sh - r.y - r.h], [0, r.y, r.x, r.h], [r.x + r.w, r.y, sw - r.x - r.w, r.h]].forEach(([x, y, w, h], i) => Object.assign(dims[i].style, { left: x + 'px', top: y + 'px', width: Math.max(0, w) + 'px', height: Math.max(0, h) + 'px' })); size.textContent = `${Math.round(r.w / k)} × ${Math.round(r.h / k)} pixels`; box.setAttribute('aria-valuetext', size.textContent); };
+    const setShape = key => {
+      const sh0 = shapes.find(x => x[0] === key); ratio = sh0[2];
+      d.querySelectorAll('[data-s]').forEach(b => { const on = b.dataset.s === key; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('ghost', !on); });
+      if (ratio) { const cx = r.x + r.w / 2, cy = r.y + r.h / 2; r.w = Math.min(sw, sh * ratio) * .9; r.h = r.w / ratio; r.x = cx - r.w / 2; r.y = cy - r.h / 2; }
+      draw();
+    };
+    d.querySelectorAll('[data-s]').forEach(b => b.onclick = () => setShape(b.dataset.s));
+    let drag = null;
+    stage.addEventListener('pointerdown', e => {
+      const h = e.target.dataset.h; if (!h && e.target !== box) return;
+      e.preventDefault(); stage.setPointerCapture(e.pointerId);
+      drag = { h: h || 'move', sx: e.clientX, sy: e.clientY, r0: { ...r } };
+    });
+    stage.addEventListener('pointermove', e => {
+      if (!drag) return;
+      const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy, o = drag.r0;
+      if (drag.h === 'move') { r.x = o.x + dx; r.y = o.y + dy; draw(); return; }
+      let x1 = o.x, y1 = o.y, x2 = o.x + o.w, y2 = o.y + o.h;
+      if (drag.h.includes('w')) x1 = Math.min(x2 - 24, Math.max(0, o.x + dx)); else x2 = Math.max(x1 + 24, Math.min(sw, x2 + dx));
+      if (drag.h.includes('n')) y1 = Math.min(y2 - 24, Math.max(0, o.y + dy)); else y2 = Math.max(y1 + 24, Math.min(sh, y2 + dy));
+      let w = x2 - x1, h = y2 - y1;
+      if (ratio) { if (w / h > ratio) w = h * ratio; else h = w / ratio; if (drag.h.includes('w')) x1 = x2 - w; if (drag.h.includes('n')) y1 = y2 - h; }
+      r = { x: x1, y: y1, w, h }; draw();
+    });
+    const end = () => { drag = null; };
+    stage.addEventListener('pointerup', end); stage.addEventListener('pointercancel', end);
+    box.addEventListener('keydown', e => {
+      const st = e.shiftKey ? 'size' : 'pos', n = 5;
+      const mv = { ArrowLeft: [-n, 0], ArrowRight: [n, 0], ArrowUp: [0, -n], ArrowDown: [0, n] }[e.key];
+      if (!mv) return; e.preventDefault();
+      if (st === 'pos') { r.x += mv[0]; r.y += mv[1]; } else { r.w += mv[0] || (ratio ? mv[1] * ratio : 0); r.h += mv[1] || (ratio ? mv[0] / ratio : 0); }
+      draw();
+    });
+    draw();
+    return await new Promise(resolve => {
+      let done = false;
+      const finish = v => { if (done) return; done = true; d.close(); d.remove(); resolve(v); };
+      d.querySelector('[data-x=cancel]').onclick = () => finish(null);
+      d.addEventListener('close', () => finish(null));
+      d.querySelector('[data-x=ok]').onclick = async () => {
+        const cx = Math.round(r.x / k), cy = Math.round(r.y / k), cw = Math.round(r.w / k), ch = Math.round(r.h / k);
+        const sc = Math.min(1, 2000 / Math.max(cw, ch));
+        const cv = document.createElement('canvas'); cv.width = Math.round(cw * sc); cv.height = Math.round(ch * sc);
+        const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+        g.drawImage(img, cx, cy, cw, ch, 0, 0, cv.width, cv.height);
+        let blob = null;
+        try { blob = await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.86)); } catch (err) { blob = null; }
+        if (!blob) { toast('That picture could not be cropped here. Try uploading it again first.', 7000); finish(null); return; }
+        const base = slug(String(src).split('/').pop()).replace(/-crop(-\d+)?$/, '');
+        let path = `media/${base}-crop.jpg`, n = 2;
+        while (library.includes(path) || pending[path]) path = `media/${base}-crop-${n++}.jpg`;
+        pending[path] = { blob, url: URL.createObjectURL(blob) };
+        status(); toast('Cropped copy made. Save to put it on the website. The original picture is still there.', 6000);
+        finish(path);
+      };
+      d.showModal(); box.focus();
+    });
   }
 
   // ---------- form building ----------
@@ -278,10 +366,12 @@
         }
       } else if (f.t === 'media') {
         const accept = f.accept || 'image/*,video/*';
-        wrap.innerHTML = `<span class="lbl">${esc(f.l)}</span><div class="media"><div class="pv"></div><div><input class="inp" type="text" id="${id}" placeholder="${f.accept === '.pdf,application/pdf' ? 'Lowy_CV.pdf' : 'Upload, choose, or paste a YouTube/Vimeo link'}" aria-label="${esc(f.l)} file or link"><div class="btns"><button type="button" class="small" data-a="up">Upload</button><button type="button" class="small" data-a="lib">Choose</button><button type="button" class="small ghost danger" data-a="clr">Clear</button></div></div></div>${help}`;
+        wrap.innerHTML = `<span class="lbl">${esc(f.l)}</span><div class="media"><div class="pv"></div><div><input class="inp" type="text" id="${id}" placeholder="${f.accept === '.pdf,application/pdf' ? 'Lowy_CV.pdf' : 'Upload, choose, or paste a YouTube/Vimeo link'}" aria-label="${esc(f.l)} file or link"><div class="btns"><button type="button" class="small" data-a="up">Upload</button><button type="button" class="small" data-a="lib">Choose</button><button type="button" class="small" data-a="crop" hidden>Crop</button><button type="button" class="small ghost danger" data-a="clr">Clear</button></div></div></div>${help}`;
         const inp = wrap.querySelector('input'), box = wrap.querySelector('.pv');
-        const set = v => { obj[f.k] = v; inp.value = v; box.innerHTML = pv(v); changed(); };
-        inp.value = obj[f.k] || ''; box.innerHTML = pv(obj[f.k]);
+        const cropBtn = wrap.querySelector('[data-a=crop]'); const showCrop = v => { cropBtn.hidden = !(hasv(v) && isImage(v) && !/\.(svg|gif)$/i.test(v)); };
+        const set = v => { obj[f.k] = v; inp.value = v; box.innerHTML = pv(v); showCrop(v); changed(); };
+        inp.value = obj[f.k] || ''; box.innerHTML = pv(obj[f.k]); showCrop(obj[f.k]);
+        cropBtn.onclick = async () => { const p2 = await cropImage(obj[f.k]); if (p2) set(p2); };
         inp.addEventListener('change', () => set(inp.value.trim()));
         wrap.querySelector('[data-a=up]').onclick = async () => { const p = await upload(accept); if (p) set(p); };
         wrap.querySelector('[data-a=lib]').onclick = () => libraryPicker(set, f.accept === '.pdf,application/pdf' ? p => /\.pdf$/i.test(p) : p => !/\.pdf$/i.test(p));
@@ -308,8 +398,7 @@
     { k: 'kicker', l: 'Small line above the title (e.g. Dissertation · 2024–2026)', only: ['academic'] },
     { k: 'summary', t: 'area', v: 1, l: 'Summary under the title' },
     { k: 'hero', t: 'object', l: 'Big picture at the top', fields: MEDIA },
-    { k: 'steps', t: 'list', l: 'Steps (the timeline shows one circle per step)', item: 'step', summary: s => `${s.stage ? s.stage + ' · ' : ''}${s.label || s.heading || ''}`, fields: [
-      { k: 'stage', t: 'select', l: 'Part of the story', options: [['Beginning', 'Beginning'], ['Process', 'Process'], ['End', 'End']], only: ['academic'] },
+    { k: 'steps', t: 'list', l: 'How it worked (one line per step)', item: 'step', summary: s => `${s.label || ''}: ${s.heading || ''}`, fields: [
       { k: 'label', v: 1, l: 'Short name in the timeline (2–3 words)' },
       { k: 'heading', v: 1, l: 'Heading' }, { k: 'text', t: 'area', v: 1, l: 'Text' },
       { k: 'media', t: 'object', l: 'Picture for this step', fields: MEDIA },
@@ -318,6 +407,16 @@
         help: 'The first quote sits on the picture. In Easy Read, each quote shows in a speech bubble.' }] },
     { k: 'takeaway', t: 'area', v: 1, l: 'Takeaway line at the end' },
     { k: 'team', t: 'area', v: 1, l: 'Team' }
+  ];
+  // A course page: off until switched on. Steps work like project stories.
+  const COURSE_PAGE = [
+    { k: 'published', t: 'bool', l: 'Let people open this course for details', only: ['academic'], help: 'While this is off, the course tile doesn\'t open on your website. You can still see the details here in the preview.' },
+    { k: 'semesters', t: 'strings', l: 'Semesters taught', only: ['academic'] },
+    { k: 'steps', t: 'list', l: 'How it worked (one line per step)', item: 'step', summary: s => `${s.label || ''}: ${s.heading || ''}`, fields: [
+      { k: 'label', v: 1, l: 'Short name (2–3 words)' }, { k: 'heading', v: 1, l: 'One line about this step' }, { k: 'text', t: 'area', v: 1, l: 'Longer notes (kept for later, not shown yet)' },
+    ] },
+    { k: 'projects', t: 'strings', l: 'Student projects (one per line)', only: ['academic'] },
+    { k: 'materials', t: 'list', l: 'Materials (syllabus, assignments)', item: 'link', only: ['academic'], summary: m => m.label, fields: [{ k: 'label', l: 'Name' }, { k: 'url', t: 'media', l: 'File or link', accept: '.pdf,application/pdf' }] }
   ];
   const TILE_KINDS = [['projects', 'Projects page'], ['teaching', 'Teaching page'], ['cv', 'Your CV (PDF)'], ['publications', 'Publications page'], ['custom', 'Something else (type a link)']];
 
@@ -352,12 +451,13 @@
       { k: 'news', t: 'list', item: 'news item', addTop: true, summary: n => `${n.date || 'Date'} · ${n.text || ''}`, fields: [
         { k: 'date', l: 'Date', only: ['academic'] }, { k: 'text', t: 'area', v: 1, l: 'Text' },
         { k: 'emoji', l: 'Emoji (Easy Read)', help: EMOJI_HINT }] }] },
-    projects: { label: 'Projects', page: 'projects.html', hint: 'Every project on the Projects page, in this order. The first three show in the Projects menu. Add a story to show the step-by-step page with the timeline.', obj: () => site, fields: [
-      { k: 'projectsPage', t: 'object', l: 'Projects page', fields: [{ k: 'intro', t: 'area', v: 1, l: 'Intro under the title' }] },
+    projects: { label: 'Projects', page: 'projects.html', hint: 'Every project on the Projects page, in this order. Projects you led show large with pictures in the Projects menu; ones marked Collaboration show as a short list beside them. Add a story to show the step-by-step page with the timeline.', obj: () => site, fields: [
+      { k: 'projectsPage', t: 'object', l: 'Projects page', fields: [{ k: 'intro', t: 'area', v: 1, l: 'Intro under the title (optional)' }, { k: 'collabLabel', v: 1, l: 'Heading above collaborations' }, { k: 'collabNote', t: 'area', v: 1, l: 'Line under that heading' }] },
       { k: 'themes', t: 'list', l: 'Settings and their colors (the colored tags)', item: 'setting', summary: t => t.label, fields: [{ k: 'label', v: 1, l: 'Name (e.g. At school)' }, { k: 'key', l: 'Short code (no spaces)', only: ['academic'] }, { k: 'color', l: 'Color (6-digit code, e.g. #1f6f8b)', only: ['academic'], help: 'Your logo colors: #1f6f8b teal · #2f6b3a green · #4a90c8 blue · #6a2c70 purple · #b4530f orange' }],
         help: 'Each project gets one setting. Its color shows on the project, in the menu, and on its papers.' },
       { k: 'projects', t: 'list', l: 'Projects', item: 'project', fields: [
         { k: 'short', v: 1, l: 'Short name (menus, timeline bar, page title)' }, { k: 'title', v: 1, l: 'Title' },
+        { k: 'collab', t: 'bool', l: 'Collaboration (someone else led it): show as a small tile under Collaborations', only: ['academic'] },
         { k: 'theme', t: 'select', l: 'Setting (colored tag)', options: () => [['', 'None'], ...(site.themes || []).map(t => [t.key, t.label])], only: ['academic'] },
         { k: 'id', l: 'Web name (no spaces)', help: 'Used in the address: project.html?id=mychoice', only: ['academic'] },
         { k: 'years', l: 'Years and venue', only: ['academic'] }, { k: 'authors', l: 'Authors (your name is bolded automatically)', only: ['academic'] },
@@ -370,23 +470,33 @@
         { k: 'press', t: 'list', l: 'In the news', item: 'story', summary: x => x.title, only: ['academic'], fields: [{ k: 'title', l: 'Headline' }, { k: 'outlet', l: 'Where (e.g. Georgia Tech EXCEL)' }, { k: 'date', l: 'Date' }, { k: 'url', l: 'Link' }] },
         { k: 'role', v: 1, l: 'My role' }, { k: 'partners', v: 1, l: 'Partners' }, { k: 'methods', v: 1, l: 'Methods' },
         { k: 'story', t: 'story', l: 'Step-by-step story' }] }] },
-    teaching: { label: 'Teaching', page: 'teaching.html', hint: 'The Teaching page: teaching on one side, speech-language pathology on the other.', obj: () => site.teaching, fields: [
+    teaching: { label: 'Teaching', page: 'teaching.html', hint: 'The top of the Teaching page: your courses. Switch on a course page for any course to give it a “See more” link.', obj: () => site.teaching, fields: [
       { k: 'heading', v: 1, l: 'Page heading' }, { k: 'text', t: 'area', v: 1, l: 'Intro' },
       { k: 'statement', t: 'media', l: 'Teaching statement (PDF, optional)', accept: '.pdf,application/pdf', only: ['academic'], help: 'Shows a “Teaching statement (PDF)” link under the intro.' },
-      { k: 'teachingLabel', v: 1, l: 'First column heading' }, { k: 'mentoringLabel', v: 1, l: 'Middle column heading' }, { k: 'clinicalLabel', v: 1, l: 'Last column heading' },
-      { k: 'courses', t: 'list', l: 'Teaching', item: 'course', summary: c => `${c.when} · ${c.role || ''} ${c.course || c.text || ''}`, fields: [{ k: 'when', l: 'When', only: ['academic'] },
+      { k: 'teachingLabel', v: 1, l: 'Heading above the courses' },
+      { k: 'courses', t: 'list', l: 'Courses', item: 'course', summary: c => `${c.when} · ${c.course || c.text || ''}${c.page && c.page.published ? ' · page on' : ''}`, fields: [{ k: 'when', l: 'When', only: ['academic'] },
         { k: 'role', l: 'Your role (e.g. Lead Instructor)', only: ['academic'] }, { k: 'course', l: 'Course', only: ['academic'] }, { k: 'program', l: 'Program and school', only: ['academic'] },
         { k: 'text', t: 'area', v: 1, l: 'Description' }, { k: 'quote', t: 'area', l: 'A student quote (optional)', only: ['academic'] }, { k: 'quoteWho', l: 'Who said it', only: ['academic'] },
         { k: 'image', t: 'media', l: 'Small picture beside it (optional)', accept: 'image/*', altKey: 'imageAlt' }, { k: 'imageAlt', l: 'Describe the picture' },
-        { k: 'syllabus', l: 'Syllabus link (optional)', only: ['academic'] }, { k: 'emoji', l: 'Emoji (Easy Read, when there is no picture)', help: EMOJI_HINT }] },
-      { k: 'ready', t: 'area', v: 1, l: 'Ready to teach' }, { k: 'mentoring', t: 'area', v: 1, l: 'Mentorship summary' },
+        { k: 'syllabus', l: 'Syllabus link (optional)', only: ['academic'] }, { k: 'emoji', l: 'Emoji (Easy Read, when there is no picture)', help: EMOJI_HINT },
+        { k: 'id', l: 'Short code (no spaces)', only: ['academic'] },
+        { k: 'page', t: 'object', l: 'Details when the course is opened', fields: COURSE_PAGE }] },
+      { k: 'ready', t: 'area', v: 1, l: 'Ready to teach' }] },
+    mentoring: { label: 'Mentoring', page: 'teaching.html', hint: 'The bottom of the Teaching page. The count of students and the Co-authors filter are worked out for you.', obj: () => site.teaching, fields: [
+      { k: 'mentoringLabel', v: 1, l: 'Heading' }, { k: 'mentoring', t: 'area', v: 1, l: 'A line about how you mentor' },
       { k: 'mentees', t: 'list', l: 'Students you mentored', item: 'student', only: ['academic'], summary: m => `${m.name || ''} ${m.level ? '· ' + m.level : ''}`, fields: [
-        { k: 'name', l: 'Name' }, { k: 'pubName', l: 'Name as it appears in author lists (e.g. K Magiawala)', help: 'Papers they co-wrote with you are found automatically, and their name is underlined on the Publications page.' },
-        { k: 'level', t: 'select', l: 'Group', options: [["Master's", "Master's students"], ['Undergraduate', 'Undergraduate students'], ['PhD', 'PhD students'], ['Other', 'Other']] }, { k: 'years', l: 'Years' }, { k: 'note', t: 'area', l: 'What they did, and where they went next' }],
-        help: 'Leave empty to show only the summary.' },
-      { k: 'clinical', t: 'list', l: 'Clinical work', item: 'role', summary: c => `${c.when} · ${c.text}`, fields: [{ k: 'when', l: 'When', only: ['academic'] }, { k: 'text', t: 'area', v: 1, l: 'Description' },
-        { k: 'image', t: 'media', l: 'Small picture beside it (optional)', accept: 'image/*', altKey: 'imageAlt' }, { k: 'imageAlt', l: 'Describe the picture' }, { k: 'emoji', l: 'Emoji (Easy Read, when there is no picture)', help: EMOJI_HINT }] },
-      { k: 'earlier', t: 'area', l: 'Earlier research', only: ['academic'] }, { k: 'credentials', v: 1, l: 'Credentials line' }] },
+        { k: 'name', l: 'Name' },
+        { k: 'image', t: 'media', l: 'Photo (optional; initials show without one)', accept: 'image/*', altKey: 'imageAlt' }, { k: 'imageAlt', l: 'Describe the photo' },
+        { k: 'level', t: 'select', l: 'Degree', options: [["Master's", "Master's"], ["Bachelor's", "Bachelor's"], ['PhD', 'PhD'], ['Other', 'Other']] },
+        { k: 'field', l: 'Field of degree (e.g. Human-Computer Interaction)' },
+        { k: 'pubName', l: 'Name as it appears in author lists (e.g. K Magiawala)', help: 'Their co-author chips are found automatically from this, and their name is underlined on the Publications page.' },
+        { k: 'note', l: 'Distinction (optional, e.g. President’s Undergraduate Research Award)' },
+        { k: 'now', l: 'Where they are now (optional, e.g. PhD student, University of Washington)' }] }] },
+    clinical: { label: 'Clinical', page: 'clinical.html', hint: 'Your clinical work, on its own page. The menu shows it between Teaching and CV.', obj: () => site.teaching, fields: [
+      { k: 'clinicalNav', v: 1, l: 'Name in the menu' }, { k: 'clinicalLabel', v: 1, l: 'Page heading' }, { k: 'clinicalIntro', t: 'area', v: 1, l: 'Intro (optional)' },
+      { k: 'clinical', t: 'list', l: 'Entries, most recent first', item: 'entry', summary: c => `${c.when} · ${c.text}`, fields: [{ k: 'when', l: 'When (or a label like Earlier research)', only: ['academic'] }, { k: 'text', t: 'area', v: 1, l: 'Bold label, then one sentence' },
+        { k: 'image', t: 'media', l: 'Small picture under the date (optional)', accept: 'image/*', altKey: 'imageAlt' }, { k: 'imageAlt', l: 'Describe the picture' }, { k: 'emoji', l: 'Emoji (Easy Read, when there is no picture)', help: EMOJI_HINT }] },
+      { k: 'credentials', v: 1, l: 'Credentials line' }] },
     words: { label: 'Easy Read words', page: 'index.html', custom: renderWords },
     publications: { label: 'Publications', page: 'publications.html', custom: renderPubs },
     footer: { label: 'Footer', page: 'index.html', hint: 'The small line at the bottom of every page.', obj: () => site, fields: [{ k: 'footer', t: 'area', v: 1, l: 'Footer text' }] },
@@ -436,7 +546,9 @@
       add('project:' + x.id, x.short || x.title, st ? [E(st, 'summary'), ...(st.steps || []).flatMap(s => [E(s, 'heading'), E(s, 'text'), ...(s.quotes || []).map(q => q.text)]), E(st, 'takeaway'), E(st, 'team')] : [E(x, 'text'), E(x, 'role'), E(x, 'partners'), E(x, 'methods')]);
     });
     const t = site.teaching || {};
-    add('teaching.html', 'Teaching', [E(t, 'heading'), E(t, 'text'), ...(t.courses || []).map(c => E(c, 'text')), ...(t.clinical || []).map(c => E(c, 'text')), E(t, 'ready'), E(t, 'mentoring'), E(t, 'credentials')]);
+    add('teaching.html', 'Teaching', [E(t, 'heading'), E(t, 'text'), ...(t.courses || []).map(c => E(c, 'text')), E(t, 'ready'), E(t, 'mentoring')]);
+    add('clinical.html', 'Clinical', [E(t, 'clinicalLabel'), E(t, 'clinicalIntro'), ...(t.clinical || []).map(c => E(c, 'text')), E(t, 'credentials')]);
+
     return out;
   }
   const reEsc = x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -506,7 +618,7 @@
     host.querySelectorAll('[data-unignore]').forEach(b => b.onclick = () => { site.glossaryIgnore = site.glossaryIgnore.filter(w => w !== b.dataset.unignore); changed(true); });
   }
   // After an edit, ask whether to update word explanations for the pages that changed (never switches anything on).
-  const SECTION_PAGES = { profile: ['index.html'], market: ['index.html'], intro: ['index.html'], tiles: ['index.html'], news: ['index.html'], projects: null, teaching: ['teaching.html'], footer: ['index.html'] };
+  const SECTION_PAGES = { profile: ['index.html'], market: ['index.html'], intro: ['index.html'], tiles: ['index.html'], news: ['index.html'], projects: null, teaching: ['teaching.html'], mentoring: ['teaching.html'], clinical: ['clinical.html'], footer: ['index.html'] };
   let askTimer = null, asked = {};
   function askAboutWords() {
     clearTimeout(askTimer);
@@ -655,6 +767,8 @@
         });
       }
     });
+    ((site.teaching || {}).mentees || []).forEach(m => alt('mentoring', `Photo of ${m.name}`, m.image, m.imageAlt));
+    ((site.teaching || {}).courses || []).forEach(c => { if (c.page && !c.page.published && (c.page.steps || []).length) out.push(['tip', 'teaching', `“${c.course}” has details people can't open yet.`]); });
     (pubs.items || []).forEach(x => { const n = ((site.publications || {}).notes || []).find(n => hasv(n.match) && norm(x.title).includes(norm(n.match))) || {}; if (!n.hide && !hasv(x.authors) && !hasv(n.authors)) out.push(['tip', 'publications', `“${String(x.title).slice(0, 60)}” has no authors from Google Scholar. Add them under “Change details.”`]); });
     (site.glossary || []).forEach(g => { if (g.on && g.draft) out.push(['tip', 'words', `The explanation of “${g.word}” is still a draft. Check that it sounds like you.`]); });
     if (site.theme) contrastRows(site.theme).forEach(([l, a, b, need]) => { if (ratio(a, b) < need) out.push(['fix', 'theme', `${l} color is too light to read easily (${ratio(a, b).toFixed(1)}:1, needs ${need}:1).`]); });
@@ -676,7 +790,7 @@
   }
 
   // ---------- HTML & code ----------
-  const CODE_FILES = ['index.html', 'projects.html', 'project.html', 'teaching.html', 'publications.html', 'portfolio.html', 'style.css', 'site.js', 'logo.svg', 'editor.html', 'editor.js', 'README.md'];
+  const CODE_FILES = ['index.html', 'projects.html', 'project.html', 'teaching.html', 'clinical.html', 'publications.html', 'portfolio.html', 'style.css', 'site.js', 'logo.svg', 'editor.html', 'editor.js', 'README.md'];
   const code = { path: 'index.html', text: '', orig: '', loaded: false };
   async function loadCode(path) {
     code.path = path; code.loaded = false;
@@ -752,7 +866,7 @@
     if (pg && $('pageSel').value !== pg && !['theme', 'checks', 'code', 'media', 'words'].includes(current)) { $('pageSel').value = pg; loadFrame(); }
   }
   function renderTabs() {
-    const order = ['profile', 'market', 'intro', 'tiles', 'news', 'projects', 'teaching', 'publications', 'footer', '|', 'words', 'checks', 'labels', 'theme', 'media', 'code'];
+    const order = ['profile', 'market', 'intro', 'tiles', 'news', 'projects', 'publications', 'teaching', 'mentoring', 'clinical', 'footer', '|', 'words', 'checks', 'labels', 'theme', 'media', 'code'];
     $('tabs').innerHTML = order.map(k => k === '|' ? '<hr>' : `<button type="button" data-s="${k}" aria-current="${k === current}">${esc(SECTIONS[k].label)}</button>`).join('');
     $('tabs').querySelectorAll('button').forEach(b => b.onclick = () => go(b.dataset.s));
     updateChecks();
@@ -803,7 +917,7 @@
   }
   function fillPages() {
     const cur = $('pageSel').value;
-    $('pageSel').innerHTML = `<option value="index.html">Homepage</option><option value="projects.html">Projects</option><option value="teaching.html">Teaching</option><option value="publications.html">Publications</option>` + (site.projects || []).filter(p => hasv(p.id)).map(p => `<option value="project:${esc(p.id)}">Project: ${esc(p.short || p.title.split(':')[0])}</option>`).join('');
+    $('pageSel').innerHTML = `<option value="index.html">Homepage</option><option value="projects.html">Projects</option><option value="teaching.html">Teaching</option><option value="publications.html">Publications</option><option value="clinical.html">Clinical</option>` + (site.projects || []).filter(p => hasv(p.id)).map(p => `<option value="project:${esc(p.id)}">Project: ${esc(p.short || p.title.split(':')[0])}</option>`).join('');
     if (cur && [...$('pageSel').options].some(o => o.value === cur)) $('pageSel').value = cur;
   }
   window.addEventListener('message', e => { if (e.source === $('pv').contentWindow && e.data && e.data.type === 'rl-ready') sendPreview(); });
