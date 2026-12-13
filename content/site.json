@@ -1289,9 +1289,24 @@
             },
             {
               "stage": "Process",
-              "label": "Built on choice",
+              "label": "What I changed",
+              "labelSimple": "Changes",
+              "heading": "Leaning into projects",
+              "headingSimple": "We made projects the center",
+              "text": "Following student feedback, my co-teacher and I made projects central to the course, alternating asynchronous lectures with live sessions for guest speakers and peer discussions about projects.",
+              "plain": "Students told us what worked.\nWe made projects the main part of the class.\nWe met live to talk about projects.",
+              "emoji": "🔧",
+              "media": {
+                "src": "",
+                "alt": ""
+              },
+              "quotes": []
+            },
+            {
+              "stage": "Process",
+              "label": "Students chose a project",
               "labelSimple": "Choice",
-              "heading": "Designed around choice",
+              "heading": "Student-selected projects",
               "headingSimple": "Students chose their work",
               "text": "Students could earn credit through a semester-long project, reading reflections with peer responses, or both. Nearly all chose projects, and drew on their own lives for ideas.",
               "plain": "Students could do a project.\nOr they could write about readings.\nAlmost everyone chose a project.",
@@ -1306,21 +1321,6 @@
                   "who": "A student in the seminar"
                 }
               ]
-            },
-            {
-              "stage": "Process",
-              "label": "What I changed",
-              "labelSimple": "Changes",
-              "heading": "Leaning into projects",
-              "headingSimple": "We made projects the center",
-              "text": "Following student feedback, my co-teacher and I made projects central to the course, alternating asynchronous lectures with live sessions for guest speakers and peer discussions about projects.",
-              "plain": "Students told us what worked.\nWe made projects the main part of the class.\nWe met live to talk about projects.",
-              "emoji": "🔧",
-              "media": {
-                "src": "",
-                "alt": ""
-              },
-              "quotes": []
             },
             {
               "stage": "End",
