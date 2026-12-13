@@ -1354,7 +1354,7 @@
           "steps": [
             {
               "stage": "Beginning",
-              "label": "Why we built it",
+              "label": "Students needed AI skills",
               "labelSimple": "Why",
               "heading": "Students needed AI skills",
               "headingSimple": "Students needed help with AI",
@@ -1369,9 +1369,9 @@
             },
             {
               "stage": "Process",
-              "label": "Tools that changed",
+              "label": "Learning based on program's themes",
               "labelSimple": "Changing tools",
-              "heading": "Teaching tools that kept changing",
+              "heading": "Lessons anchored in program pillars",
               "headingSimple": "The tools kept changing",
               "text": "Tools sometimes changed the same week we planned to teach them. We learned to anchor lessons in the program's learning pillars instead of in specific tools.",
               "plain": "Sometimes a tool changed the week we taught it.\nSo we focused on skills, not tools.",
@@ -1384,7 +1384,7 @@
             },
             {
               "stage": "Process",
-              "label": "Self-directed projects",
+              "label": "Student-led projects",
               "labelSimple": "Own projects",
               "heading": "Students chose their own final projects",
               "headingSimple": "Students made their own projects",
@@ -1399,11 +1399,11 @@
             },
             {
               "stage": "End",
-              "label": "Next time",
+              "label": "We learned we had to teach decision-making",
               "labelSimple": "Next time",
-              "heading": "What I would change next time",
+              "heading": "Decision-making skills were critical for success",
               "headingSimple": "What I will change",
-              "text": "Next time I would encourage each student to choose one skill or tool to master through the final project, to give self-directed work a clearer focus.",
+              "text": "",
               "plain": "Next time, each student will pick one skill to learn well.",
               "emoji": "💡",
               "media": {
@@ -1414,9 +1414,10 @@
             }
           ],
           "projects": [
-            "A short book on temples in Hinduism",
+            "A short book on Hindu temples in India",
             "A presentation on climate-related weather patterns",
-            "A two-player Godzilla arcade-style game"
+            "A two-player Godzilla arcade-style game",
+            "A health tool that adapted to users' ages"
           ],
           "quotes": [],
           "materials": [
@@ -1450,9 +1451,9 @@
           "steps": [
             {
               "stage": "Beginning",
-              "label": "The approach",
+              "label": "Students lead design",
               "labelSimple": "Why",
-              "heading": "Students guide the design",
+              "heading": "Students learn through self-guided design",
               "headingSimple": "Students lead the design",
               "text": "I built the curriculum around the student-led principles of computational empowerment, so the ideas and values of people with IDD directly guide design. Universal Design for Learning shaped how we made it accessible: group work, plain language, hands-on activities, and scribing and reading support.",
               "plain": "In this class, students lead the design.\nWe used groups, plain language and hands-on activities.",
@@ -1465,11 +1466,11 @@
             },
             {
               "stage": "Process",
-              "label": "First offering",
+              "label": "Research-teaching partnership",
               "labelSimple": "First time",
-              "heading": "Two research projects",
+              "heading": "Researchers and teachers worked together",
               "headingSimple": "Students worked on two projects",
-              "text": "In the first offering, students contributed to two research projects that were later published at CHI and ASSETS. Working on two projects meant we moved through each technology quickly, and some students wanted more hands-on time.",
+              "text": "This approached focuses on balancing design research outcomes with teaching outcomes related to HCI, combining to work toward computational empowerment. Teachers and researchers worked together to balance priorities.",
               "plain": "Students worked on two research projects.\nSome wanted more time with the technology.",
               "emoji": "🐕",
               "media": {
@@ -1485,28 +1486,13 @@
             },
             {
               "stage": "Process",
-              "label": "Second offering",
+              "label": "Research Projects",
               "labelSimple": "Second time",
-              "heading": "One project, more support",
+              "heading": "One project, mResearch Projects: Robot dogs, AI job coach, LLM assignment modificationore support",
               "headingSimple": "One project, more help",
-              "text": "In the second offering, I focused on a single LLM co-design project and partnered with an EXCEL staff member to review every activity for accessibility. When the LLM interface proved too hard even with copy-and-paste prompts, we put learning ahead of research outcomes and shifted to LLM instruction, demonstrations and a lower-tech design activity.",
+              "text": "In the first offering, students contributed to two research projects that were later published at CHI and ASSETS. Working on two projects meant we moved through each technology quickly, and some students wanted more hands-on time. In the second offering, I focused on a single LLM co-design project and partnered with an EXCEL staff member to review every activity for accessibility. When the LLM interface proved too hard even with copy-and-paste prompts, we put learning ahead of research outcomes and shifted to LLM instruction, demonstrations and a lower-tech design activity.",
               "plain": "The second time, we worked on one project.\nAn EXCEL teacher checked every activity.\nWhen the AI tool was too hard, we changed the plan.",
               "emoji": "🧩",
-              "media": {
-                "src": "",
-                "alt": ""
-              },
-              "quotes": []
-            },
-            {
-              "stage": "End",
-              "label": "Next time",
-              "labelSimple": "Next time",
-              "heading": "What I would change next time",
-              "headingSimple": "What I will change",
-              "text": "Those changes cost us the peer design feedback that had been so meaningful the first time. Next time I would hold peer feedback earlier, prepare accessible backup activities with EXCEL staff, and invite students to set the design agenda in pre-course community meetings.",
-              "plain": "Next time, students will share feedback earlier.\nStudents will help choose what we design.",
-              "emoji": "💡",
               "media": {
                 "src": "",
                 "alt": ""
