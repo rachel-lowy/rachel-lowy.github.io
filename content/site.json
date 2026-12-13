@@ -12,7 +12,7 @@
     "email": "rlowy3@gatech.edu",
     "scholar": "https://scholar.google.com/citations?user=wfEyZh8AAAAJ&hl=en",
     "linkedin": "https://www.linkedin.com/in/rachel-lowy",
-    "cv": "media/lowy-cv-2026.pdf",
+    "cv": "Lowy_CV 2026.pdf",
     "cvLabel": "CV",
     "greeting": "Hi, I'm Rachel Lowy",
     "greetingSimple": "Hi, I'm Rachel.",
@@ -143,7 +143,7 @@
     },
     {
       "date": "Dec 2024",
-      "text": "Received a [Chih Foundation Graduate Student Research Publication Award](https://hg.gatech.edu/node/678909) ($5,000).",
+      "text": "Received a [Chih Foundation Graduate Student Research Publication Award](https://hg.gatech.edu/node/678909) ($3,000).",
       "plain": "I won an award for my research papers.",
       "emoji": "🏆",
       "image": "",
@@ -287,8 +287,8 @@
             "labelSimple": "What we learned",
             "heading": "What changed",
             "headingSimple": "What we learned",
-            "text": "Students who saw themselves as decision-makers grew from 0% to 45%, participation in mainstream assignments nearly doubled, and assignments became more cognitively demanding. Personalization didn't drive these outcomes, which surprised us. Giving students the choice and space to reflect on their goals did. When the study ended, the program asked to keep using MyChoice, so I paid for another semester of the AI service from my fellowship.",
-            "plain": "More students felt **in charge** of their learning.\nTheir work got harder, in a good way.\n**Choosing** helped the most.\nThe program wanted to keep using MyChoice after the study.",
+            "text": "Students who saw themselves as decision-makers grew from 0% to 45%, participation in mainstream assignments nearly doubled, and assignments became more cognitively demanding. Personalization didn't drive these outcomes, which surprised us. Giving students the choice and space to reflect on their goals did.",
+            "plain": "More students felt **in charge** of their learning.\nTheir work got harder, in a good way.\n**Choosing** helped the most.",
             "emoji": "💡",
             "media": {
               "src": "project-images/mychoice-concept-map.jpg",
@@ -1562,7 +1562,7 @@
       }
     ],
     "earlier": "",
-    "credentials": "CCC-SLP · Licensed in Washington and Georgia · English and Spanish",
+    "credentials": "CCC-SLP · Licensed in Washington and Georgia · English (Native) and Spanish (Conversational)",
     "headingSimple": "My teaching",
     "teachingLabelSimple": "My classes",
     "clinicalLabelSimple": "Speech therapy and teaching",
@@ -1582,7 +1582,7 @@
         "years": "",
         "note": "Led development of MyChoice",
         "field": "",
-        "now": "",
+        "now": "Current student",
         "image": "project-images/student-alejandra-bernabel.jpg",
         "imageAlt": "Alejandra Bernabel"
       },
@@ -1593,7 +1593,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Current student",
         "image": "project-images/student-ankith-chandra.jpg",
         "imageAlt": "Ankith Chandra"
       },
@@ -1604,7 +1604,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Bravo17 Digital",
         "image": "project-images/student-ethan-sylvia.jpg",
         "imageAlt": "Ethan Sylvia"
       },
@@ -1615,7 +1615,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "PhD student, University of Chicago",
         "image": "",
         "imageAlt": ""
       },
@@ -1626,7 +1626,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Software Engineer, LMI",
         "image": "",
         "imageAlt": ""
       },
@@ -1637,7 +1637,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Product Lead, Microsoft",
         "image": "",
         "imageAlt": ""
       },
@@ -1648,7 +1648,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "UX Researcher and Designer, Emory University",
         "image": "project-images/student-upasana-bhattacharjee.jpg",
         "imageAlt": "Upasana Bhattacharjee"
       },
@@ -1659,7 +1659,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Current student",
         "image": "project-images/student-jessica-huang.jpg",
         "imageAlt": "Jessica Huang"
       },
@@ -1670,7 +1670,7 @@
         "years": "",
         "note": "President's Undergraduate Research Award",
         "field": "",
-        "now": "",
+        "now": "Software Engineer, Thrivent",
         "image": "project-images/student-helen-george.jpg",
         "imageAlt": "Helen George"
       },
@@ -1681,7 +1681,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Product Manager 2, Microsoft",
         "image": "project-images/student-khushi-magiawala.jpg",
         "imageAlt": "Khushi Magiawala"
       },
@@ -1692,7 +1692,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Current student",
         "image": "project-images/student-veena-gonugondla.jpg",
         "imageAlt": "Veena Gonugondla"
       },
@@ -1703,7 +1703,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Current student",
         "image": "project-images/student-aakrishtaa-kumar.jpg",
         "imageAlt": "Aakrishtaa Kumar"
       },
@@ -1714,7 +1714,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Software Interaction Lead, Raven Resonance",
         "image": "project-images/student-parth-arora.jpg",
         "imageAlt": "Parth Arora"
       },
@@ -1725,7 +1725,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Design QA, Inflection AI",
         "image": "",
         "imageAlt": ""
       },
@@ -1736,7 +1736,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "Software Engineer in Test, M3",
         "image": "project-images/student-amelia-thomas.jpg",
         "imageAlt": "Amelia Thomas"
       },
@@ -1747,7 +1747,7 @@
         "years": "",
         "note": "",
         "field": "",
-        "now": "",
+        "now": "AI/ML Systems Engineer, Lockheed Martin",
         "image": "project-images/student-pragnya-velivela.jpg",
         "imageAlt": "Pragnya Velivela"
       }
