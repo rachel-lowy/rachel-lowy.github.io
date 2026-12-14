@@ -16,7 +16,7 @@
     "cvLabel": "CV",
     "greeting": "Hi, I'm Rachel Lowy",
     "greetingSimple": "Hi, I'm Rachel.",
-    "title": "PhD in Human-Centered Computing, Georgia Tech",
+    "title": "PhD Candidate (Defense Complete), Human-Centered Computing, Georgia Tech",
     "headshotAltSimple": "A photo of Rachel. She is smiling. She has curly brown hair.",
     "taglineStyle": "italic"
   },
@@ -60,8 +60,8 @@
       "text": "What I've built",
       "plain": "Things I made with people",
       "emoji": "🧩",
-      "image": "",
-      "imageAlt": ""
+      "image": "project-images/co-design2.jpg",
+      "imageAlt": "Students at a table cutting and arranging pictures for their designs"
     },
     {
       "kind": "teaching",
@@ -70,8 +70,8 @@
       "text": "Courses and mentoring",
       "plain": "Classes I teach and students I help",
       "emoji": "🧑‍🏫",
-      "image": "",
-      "imageAlt": ""
+      "image": "project-images/rachel-teaching.jpg",
+      "imageAlt": "Rachel teaching at the front of a classroom"
     },
     {
       "kind": "cv",
