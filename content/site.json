@@ -26,7 +26,8 @@
     "title": "On the job market!",
     "titleSimple": "I am looking for a new job.",
     "text": "I'm seeking tenure-track faculty positions and industry research roles in *HCI*, *AI in education*, and *human-centered AI*.",
-    "plain": "I want to be a teacher at a university.\nOr I want to do research at a company."
+    "plain": "I want to be a teacher at a university.\nOr I want to do research at a company.",
+    "titleSimpleDraft": true
   },
   "intro": {
     "text": "I design tools with neurodivergent people that build on what they're good at and support their right to make informed decisions about their own lives. My most recent projects explore [classroom-based co-design](https://rachel-lowy.com/project.html?id=classroom) and decision-making in [inclusive education](https://rachel-lowy.com/project.html?id=mychoice).\n\nI recently defended my PhD at Georgia Tech, advised by [Jennifer G. Kim](https://faculty.cc.gatech.edu/~jkim693/). ",
