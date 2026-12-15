@@ -60,7 +60,7 @@
       "labelSimple": "My projects",
       "text": "What I've built",
       "plain": "Things I made with people",
-      "emoji": "🧩",
+      "emoji": "🤖",
       "image": "project-images/co-design2.jpg",
       "imageAlt": "Students at a table cutting and arranging pictures for their designs"
     },
@@ -69,8 +69,8 @@
       "label": "Teaching",
       "labelSimple": "My teaching",
       "text": "Courses and mentoring",
-      "plain": "Classes I teach and students I help",
-      "emoji": "🧑‍🏫",
+      "plain": "Classes I teach ",
+      "emoji": " 📚",
       "image": "project-images/rachel-teaching.jpg",
       "imageAlt": "Rachel teaching at the front of a classroom"
     },
