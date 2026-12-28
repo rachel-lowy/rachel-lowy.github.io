@@ -1,8 +1,16 @@
 {
-  "updated": "2026-12-09T17:18:02+00:00",
+  "updated": "2026-12-28T20:08:05+00:00",
   "source": "Google Scholar",
   "scholarId": "wfEyZh8AAAAJ",
   "items": [
+    {
+      "title": "“The Robot Was Listening to Me”: Exploring Neurodivergent Users as Teachers in LLM-Powered Human–Robot Collaboration",
+      "authors": "",
+      "venue": "ACM Transactions on Human-Robot Interaction, 2026",
+      "year": "2026",
+      "citations": 0,
+      "url": ""
+    },
     {
       "title": "Teaching AI Literacy and Self-Determination for Students with Intellectual and Developmental Disabilities",
       "authors": "N Heald, R Lowy",
@@ -24,7 +32,7 @@
       "authors": "K Hall, P Arora, R Lowy, J Kim",
       "venue": "CHI Conference on Human Factors in Computing Systems",
       "year": "2024",
-      "citations": 57,
+      "citations": 59,
       "url": "https://doi.org/10.1145/3613904.3642424"
     },
     {
@@ -48,7 +56,7 @@
       "authors": "H Kong, D Xie, A Chandra, R Lowy, A Maignan, S Ha, C Park, J Kim",
       "venue": "ASSETS 2024",
       "year": "2024",
-      "citations": 4,
+      "citations": 5,
       "url": "https://doi.org/10.1145/3663548.3675603"
     },
     {
@@ -56,7 +64,7 @@
       "authors": "R Lowy, L Gao, K Hall, J Kim",
       "venue": "CHI Conference on Human Factors in Computing Systems",
       "year": "2023",
-      "citations": 45,
+      "citations": 46,
       "url": "https://doi.org/10.1145/3544548.3581399"
     },
     {
@@ -64,7 +72,7 @@
       "authors": "R Lowy, C Lee, G Abowd, J Kim",
       "venue": "Proceedings of the ACM on Human-Computer Interaction (CSCW)",
       "year": "2023",
-      "citations": 17,
+      "citations": 18,
       "url": "https://doi.org/10.1145/3610037"
     },
     {
@@ -88,7 +96,7 @@
       "authors": "",
       "venue": "Journal of Child Psychology and Psychiatry 58 (3), 270-281, 2017",
       "year": "2017",
-      "citations": 52,
+      "citations": 53,
       "url": ""
     },
     {
@@ -96,7 +104,7 @@
       "authors": "EJH Jones, K Venema, R Lowy, RK Earl, SJ Webb",
       "venue": "Developmental psychobiology 57 (7), 842-853, 2015",
       "year": "2015",
-      "citations": 137,
+      "citations": 139,
       "url": ""
     },
     {
@@ -104,7 +112,7 @@
       "authors": "",
       "venue": "Journal of the American Academy of Child & Adolescent Psychiatry 51 (11 …, 2012",
       "year": "2012",
-      "citations": 1212,
+      "citations": 1218,
       "url": ""
     }
   ]
